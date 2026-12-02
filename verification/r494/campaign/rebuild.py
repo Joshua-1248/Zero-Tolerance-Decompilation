@@ -1,4 +1,0 @@
-import pathlib,shlex,subprocess,sys
-cc=sys.argv[1];line=next(x for x in pathlib.Path('verification/r481/production-build.log').read_text().splitlines() if x.startswith(cc+' -O2') and ' -o build/zt_pc' in x);cmd=shlex.split(line);j=cmd.index('-o');cmd=cmd[:j]+cmd[j+2:];src=[x for x in cmd if x.endswith('.c')];flags=[x for x in cmd[1:] if x not in src and not x.endswith(('.a','.o')) and not x.startswith(('-l','-Wl,'))];rest=[x for x in cmd[1:] if x not in src and (x.endswith(('.a','.o')) or x.startswith(('-l','-Wl,')))];d=pathlib.Path(f'build/r488_objects_{cc}');objs=[str(d/(f.replace('/','_')+'.o')) for f in src]
-for f in sys.argv[2:]:subprocess.run([cc,*flags,'-c',f,'-o',str(d/(f.replace('/','_')+'.o'))],check=True)
-bin='zt_pc' if cc=='gcc' else 'zt_pc_clang';subprocess.run([cc,*objs,*rest,'-o','build/'+bin],check=True);subprocess.run(['cp','build/'+bin,bin],check=True)

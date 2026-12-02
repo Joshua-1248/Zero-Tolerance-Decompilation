@@ -32,11 +32,15 @@ __pycache__/
 /Zero Tolerance*.md
 /Beyond Zero Tolerance*.md
 
-# Keep historical development reports and local packaging scripts out of the source tree
+# Keep the public checkout source-only.
 /R[0-9]*_*.md
 /START_HERE_*.md
 /STATUS_R*.md
 /README_HISTORY.md
 /reports/
-/beyond_zero_tolerance/research/R[0-9]*_*.md
-/verification/r*/package.py
+/verification/
+/tests/
+/audit_original_engine/
+/beyond_zero_tolerance/
+/data/
+/scripts/

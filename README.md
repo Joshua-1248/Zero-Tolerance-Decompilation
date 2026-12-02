@@ -14,18 +14,16 @@ Native C reconstruction of the Sega Genesis / Mega Drive game Zero Tolerance (19
 | `src/campaign/` | Campaign selection |
 | `src/multiplayer/` | Multiplayer and bots |
 | `src/inventory/` | Extended inventory integration |
-| `audit_original_engine/` | Recovered code inventory and original-engine audit |
-| `beyond_zero_tolerance/` | Prototype research and documentation |
-| `tests/`, `tools/`, `scripts/` | Verification and development tools |
+| `tools/` | Required build-time C adaptation scripts |
 
-The goal is a unified engine with shared controls, presentation, cheats, preferences and multiplayer wherever behavior permits, with original ROM behavior as the reference. Historical revision reports are available in Git history; the current tree retains source, build instructions, reference material and regression tests.
+The goal is a unified engine with shared controls, presentation, cheats, preferences and multiplayer wherever behavior permits, with original ROM behavior as the reference. Historical research, regression tests and verification scripts are retained in Git history, not in the current production source tree.
 
 ## Build on Linux
 
 On Debian, Ubuntu or Linux Mint:
 
 ```sh
-sudo apt install build-essential clang binutils pkg-config libssl-dev libx11-dev libpng-dev
+sudo apt install build-essential clang binutils python3 pkg-config libssl-dev libx11-dev libpng-dev
 make -j2 all
 ```
 
@@ -37,7 +35,10 @@ Supply your own matching cartridge ROM. For example:
 ./build/zt_pc --rom '/path/to/Zero Tolerance.bin'
 ```
 
-No ROM files, extracted artwork, texture packs, save states, or prebuilt executables are distributed in this source tree. Optional enhanced textures are separate. For exact ROM identities see [prototype research](beyond_zero_tolerance/README.md) and [R568 ROM hashes](verification/r568/rom-sha256.txt).
+No ROM files, extracted artwork, texture packs, save states, or prebuilt executables are distributed in this source tree. Optional enhanced textures are separate. The reference ROM SHA-256 hashes used in R568 verification are:
+
+- Retail Zero Tolerance: `02e98d4dbf68c2279bf1471bfc7df4d6b8dc864435582beea92d2915febd0eeb`
+- July Beyond Zero Tolerance prototype: `8f0af150b642e1e190566a96d19732695164d926244764407560949cee02d8b0`
 
 ## Rights and attribution
 
