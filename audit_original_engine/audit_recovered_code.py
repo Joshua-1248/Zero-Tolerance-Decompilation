@@ -12,7 +12,7 @@ def table(name,header,rows):
  with (out/name).open('w',newline='') as f:
   w=csv.writer(f,delimiter='\t',lineterminator='\n');w.writerow(header);w.writerows(rows)
 files=[]
-for directory in ('original_c','src','new','inventory_re12','tools','scripts','tests'):
+for directory in ('original_c','src','new','tools','scripts','tests'):
  for p in sorted((root/directory).rglob('*')):
   if p.is_file() and p.suffix in ('.c','.h','.cpp','.py','.json','.S','.s','.asm'):
    b=p.read_bytes();files.append((str(p.relative_to(root)),len(b),len(b.splitlines()),sha(b),directory))

@@ -1,7 +1,7 @@
 #include "zt_mp_hud.h"
 #include "zt_mp_gameplay.h"
 #include "vdp_command_queue_r40.h"
-#include "../../inventory_re12/zt_inventory_hud_r304.h"
+#include "../../src/inventory/zt_inventory_hud_r304.h"
 #include "../../src/native_automap_smooth_r352.h"
 #include "../../src/native_level_status_r153.h"
 #include "../../src/native_dedither_world_r298.h"

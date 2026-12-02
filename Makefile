@@ -2862,30 +2862,30 @@ test-r301-card-retail: build/test_r301_card_retail_gcc build/test_r301_card_reta
 	ZT_AUDIO_DEVICE=null ./build/test_r301_card_retail_gcc "$(ROM)"
 	ZT_AUDIO_DEVICE=null ./build/test_r301_card_retail_clang "$(ROM)"
 
-# RE12 R303 recovered inventory development code, not enabled in production.
-R303_INV_SRC = inventory_re12/zt_inventory_adapter.c inventory_re12/zt_inventory_scroll.c inventory_re12/zt_passive_route.c inventory_re12/zt_native_transaction.c
+# Extended inventory module; early diagnostic targets are retained for regression testing.
+R303_INV_SRC = src/inventory/zt_inventory_adapter.c src/inventory/zt_inventory_scroll.c src/inventory/zt_passive_route.c src/inventory/zt_native_transaction.c
 build/r303_inventory_cpu_%.o: build/%_native_game_r208_adapted.o
 	objcopy --globalize-symbol=f_011084 --globalize-symbol=f_011C02 --globalize-symbol=f_010BD8 --globalize-symbol=f_010CC6 --globalize-symbol=f_010DC0 --globalize-symbol=f_010EAC --globalize-symbol=f_010F98 $< $@
 build/test_r303_inventory_retail_%: tests/test_r303_inventory_retail.c $(R303_INV_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c original_c/item_inventory_r24.c build/r303_inventory_cpu_%.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
-	$* $(CFLAGS) -Itests -Iinventory_re12 -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
+	$* $(CFLAGS) -Itests -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 .PHONY: test-r303-inventory-retail
 test-r303-inventory-retail: build/test_r303_inventory_retail_gcc build/test_r303_inventory_retail_clang
 	./build/test_r303_inventory_retail_gcc "$(ROM)"
 	./build/test_r303_inventory_retail_clang "$(ROM)"
 
 # R304 HUD preflight: original routines are exposed only in diagnostic objects.
-R304_INV_HUD = inventory_re12/zt_inventory_hud_r304.c inventory_re12/zt_inventory_live_r304.c
+R304_INV_HUD = src/inventory/zt_inventory_hud_r304.c src/inventory/zt_inventory_live_r304.c
 build/r304_hud_cpu_%.o: build/%_native_game_r208_adapted.o
 	objcopy --globalize-symbol=f_010A7A --globalize-symbol=f_0108D6 --globalize-symbol=f_011C02 --globalize-symbol=f_01125E --globalize-symbol=f_011084 --globalize-symbol=f_010BD8 --globalize-symbol=f_010CC6 --globalize-symbol=f_010DC0 --globalize-symbol=f_010EAC --globalize-symbol=f_010F98 $< $@
 build/test_r304_hud_live_%: tests/test_r304_hud_live.c $(R303_INV_SRC) $(R304_INV_HUD) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r304_hud_cpu_%.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
-	$* $(CFLAGS) -Itests -Iinventory_re12 -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
+	$* $(CFLAGS) -Itests -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 .PHONY: test-r304-hud-live
 test-r304-hud-live: build/test_r304_hud_live_gcc build/test_r304_hud_live_clang
 	ZT_AUDIO_DEVICE=null ./build/test_r304_hud_live_gcc "$(ROM)"
 	ZT_AUDIO_DEVICE=null ./build/test_r304_hud_live_clang "$(ROM)"
 
-build/test_r304_hud_%: inventory_re12/test_hud_r304.c inventory_re12/zt_inventory_hud_r304.c inventory_re12/zt_inventory_hud_r304.h | build
-	$* $(CFLAGS) -Iinventory_re12 $(filter %.c,$^) -o $@
+build/test_r304_hud_%: tests/inventory/test_hud_r304.c src/inventory/zt_inventory_hud_r304.c src/inventory/zt_inventory_hud_r304.h | build
+	$* $(CFLAGS) -Isrc/inventory $(filter %.c,$^) -o $@
 .PHONY: test-r304-hud
 test-r304-hud: build/test_r304_hud_gcc build/test_r304_hud_clang
 	./build/test_r304_hud_gcc
@@ -2896,8 +2896,8 @@ build/native_game_r305_hooks.c: build/native_game_r208_adapted.c tools/r305_inve
 	python3 tools/r305_inventory_hooks.py $< $@
 build/%_native_game_r305_hooks.o: build/native_game_r305_hooks.c src/native_shared_leaves_r520.h src/native_shared_video_transfer_r535.h src/native_shared_projection_r520.h src/native_shared_span_r522.h src/native_shared_setup_r523.h src/native_shared_dispatch_r524.h src/native_shared_clip_r526.h src/native_shared_ray_enum_r527.h src/native_shared_cardinal_r529.h src/native_shared_postray_r530.h src/native_shared_automap_r531.h src/native_shared_wall_callbacks_r521.inc
 	$* -O0 -g0 -Isrc -fno-inline -ffunction-sections -fdata-sections -c $< -o $@
-build/test_r305_hooks_%: tests/test_r305_hooks.c $(R303_INV_SRC) $(R304_INV_HUD) inventory_re12/zt_inventory_hooks_r305.c $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/%_native_game_r305_hooks.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
-	$* $(CFLAGS) -Itests -Iinventory_re12 -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
+build/test_r305_hooks_%: tests/test_r305_hooks.c $(R303_INV_SRC) $(R304_INV_HUD) src/inventory/zt_inventory_hooks_r305.c $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/%_native_game_r305_hooks.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
+	$* $(CFLAGS) -Itests -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 .PHONY: test-r305-hooks
 test-r305-hooks: build/test_r305_hooks_gcc build/test_r305_hooks_clang
 	ZT_AUDIO_DEVICE=null ./build/test_r305_hooks_gcc "$(ROM)"
@@ -2909,8 +2909,8 @@ build/native_game_r306_hooks.c: build/native_game_r208_adapted.c tools/r306_inve
 	python3 tools/r306_inventory_hooks.py $< $@
 build/%_native_game_r306_hooks.o: build/native_game_r306_hooks.c src/native_shared_leaves_r520.h src/native_shared_video_transfer_r535.h src/native_shared_projection_r520.h src/native_shared_span_r522.h src/native_shared_setup_r523.h src/native_shared_dispatch_r524.h src/native_shared_clip_r526.h src/native_shared_ray_enum_r527.h src/native_shared_cardinal_r529.h src/native_shared_postray_r530.h src/native_shared_automap_r531.h src/native_shared_wall_callbacks_r521.inc
 	$* -O0 -g0 -Isrc -fno-inline -ffunction-sections -fdata-sections -c $< -o $@
-build/test_r306_world_%: tests/test_r306_world.c $(R303_INV_SRC) $(R304_INV_HUD) inventory_re12/zt_inventory_hooks_r306.c $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/%_native_game_r306_hooks.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
-	$* $(CFLAGS) -Itests -Iinventory_re12 -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
+build/test_r306_world_%: tests/test_r306_world.c $(R303_INV_SRC) $(R304_INV_HUD) src/inventory/zt_inventory_hooks_r306.c $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/%_native_game_r306_hooks.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
+	$* $(CFLAGS) -Itests -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 .PHONY: test-r306-world
 test-r306-world: build/test_r306_world_gcc build/test_r306_world_clang
 	ZT_AUDIO_DEVICE=null ./build/test_r306_world_gcc "$(ROM)"
@@ -2920,57 +2920,57 @@ test-r306-world: build/test_r306_world_gcc build/test_r306_world_clang
 # used by earlier diagnostic recipes as well as R306.
 build:
 	mkdir -p $@
-build/test_r306_world_gcc build/test_r306_world_clang: inventory_re12/zt_inventory_hooks_r306.h
+build/test_r306_world_gcc build/test_r306_world_clang: src/inventory/zt_inventory_hooks_r306.h
 
 # R307: diagnostic character death / successor bank handoff.
 build/native_game_r307_hooks.c: build/native_game_r208_adapted.c tools/r307_inventory_hooks.py
 	python3 tools/r307_inventory_hooks.py $< $@
 build/%_native_game_r307_hooks.o: build/native_game_r307_hooks.c src/native_shared_leaves_r520.h src/native_shared_video_transfer_r535.h src/native_shared_projection_r520.h src/native_shared_span_r522.h src/native_shared_setup_r523.h src/native_shared_dispatch_r524.h src/native_shared_clip_r526.h src/native_shared_ray_enum_r527.h src/native_shared_cardinal_r529.h src/native_shared_postray_r530.h src/native_shared_automap_r531.h src/native_shared_wall_callbacks_r521.inc
 	$* -O0 -g0 -Isrc -fno-inline -ffunction-sections -fdata-sections -c $< -o $@
-build/test_r307_death_%: tests/test_r307_death.c $(R303_INV_SRC) $(R304_INV_HUD) inventory_re12/zt_inventory_hooks_r307.c $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/%_native_game_r307_hooks.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
-	$* $(CFLAGS) -Itests -Iinventory_re12 -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
+build/test_r307_death_%: tests/test_r307_death.c $(R303_INV_SRC) $(R304_INV_HUD) src/inventory/zt_inventory_hooks_r307.c $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/%_native_game_r307_hooks.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
+	$* $(CFLAGS) -Itests -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 .PHONY: test-r307-death
 test-r307-death: build/test_r307_death_gcc build/test_r307_death_clang
 	ZT_AUDIO_DEVICE=null ./build/test_r307_death_gcc "$(ROM)"
 	ZT_AUDIO_DEVICE=null ./build/test_r307_death_clang "$(ROM)"
 .SECONDARY: build/gcc_native_game_r307_hooks.o build/clang_native_game_r307_hooks.o
-build/test_r307_death_gcc build/test_r307_death_clang: inventory_re12/zt_inventory_hooks_r307.h
+build/test_r307_death_gcc build/test_r307_death_clang: src/inventory/zt_inventory_hooks_r307.h
 
 # Original floor changes within a world, using controlled traversal state.
-build/test_r307_floor_%: tests/test_r307_floor.c $(R303_INV_SRC) $(R304_INV_HUD) inventory_re12/zt_inventory_hooks_r307.c $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/%_native_game_r307_hooks.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
-	$* $(CFLAGS) -Itests -Iinventory_re12 -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
+build/test_r307_floor_%: tests/test_r307_floor.c $(R303_INV_SRC) $(R304_INV_HUD) src/inventory/zt_inventory_hooks_r307.c $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/%_native_game_r307_hooks.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
+	$* $(CFLAGS) -Itests -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 .PHONY: test-r307-floor
 test-r307-floor: build/test_r307_floor_gcc build/test_r307_floor_clang
 	ZT_AUDIO_DEVICE=null ./build/test_r307_floor_gcc "$(ROM)"
 	ZT_AUDIO_DEVICE=null ./build/test_r307_floor_clang "$(ROM)"
-build/test_r307_floor_gcc build/test_r307_floor_clang: inventory_re12/zt_inventory_hooks_r307.h
+build/test_r307_floor_gcc build/test_r307_floor_clang: src/inventory/zt_inventory_hooks_r307.h
 
-build/test_r307_world_%: tests/test_r307_world.c $(R303_INV_SRC) $(R304_INV_HUD) inventory_re12/zt_inventory_hooks_r307.c $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/%_native_game_r307_hooks.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
-	$* $(CFLAGS) -Itests -Iinventory_re12 -ffunction-sections -fdata-sections $(filter-out tests/test_r306_world.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
+build/test_r307_world_%: tests/test_r307_world.c $(R303_INV_SRC) $(R304_INV_HUD) src/inventory/zt_inventory_hooks_r307.c $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/%_native_game_r307_hooks.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
+	$* $(CFLAGS) -Itests -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r306_world.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 .PHONY: test-r307-world
 test-r307-world: build/test_r307_world_gcc build/test_r307_world_clang
 	ZT_AUDIO_DEVICE=null ./build/test_r307_world_gcc "$(ROM)"
 	ZT_AUDIO_DEVICE=null ./build/test_r307_world_clang "$(ROM)"
-build/test_r307_world_gcc build/test_r307_world_clang: inventory_re12/zt_inventory_hooks_r307.h tests/test_r306_world.c
+build/test_r307_world_gcc build/test_r307_world_clang: src/inventory/zt_inventory_hooks_r307.h tests/test_r306_world.c
 
 # R308: diagnostic final survivor / fresh campaign.
 build/native_game_r308_hooks.c: build/native_game_r208_adapted.c tools/r308_inventory_hooks.py
 	python3 tools/r308_inventory_hooks.py $< $@
 build/%_native_game_r308_hooks.o: build/native_game_r308_hooks.c src/native_shared_leaves_r520.h src/native_shared_video_transfer_r535.h src/native_shared_projection_r520.h src/native_shared_span_r522.h src/native_shared_setup_r523.h src/native_shared_dispatch_r524.h src/native_shared_clip_r526.h src/native_shared_ray_enum_r527.h src/native_shared_cardinal_r529.h src/native_shared_postray_r530.h src/native_shared_automap_r531.h src/native_shared_wall_callbacks_r521.inc
 	$* -O0 -g0 -Isrc -fno-inline -ffunction-sections -fdata-sections -c $< -o $@
-build/test_r308_gameover_%: tests/test_r308_gameover.c $(R303_INV_SRC) $(R304_INV_HUD) inventory_re12/zt_inventory_hooks_r308.c $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/%_native_game_r308_hooks.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
-	$* $(CFLAGS) -Itests -Iinventory_re12 -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
+build/test_r308_gameover_%: tests/test_r308_gameover.c $(R303_INV_SRC) $(R304_INV_HUD) src/inventory/zt_inventory_hooks_r308.c $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/%_native_game_r308_hooks.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
+	$* $(CFLAGS) -Itests -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 .PHONY: test-r308-gameover
 test-r308-gameover: build/test_r308_gameover_gcc build/test_r308_gameover_clang
 	ZT_AUDIO_DEVICE=null ./build/test_r308_gameover_gcc "$(ROM)"
 	ZT_AUDIO_DEVICE=null ./build/test_r308_gameover_clang "$(ROM)"
 .SECONDARY: build/gcc_native_game_r308_hooks.o build/clang_native_game_r308_hooks.o
-build/test_r308_gameover_gcc build/test_r308_gameover_clang: inventory_re12/zt_inventory_hooks_r308.h
+build/test_r308_gameover_gcc build/test_r308_gameover_clang: src/inventory/zt_inventory_hooks_r308.h
 
 
 # R309 PC continuation codec, intentionally not registered in production.
-build/test_r309_persist_%: tests/test_r309_persist.c $(R303_INV_SRC) inventory_re12/zt_inventory_persist_r309.c inventory_re12/zt_inventory_persist_r309.h | build
-	$* $(CFLAGS) -Itests -Iinventory_re12 $(filter %.c,$^) -lcrypto -o $@
+build/test_r309_persist_%: tests/test_r309_persist.c $(R303_INV_SRC) src/inventory/zt_inventory_persist_r309.c src/inventory/zt_inventory_persist_r309.h | build
+	$* $(CFLAGS) -Itests -Isrc/inventory $(filter %.c,$^) -lcrypto -o $@
 .PHONY: test-r309-persist
 test-r309-persist: build/test_r309_persist_gcc build/test_r309_persist_clang
 	./build/test_r309_persist_gcc "$(ROM)"
@@ -2979,24 +2979,24 @@ test-r309-persist: build/test_r309_persist_gcc build/test_r309_persist_clang
 # Expose original password routines in disposable diagnostic objects only.
 build/r309_password_cpu_%.o: build/%_native_game_r308_hooks.o
 	objcopy --globalize-symbol=f_058720 --globalize-symbol=f_058A74 $< $@
-build/test_r309_password_%: tests/test_r309_password.c inventory_re12/zt_inventory_persist_r309.c inventory_re12/zt_inventory_scroll.c build/r309_password_cpu_%.o
-	$* $(CFLAGS) -Itests -Iinventory_re12 -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -lcrypto -o $@
+build/test_r309_password_%: tests/test_r309_password.c src/inventory/zt_inventory_persist_r309.c src/inventory/zt_inventory_scroll.c build/r309_password_cpu_%.o
+	$* $(CFLAGS) -Itests -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -lcrypto -o $@
 .PHONY: test-r309-password
 test-r309-password: build/test_r309_password_gcc build/test_r309_password_clang
 	./build/test_r309_password_gcc "$(ROM)"
 	./build/test_r309_password_clang "$(ROM)"
 
 # R310 explicit password handoff, real translated decoder in detached RAM.
-build/test_r310_password_gate_%: tests/test_r310_password_gate.c inventory_re12/zt_inventory_password_r310.c inventory_re12/zt_inventory_password_r310.h inventory_re12/zt_inventory_persist_r309.c inventory_re12/zt_inventory_scroll.c build/r309_password_cpu_%.o
-	$* $(CFLAGS) -Itests -Iinventory_re12 -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -lcrypto -o $@
+build/test_r310_password_gate_%: tests/test_r310_password_gate.c src/inventory/zt_inventory_password_r310.c src/inventory/zt_inventory_password_r310.h src/inventory/zt_inventory_persist_r309.c src/inventory/zt_inventory_scroll.c build/r309_password_cpu_%.o
+	$* $(CFLAGS) -Itests -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -lcrypto -o $@
 .PHONY: test-r310-password-gate
 test-r310-password-gate: build/test_r310_password_gate_gcc build/test_r310_password_gate_clang
 	./build/test_r310_password_gate_gcc "$(ROM)"
 	./build/test_r310_password_gate_clang "$(ROM)"
 
 # R311 candidate: separate executable, default-off, launch-latched.
-R311_SRC = $(R303_INV_SRC) $(R304_INV_HUD) inventory_re12/zt_inventory_hooks_r311.c
-R311_FLAGS = $(CFLAGS) -DZT_R311_CANDIDATE -Iinventory_re12
+R311_SRC = $(R303_INV_SRC) $(R304_INV_HUD) src/inventory/zt_inventory_hooks_r311.c
+R311_FLAGS = $(CFLAGS) -DZT_R311_CANDIDATE -Isrc/inventory
 build/zt_pc_r311_%: $(HOST_SRC) $(R158_HOST_SRC) $(R311_SRC) build/%_native_game_r308_hooks.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o build/libzt_recovered_%.a
 	$* $(R311_FLAGS) $(filter %.c %.o %.a,$^) -o $@ $(LDFLAGS) -lX11
 .PHONY: r311-candidate
@@ -3008,7 +3008,7 @@ build/test_r311_candidate_%: $(R311_TEST_SRC) build/%_native_game_r308_hooks.o b
 test-r311-candidate: build/test_r311_candidate_gcc build/test_r311_candidate_clang
 	ZT_AUDIO_DEVICE=null ./build/test_r311_candidate_gcc "$(ROM)"
 	ZT_AUDIO_DEVICE=null ./build/test_r311_candidate_clang "$(ROM)"
-R311_HEADERS = $(wildcard inventory_re12/*.h) src/native_enhancements_r160.h src/native_game_r158.h src/native_present_r158.h
+R311_HEADERS = $(wildcard src/inventory/*.h) src/native_enhancements_r160.h src/native_game_r158.h src/native_present_r158.h
 build/zt_pc_r311_gcc build/zt_pc_r311_clang build/test_r311_candidate_gcc build/test_r311_candidate_clang: $(R311_HEADERS)
 R311_OFF_TEST = tests/test_r311_off_parity.c $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c
 build/test_r311_off_%: $(R311_OFF_TEST) $(R311_SRC) build/%_native_game_r308_hooks.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
@@ -3020,7 +3020,7 @@ test-r311-off: build/test_r311_off_gcc build/test_r311_off_clang build/test_r311
 	@set -e; for cc in gcc clang; do ZT_AUDIO_DEVICE=null ./build/test_r311_off_$$cc "$(ROM)" > build/r311_off_$$cc.log; ZT_AUDIO_DEVICE=null ./build/test_r311_ref_$$cc "$(ROM)" > build/r311_ref_$$cc.log; diff -u build/r311_ref_$$cc.log build/r311_off_$$cc.log; cat build/r311_off_$$cc.log; done
 
 # R312: synchronize the logical inventory after original ammo consumption.
-R312_SRC = $(filter-out inventory_re12/zt_inventory_hooks_r311.c,$(R311_SRC)) inventory_re12/zt_inventory_hooks_r312.c
+R312_SRC = $(filter-out src/inventory/zt_inventory_hooks_r311.c,$(R311_SRC)) src/inventory/zt_inventory_hooks_r312.c
 R312_FLAGS = $(R311_FLAGS) -DZT_R312_CANDIDATE
 build/native_game_r312_hooks.c: build/native_game_r308_hooks.c tools/r312_inventory_hooks.py
 	python3 tools/r312_inventory_hooks.py $< $@
@@ -3053,9 +3053,9 @@ build/zt_pc_r312_gcc build/zt_pc_r312_clang build/test_r312_carousel_gcc build/t
 # R313: the default GCC/Clang build is the current inventory-enabled game.
 # Retain the R312 diagnostic profile until an optimized CPU passes parity.
 R313_FLAGS = $(R312_FLAGS) -DZT_R367_ITEMS -DZT_R313_RELEASE -DZT_R317_CONTINUATION -DZT_R321_CRASH -DZT_R355_WORKER_CRASH
-R316_SRC = inventory_re12/zt_inventory_capture_r316.c inventory_re12/zt_inventory_persist_r309.c
-R317_SRC = $(R312_SRC) $(R316_SRC) inventory_re12/zt_inventory_restore_r317.c inventory_re12/zt_inventory_password_r310.c
-R313_DEPS = new/multiplayer/zt_multiplayer.h src/native_items_r367.c src/native_quicksave_r320.c $(HOST_SRC) $(R158_HOST_SRC) $(R317_SRC) $(R311_HEADERS) $(wildcard inventory_re12/*.h src/*.h src/*.inc) Makefile
+R316_SRC = src/inventory/zt_inventory_capture_r316.c src/inventory/zt_inventory_persist_r309.c
+R317_SRC = $(R312_SRC) $(R316_SRC) src/inventory/zt_inventory_restore_r317.c src/inventory/zt_inventory_password_r310.c
+R313_DEPS = new/multiplayer/zt_multiplayer.h src/native_items_r367.c src/native_quicksave_r320.c $(HOST_SRC) $(R158_HOST_SRC) $(R317_SRC) $(R311_HEADERS) $(wildcard src/inventory/*.h src/*.h src/*.inc) Makefile
 .PHONY: r301-reference
 r301-reference: build/reference_r301/zt_pc build/reference_r301/zt_pc_clang
 
@@ -3158,8 +3158,8 @@ test-r321-crash: build/test_r321_crash_gcc build/test_r321_crash_clang
 	python3 tests/test_r321_crash.py build/test_r321_crash_gcc build/test_r321_crash_clang
 
 # R322: inventory fault-stage reports and malformed projection regression.
-R322_UNIT_SRC = tests/test_r322_inventory_fault.c inventory_re12/zt_inventory_live_r304.c inventory_re12/zt_inventory_hud_r304.c inventory_re12/zt_native_transaction.c inventory_re12/zt_inventory_adapter.c inventory_re12/zt_inventory_scroll.c inventory_re12/zt_passive_route.c
-build/test_r322_fault_%: $(R322_UNIT_SRC) $(wildcard inventory_re12/*.h src/*.h) | build
+R322_UNIT_SRC = tests/test_r322_inventory_fault.c src/inventory/zt_inventory_live_r304.c src/inventory/zt_inventory_hud_r304.c src/inventory/zt_native_transaction.c src/inventory/zt_inventory_adapter.c src/inventory/zt_inventory_scroll.c src/inventory/zt_passive_route.c
+build/test_r322_fault_%: $(R322_UNIT_SRC) $(wildcard src/inventory/*.h src/*.h) | build
 	$* $(R312_FLAGS) -O1 -fsanitize=address,undefined -fno-omit-frame-pointer $(R322_UNIT_SRC) -o $@
 build/r322_level_cpu_%.o: build/%_native_game_r319_hooks.o
 	objcopy --globalize-symbol=f_058720 $< $@
@@ -3173,7 +3173,7 @@ test-r322-inventory: build/test_r322_fault_gcc build/test_r322_fault_clang build
 	ZT_AUDIO_DEVICE=null ./build/test_r322_level32_clang "$(ROM)" mismatch
 
 # R323: actual controller-driven fractional debit and carousel regression.
-build/test_r323_mixed_%: tests/test_r323_mixed.c tests/test_r312_carousel.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c $(wildcard inventory_re12/*.h src/*.h) build/%_native_game_r319_hooks.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r323_mixed_%: tests/test_r323_mixed.c tests/test_r312_carousel.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c $(wildcard src/inventory/*.h src/*.h) build/%_native_game_r319_hooks.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r312_carousel.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 .PHONY: test-r323-mixed
 test-r323-mixed: build/test_r323_mixed_gcc build/test_r323_mixed_clang
@@ -3763,7 +3763,7 @@ build/test_r405_mode_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/mul
 
 build/test_r405_pain_preferences_%: tests/test_r405_pain_preferences.c new/multiplayer/zt_mp_combat.c new/multiplayer/zt_mp_combat.h new/multiplayer/zt_mp_actor_pool.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Iinventory_re12 -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -o $@
 
 build/test_r405_bot_spawn_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r405_bot_spawn.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
@@ -3771,7 +3771,7 @@ build/test_r405_bot_spawn_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c ne
 # R406: isolated actual bot command, synthetic map and sight fixture.
 build/test_r406_bot_goals_%: tests/test_r406_bot_goals.c new/multiplayer/zt_mp_weapon.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_shared_items.c
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Iinventory_re12 -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -o $@
 .PHONY: test-r406-bot-goals
 test-r406-bot-goals: build/test_r406_bot_goals_gcc build/test_r406_bot_goals_clang
 	./build/test_r406_bot_goals_gcc
@@ -3789,7 +3789,7 @@ test-r407-spy-arrows: build/test_r407_spy_arrows_gcc build/test_r407_spy_arrows_
 # R408: stateful host bot navigation regression, synthetic collision map.
 build/test_r408_bot_nav_%: tests/test_r408_bot_nav.c new/multiplayer/zt_mp_weapon.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_combat.h new/multiplayer/zt_mp_weapon.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Iinventory_re12 -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -o $@
 .PHONY: test-r408-bot-nav
 test-r408-bot-nav: build/test_r408_bot_nav_gcc build/test_r408_bot_nav_clang
 	./build/test_r408_bot_nav_gcc
@@ -3799,7 +3799,7 @@ test-r408-bot-nav: build/test_r408_bot_nav_gcc build/test_r408_bot_nav_clang
 R409_FLOOR_SRC = new/multiplayer/zt_mp_weapon.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_gameplay.c new/multiplayer/zt_mp_motion.c new/multiplayer/zt_mp_tile_events.c original_c/player_controls_r10.c original_c/player_collision_r11.c original_c/player_corner_r12.c original_c/tile_events_r13.c original_c/tile_events_r13_tables.c original_c/tile_events_r14.c
 build/test_r409_bot_floors_%: tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) new/multiplayer/zt_mp_combat.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Iinventory_re12 -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -lm -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -lm -o $@
 .PHONY: test-r409-bot-floors
 test-r409-bot-floors: build/test_r409_bot_floors_gcc build/test_r409_bot_floors_clang
 	./build/test_r409_bot_floors_gcc
@@ -3808,7 +3808,7 @@ test-r409-bot-floors: build/test_r409_bot_floors_gcc build/test_r409_bot_floors_
 # R410 retail staircase geometry regression; private verified ROM required.
 build/test_r410_retail_stair_audit_%: tests/test_r410_retail_stair_audit.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) new/multiplayer/zt_mp_combat.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Iinventory_re12 -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
 .PHONY: test-r410-retail-stairs
 test-r410-retail-stairs: build/test_r410_retail_stair_audit_gcc build/test_r410_retail_stair_audit_clang
 	@test -n "$(ROM)" || { echo 'Set ROM to the original retail ROM'; exit 1; }
@@ -3819,7 +3819,7 @@ test-r410-retail-stairs: build/test_r410_retail_stair_audit_gcc build/test_r410_
 # R411: diagonal collision-aware retail staircase routing.
 build/test_r411_retail_stair_routes_%: tests/test_r411_retail_stair_routes.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) new/multiplayer/zt_mp_combat.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Iinventory_re12 -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
 .PHONY: test-r411-retail-stairs
 test-r411-retail-stairs: build/test_r411_retail_stair_routes_gcc build/test_r411_retail_stair_routes_clang
 	@test -n "$(ROM)" || { echo 'Set ROM to the original retail ROM'; exit 1; }
@@ -3828,7 +3828,7 @@ test-r411-retail-stairs: build/test_r411_retail_stair_routes_gcc build/test_r411
 	./build/test_r411_retail_stair_routes_clang "$(ROM)"
 build/test_r411_triangle_routes_%: tests/test_r411_triangle_routes.c tests/test_r408_bot_nav.c new/multiplayer/zt_mp_weapon.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_combat.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Iinventory_re12 -ffunction-sections -fdata-sections $(filter-out tests/test_r408_bot_nav.c,$(filter %.c,$^)) -Wl,--gc-sections -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r408_bot_nav.c,$(filter %.c,$^)) -Wl,--gc-sections -o $@
 .PHONY: test-r411-triangles
 test-r411-triangles: build/test_r411_triangle_routes_gcc build/test_r411_triangle_routes_clang
 	./build/test_r411_triangle_routes_gcc
@@ -3837,7 +3837,7 @@ test-r411-triangles: build/test_r411_triangle_routes_gcc build/test_r411_triangl
 # R412 full floor-region and actual lift shaft routes.
 build/test_r412_retail_region_routes_%: tests/test_r412_retail_region_routes.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) new/multiplayer/zt_mp_combat.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Iinventory_re12 -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
 .PHONY: test-r412-retail-regions
 test-r412-retail-regions: build/test_r412_retail_region_routes_gcc build/test_r412_retail_region_routes_clang
 	@test -n "$(ROM)" || { echo 'Set ROM to the original retail ROM'; exit 1; }
@@ -3848,7 +3848,7 @@ test-r412-retail-regions: build/test_r412_retail_region_routes_gcc build/test_r4
 # R413 real lift intermediate stop and re-entry.
 build/test_r413_lift_stops_%: tests/test_r413_lift_stops.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) new/multiplayer/zt_mp_combat.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Iinventory_re12 -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
 .PHONY: test-r413-lift-stops
 test-r413-lift-stops: build/test_r413_lift_stops_gcc build/test_r413_lift_stops_clang
 	@test -n "$(ROM)" || { echo 'Set ROM to the original retail ROM'; exit 1; }
@@ -3859,7 +3859,7 @@ test-r413-lift-stops: build/test_r413_lift_stops_gcc build/test_r413_lift_stops_
 # R414 live mid-ride retargeting and sealed vestibule recovery.
 build/test_r414_lift_retarget_%: tests/test_r414_lift_retarget.c tests/test_r413_lift_stops.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) new/multiplayer/zt_mp_combat.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Iinventory_re12 -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c tests/test_r413_lift_stops.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c tests/test_r413_lift_stops.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
 .PHONY: test-r414-lift-retarget
 test-r414-lift-retarget: build/test_r414_lift_retarget_gcc build/test_r414_lift_retarget_clang
 	@test -n "$(ROM)" || { echo 'Set ROM to the original retail ROM'; exit 1; }
@@ -4051,7 +4051,7 @@ build/test_r515_quick_turn_%: tests/test_r515_quick_turn.c src/native_present_r1
 	$* $(CFLAGS) -ffunction-sections -fdata-sections $^ -Wl,--gc-sections -o $@
 build/test_r515_bot_combat_%: tests/test_r515_bot_combat.c new/multiplayer/zt_mp_weapon.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_shared_items.c
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Iinventory_re12 -ffunction-sections -fdata-sections $^ -Wl,--gc-sections -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $^ -Wl,--gc-sections -o $@
 build/test_r515_audio_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r515_audio.c new/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 .PHONY: test-r515-host test-r515-audio
@@ -4066,7 +4066,7 @@ test-r515-audio: build/test_r515_audio_gcc build/test_r515_audio_clang
 
 # R518 retail-derived melee projection, stockpile goals and death pose.
 build/test_r518_mp_behavior_%: tests/test_r518_mp_behavior.c new/multiplayer/zt_mp_weapon.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_gameplay.c new/multiplayer/zt_mp_motion.c original_c/player_controls_r10.c src/native_present_r158.c
-	$* $(CFLAGS) -Iinventory_re12 -ffunction-sections -fdata-sections $^ -Wl,--gc-sections -lcrypto -o $@
+	$* $(CFLAGS) -Isrc/inventory -ffunction-sections -fdata-sections $^ -Wl,--gc-sections -lcrypto -o $@
 .PHONY: test-r518-mp
 test-r518-mp: build/test_r518_mp_behavior_gcc build/test_r518_mp_behavior_clang
 	./build/test_r518_mp_behavior_gcc "$(ROM)"

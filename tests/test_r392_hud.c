@@ -1,6 +1,6 @@
 #include "../new/multiplayer/zt_mp_hud.h"
 #include "native_quicksave_r320.h"
-#include "../inventory_re12/zt_inventory_hud_r304.h"
+#include "../src/inventory/zt_inventory_hud_r304.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>

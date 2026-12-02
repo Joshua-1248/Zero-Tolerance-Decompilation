@@ -12,7 +12,7 @@ Native C reconstruction of the Sega Genesis / Mega Drive game Zero Tolerance (19
 | `src/` | Native engine, original register-level translations, and host integration |
 | `src/bzt/` | Beyond Zero Tolerance ROM-specific reconstruction and adapters |
 | `new/` | New campaign-selection and multiplayer code |
-| `inventory_re12/` | Extended inventory integration |
+| `src/inventory/` | Extended inventory integration |
 | `audit_original_engine/` | Recovered code inventory and original-engine audit |
 | `beyond_zero_tolerance/` | Prototype research and documentation |
 | `tests/`, `tools/`, `scripts/` | Verification and development tools |

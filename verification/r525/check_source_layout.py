@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[2]
 assert not (root/'beyond_zero_tolerance'/'source').exists(), 'obsolete BZT source tree exists'
 files=sorted(p.relative_to(root).as_posix() for p in (root/'src/bzt').glob('*') if p.suffix in ('.c','.h'))
 assert files, 'missing BZT source'
-for directory in ('src','new','original_c','inventory_re12','beyond_zero_tolerance'):
+for directory in ('src','new','original_c','src/inventory','beyond_zero_tolerance'):
     for p in (root/directory).rglob('bzt_*'):
         if p.suffix in ('.c','.h','.inc'):
             assert p.is_relative_to(root/'src/bzt'), f'BZT source outside src/bzt: {p}'

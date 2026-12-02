@@ -39,6 +39,4 @@ __pycache__/
 /README_HISTORY.md
 /reports/
 /beyond_zero_tolerance/research/R[0-9]*_*.md
-/inventory_re12/R305_LIFECYCLE_NOTES.md
-/inventory_re12/ZeroTolerance_RE12_Inventory_Hook_Audit.md
 /verification/r*/package.py

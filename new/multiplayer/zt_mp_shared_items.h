@@ -1,7 +1,7 @@
 #ifndef ZT_MP_SHARED_ITEMS_H
 #define ZT_MP_SHARED_ITEMS_H
 #include "zt_mp_pickups.h"
-#include "../../inventory_re12/zt_native_transaction.h"
+#include "../../src/inventory/zt_native_transaction.h"
 /* Single-owner observed lifecycle. A slot that vanishes and reappears gets a
  * new identity. Same-tick reuse needs an explicit retirement from the native
  * allocator; snapshots alone cannot prove it. No native pointers are moved. */
