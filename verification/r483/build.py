@@ -10,7 +10,7 @@ for f in src:
  objs.append(str(p))
 binary='zt_pc' if cc=='gcc' else 'zt_pc_clang'
 subprocess.run([cc,*objs,*rest,'-o','build/'+binary],check=True);subprocess.run(['cp','build/'+binary,binary],check=True)
-exclude=('src_main.c.o','src_gui_x11.c.o','new_multiplayer_zt_mp_mode.c.o')
+exclude=('src_main.c.o','src_gui_x11.c.o','src_multiplayer_zt_mp_mode.c.o')
 for ref in (False,True):
  subprocess.run([cc,*flags,*(['-DR482_REFERENCE'] if ref else []),'tests/test_r483_mp_analog.c',*[o for o in objs if not o.endswith(exclude)],*rest,'-o',f'build/r483_{"reference_" if ref else ""}{cc}'],check=True)
 print('PASS build',cc)

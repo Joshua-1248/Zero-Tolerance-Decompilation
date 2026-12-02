@@ -15,8 +15,8 @@ int zt_mp_hud_frame_zoom(const ZTR158Game *,const ZtMpCombatWorld *,const ZtMpCo
 int zt_mp_hud_weapon_apply(ZTNativeMenuVDP *,const uint8_t *,size_t,const ZtMpWeaponEvent *);
 int zt_mp_hud_frame_weapon(const ZTR158Game *,const ZtMpCombatWorld *,const ZtMpCombatMember *,unsigned,int,const ZtMpWeaponEvent *,uint32_t pixels[320*224],ZtMpFrame *);
 int zt_mp_link_render_peers(uint8_t *,const ZtMpCombatMember *,const ZtMpCombatMember *const [36],uint64_t);
-#include "../../src/native_enhancements_r160.h"
-#include "../../src/native_automap_smooth_r352.h"
+#include "../native_enhancements_r160.h"
+#include "../native_automap_smooth_r352.h"
 int zt_mp_coop_map_markers(ZTR352Markers *,const ZTNativeMenuVDP *,const uint8_t *,size_t,const ZtMpCombatMember *,const ZtMpCombatMember *const [36],uint64_t,unsigned,ZTR352Point,unsigned);
 typedef struct {
     ZTNativeMenuVDP vdp;
@@ -39,6 +39,6 @@ int zt_mp_hud_frame_roster_view(const ZTR160Enhancements *,const ZTR158Game *,co
 int zt_mp_hud_frame_roster_options(const ZTR160Enhancements *,const ZTR158Game *,const ZtMpCombatWorld *,const ZtMpCombatMember *,unsigned,int,const ZtMpWeaponEvent *,const ZtMpCombatMember *const [36],uint64_t,uint32_t [320*224],ZtMpFrame *);
 int zt_mp_hud_frame_roster(const ZTR158Game *,const ZtMpCombatWorld *,const ZtMpCombatMember *,unsigned,int,const ZtMpWeaponEvent *,const ZtMpCombatMember *const [36],uint64_t,uint32_t [320*224],ZtMpFrame *);
 /* HD HUD matches the neutral reference, but never overwrites native flash pixels. */
-#include "../../src/native_hud_assets_r275.h"
+#include "../native_hud_assets_r275.h"
 size_t zt_mp_hud_draw_hd(const ZtMpRenderView *,const ZTR274Hud *,const ZTR275Hud *,const uint8_t *,size_t,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,ZTR274HudPixel,void *);
 #endif

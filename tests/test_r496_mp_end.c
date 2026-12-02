@@ -1,4 +1,4 @@
-#include "../new/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_mode.c"
 #include <assert.h>
 int main(int argc,char **argv){assert(argc==2);uint8_t *rom=malloc(2097152);FILE*f=fopen(argv[1],"rb");assert(rom&&f&&fread(rom,1,2097152,f)==2097152);fclose(f);unsigned cases=0,frames=0;
 for(unsigned expanded=0;expanded<2;expanded++)for(unsigned layout=0;layout<3;layout++){

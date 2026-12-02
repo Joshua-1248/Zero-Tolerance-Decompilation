@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory(prefix='zt_r253_') as d:
         if os.environ.get('ZT_CC') and cc != os.environ['ZT_CC']:
             continue
         print(cc, flush=True)
-        flags = ['-O2', '-g', '-std=c11', '-Wall', '-Wextra', '-Werror', '-pedantic', '-Isrc', '-Ioriginal_c', '-ffunction-sections', '-fdata-sections']
+        flags = ['-O2', '-g', '-std=c11', '-Wall', '-Wextra', '-Werror', '-pedantic', '-Isrc', '-Isrc/original_c', '-ffunction-sections', '-fdata-sections']
         if os.environ.get('ZT_SANITIZE') == '1':
             flags += ['-O1', '-fsanitize=address,undefined', '-fno-omit-frame-pointer']
         obj = work/'reference.o'

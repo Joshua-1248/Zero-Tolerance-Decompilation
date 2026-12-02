@@ -1,5 +1,5 @@
 /* R463: execute the original full patrol callback at both detection edges. */
-#include "../new/multiplayer/zt_mp_actor_pool.h"
+#include "../src/multiplayer/zt_mp_actor_pool.h"
 #include "../src/native_m68k_rt_r158.h"
 #include <assert.h>
 #include <stdio.h>

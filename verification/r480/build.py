@@ -5,7 +5,7 @@ for f in ('src/main.c','src/native_window3d_r176.c','src/gui_x11.c'):
 subprocess.run([k,*obj,*rest,'-o',out,'-pthread'],check=True)
 # Test includes implementation (and oracle), exclude duplicate production object, GUI and main.
 allobj=obj[:]
-obj=[x for x in obj if not x.endswith(('src_gui_x11.c.o','src_main.c.o','src_native_window3d_r176.c.o','new_multiplayer_zt_mp_mode.c.o'))]
+obj=[x for x in obj if not x.endswith(('src_gui_x11.c.o','src_main.c.o','src_native_window3d_r176.c.o','src_multiplayer_zt_mp_mode.c.o'))]
 subprocess.run([k,*flags,'tests/test_r480_wall_perf.c','tests/r480_wall_reference.c',*obj,*rest,'-o',f'build/r480_test_{k}','-pthread'],check=True)
 
 obj=[x for x in allobj if not x.endswith(("src_gui_x11.c.o","src_main.c.o"))]

@@ -6,7 +6,7 @@ src = [x for x in cmd if x.endswith('.c')]
 flags = [x for x in cmd[1:] if x not in src and not x.endswith(('.a','.o')) and not x.startswith(('-l','-Wl,'))]
 rest = [x for x in cmd[1:] if x not in src and (x.endswith(('.a','.o')) or x.startswith(('-l','-Wl,')))]
 root = pathlib.Path(f'build/r488_objects_{cc}')
-exclude = {'src/main.c','src/gui_x11.c','new/multiplayer/zt_mp_mode.c'}
+exclude = {'src/main.c','src/gui_x11.c','src/multiplayer/zt_mp_mode.c'}
 objs = [str(root/(f.replace('/','_')+'.o')) for f in src if f not in exclude]
 # Objects must be rebuilt from the matching revision first. This harness
 # includes the production mode translation unit in each test.

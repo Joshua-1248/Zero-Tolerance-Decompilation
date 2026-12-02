@@ -19,7 +19,7 @@ int zt_mp_damage_stage(ZtMpDamageActor *,unsigned level,uint16_t magnitude,const
  * The callback must execute D800 (ordinary) or D7DC (fire) and return 1
  * only on a normal return. No live hardware, actor pool or world effects.
  * Caller supplies genuine hit magnitude and direction; no hit detection. */
-#include "../../src/inventory/zt_native_transaction.h"
+#include "../inventory/zt_native_transaction.h"
 typedef int (*ZtMpNativeHit)(void *,uint8_t *,const uint8_t *,size_t,unsigned,uint16_t,uint16_t,uint16_t);
 int zt_mp_native_hit(uint8_t *actor_ram,struct zt_native_bank *bank,unsigned level,unsigned fire,uint16_t magnitude,uint16_t dx,uint16_t dy,const uint8_t *rom,size_t len,ZtMpNativeHit,void *user);
 #endif

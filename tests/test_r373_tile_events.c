@@ -2,7 +2,7 @@
  * Synthetic interior tiles select all 12 handlers; no claim of live gameplay. */
 #include "native_game_r158.h"
 #include "retail_rom_check.h"
-#include "../new/multiplayer/zt_mp_tile_events.h"
+#include "../src/multiplayer/zt_mp_tile_events.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>

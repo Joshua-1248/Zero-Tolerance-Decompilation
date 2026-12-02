@@ -1,6 +1,6 @@
 /* Retail SP weapon snapshot and native flash-bank separation. */
 #include "../src/gui_x11.c"
-#include "../new/multiplayer/zt_mp_boot.h"
+#include "../src/multiplayer/zt_mp_boot.h"
 #include <assert.h>
 static ZTR158Game g;
 static uint8_t rom[2097152],layer[256*88*4],layer0[256*88*4],owners[256*88],owners0[256*88],palette[320*224],under[320*224],fg[256*80];

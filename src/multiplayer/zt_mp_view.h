@@ -1,7 +1,7 @@
 #ifndef ZT_MP_VIEW_H
 #define ZT_MP_VIEW_H
 #include "zt_mp_combat.h"
-#include "../../src/native_present_r158.h"
+#include "../native_present_r158.h"
 /* R389 viewport only: original initialized same-level/floor VDP scene,
  * authoritative world RAM and an independently selected participant pose.
  * No player HUD, weapon sprite, remote-player sprites or audio device.

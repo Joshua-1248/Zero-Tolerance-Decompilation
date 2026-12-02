@@ -12,10 +12,10 @@ def table(name,header,rows):
  with (out/name).open('w',newline='') as f:
   w=csv.writer(f,delimiter='\t',lineterminator='\n');w.writerow(header);w.writerows(rows)
 files=[]
-for directory in ('original_c','src','new','tools','scripts','tests'):
+for directory in ('src','tools','scripts','tests'):
  for p in sorted((root/directory).rglob('*')):
   if p.is_file() and p.suffix in ('.c','.h','.cpp','.py','.json','.S','.s','.asm'):
-   b=p.read_bytes();files.append((str(p.relative_to(root)),len(b),len(b.splitlines()),sha(b),directory))
+   b=p.read_bytes();files.append((str(p.relative_to(root)),len(b),len(b.splitlines()),sha(b),'original_c' if p.is_relative_to(root/'src/original_c') else directory))
 table('source_inventory.tsv',['path','bytes','lines','sha256','tree'],files)
 mods=['src/native_game_r158_gen.c','src/native_view_r158_gen.c']; rows=[]; routines=[]; edges=[]; refs=[]; hooks=[]; allpc=set(); stats={}
 fn=re.compile(r'^static void f_([0-9A-F]+)\(ZTCpu \*c\) \{'); step=re.compile(r'STEP\(c,0x([0-9A-F]+)U,'); call=re.compile(r'\bf_([0-9A-F]+)\(c\)'); frame=re.compile(r'%fp@\((-?\d+)\)'); hook=re.compile(r'\b(zt_r\d+_\w+)\(c(?:,|\))'); comm=re.compile(r'/\*\s*(.*?)\s*\*/');

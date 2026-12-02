@@ -1,4 +1,4 @@
-#include "../new/multiplayer/zt_multiplayer.h"
+#include "../src/multiplayer/zt_multiplayer.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>

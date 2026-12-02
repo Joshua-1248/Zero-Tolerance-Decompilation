@@ -1,4 +1,4 @@
-#include "../new/multiplayer/zt_mp_combat.h"
+#include "../src/multiplayer/zt_mp_combat.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>

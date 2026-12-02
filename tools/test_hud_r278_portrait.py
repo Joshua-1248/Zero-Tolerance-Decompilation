@@ -9,5 +9,5 @@ with tempfile.TemporaryDirectory() as tmp:
  im=Image.new('RGB',tuple(a.size));im.putdata([(255,x%256,y%256) for y in range(im.height) for x in range(im.width)]);im.save(art)
  for cc in ('gcc','clang'):
   exe=pack/f'test_{cc}';flags=['-O1','-g','-fsanitize=address,undefined','-fno-omit-frame-pointer'] if a.sanitize else ['-O2','-Wall','-Wextra','-Werror','-pedantic']
-  subprocess.run([cc,'-std=c11',*flags,'-Isrc','-Ioriginal_c','tests/test_r278_portrait.c','src/native_hud_assets_r275.c','-lpng','-o',str(exe)],cwd=root,check=True)
+  subprocess.run([cc,'-std=c11',*flags,'-Isrc','-Isrc/original_c','tests/test_r278_portrait.c','src/native_hud_assets_r275.c','-lpng','-o',str(exe)],cwd=root,check=True)
   subprocess.run([str(exe),str(a.rom.resolve()),str(a.capture.resolve()),str(pack)],check=True)

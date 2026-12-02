@@ -1,4 +1,4 @@
-#include "../new/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_mode.c"
 #include <assert.h>
 static void position(ZtMpCombatMember*m,const uint8_t*rom,unsigned floor,unsigned cell){
     uint8_t*r=m->ram;put(r,0x1028,floor);put(r,0xdec,256*(cell%32)+128);put(r,0xdee,256*(cell/32)+128);put(r,0xe04,0);put(r,0xe00,word(rom,0x8124));put(r,0xe02,word(rom,0x8126));lng(r,0x1024,0xff0000+GRID+1024*floor);lng(r,0xe12,0xff0000+GRID+1024*floor+cell);lng(r,0xe16,0xff0000+GRID+1024*floor+cell);

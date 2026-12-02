@@ -10,7 +10,7 @@ with tempfile.TemporaryDirectory() as t:
     for i,f in enumerate(sorted((dst/'reference'/'weapons').glob('*.png'))):Image.new('RGBA',(1254+i,107+i),(255,0,255,255)).save(dst/'weapons'/f.name)
     for cc in ('gcc','clang'):
         if a.sanitize:
-            exe=dst/f'san_{cc}';subprocess.run([cc,'-O1','-g','-std=c11','-Ioriginal_c','-Isrc','-ffunction-sections','-fdata-sections','-fsanitize=address,undefined','-fno-omit-frame-pointer','tests/test_r280_weapon.c','src/native_hud_assets_r275.c','src/native_menu_vdp.c','-Wl,--gc-sections','-lpng','-o',str(exe)],cwd=root,check=True)
+            exe=dst/f'san_{cc}';subprocess.run([cc,'-O1','-g','-std=c11','-Isrc/original_c','-Isrc','-ffunction-sections','-fdata-sections','-fsanitize=address,undefined','-fno-omit-frame-pointer','tests/test_r280_weapon.c','src/native_hud_assets_r275.c','src/native_menu_vdp.c','-Wl,--gc-sections','-lpng','-o',str(exe)],cwd=root,check=True)
         else:
             exe=root/f'build/test_r280_{cc}';subprocess.run(['make',f'build/test_r280_{cc}'],cwd=root,check=True)
         subprocess.run([str(exe),str(dst),str(a.capture.resolve()),str(a.extra.resolve())],check=True)

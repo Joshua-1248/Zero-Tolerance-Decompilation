@@ -4,7 +4,7 @@
 #include "zt_mp_view.h"
 #include "zt_mp_live_audio.h"
 #include "zt_mp_pad.h"
-#include "../../src/native_quicksave_r320.h"
+#include "../native_quicksave_r320.h"
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
 #include <X11/keysym.h>

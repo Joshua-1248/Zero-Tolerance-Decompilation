@@ -1,7 +1,7 @@
 #ifndef ZT_MP_TILE_EVENTS_H
 #define ZT_MP_TILE_EVENTS_H
 #include "zt_mp_motion.h"
-#include "../../original_c/tile_events_r14.h"
+#include "../original_c/tile_events_r14.h"
 /* Experimental scoped tile-event state, not a complete level context.
  * One owner per level. Captured queue records remain owned by the level;
  * consuming them is an explicit host operation, never an implicit reset. */

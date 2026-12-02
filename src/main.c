@@ -1,11 +1,11 @@
 #include "port.h"
 #ifdef ZT_R505_CAMPAIGNS
-#include "../new/campaign/zt_campaign_select.h"
+#include "campaign/zt_campaign_select.h"
 #include "bzt/bzt_native.h"
 #include "bzt/bzt_frontend_runtime.h"
 #endif
 #ifdef ZT_R393_LAUNCH
-#include "../new/multiplayer/zt_mp_launch.h"
+#include "multiplayer/zt_mp_launch.h"
 #endif
 #ifdef ZT_R321_CRASH
 #include "native_crash_r321.h"

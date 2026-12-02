@@ -1,5 +1,5 @@
 #include "zt_mp_native_observe.h"
-#include "../../src/native_game_r158.h"
+#include "../native_game_r158.h"
 #include <string.h>
 static unsigned word(const uint8_t*r,unsigned a){return (unsigned)r[a]*256u+r[a+1];}
 static int signedword(unsigned v){return v>=32768u?(int)v-65536:(int)v;}

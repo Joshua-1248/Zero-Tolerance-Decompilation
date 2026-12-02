@@ -1,6 +1,6 @@
 #include "zt_mp_motion.h"
 #include <string.h>
-#include "../../original_c/player_corner_r12.h"
+#include "../original_c/player_corner_r12.h"
 static unsigned w(const uint8_t*r,unsigned a){return (unsigned)r[a]*256u+r[a+1];}
 static int sw(const uint8_t*r,unsigned a){unsigned v=w(r,a);return v>=32768u?(int)v-65536:(int)v;}
 int zt_mp_motion_world(const uint8_t*r,const uint8_t*rom,size_t len,ZtMpMotionWorld*out){

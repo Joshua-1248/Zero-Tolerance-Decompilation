@@ -1,9 +1,9 @@
 #ifdef R484_REFERENCE
 #include "../verification/r485/zt_mp_mode_r484_reference.h"
 #else
-#include "../new/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_mode.c"
 #endif
-#include "../new/multiplayer/zt_mp_turn_input.h"
+#include "../src/multiplayer/zt_mp_turn_input.h"
 #include "native_controls_r159.h"
 #include <assert.h>
 static ZtMpCommand sample(int jump,int crouch,int axis,unsigned *own,int commit){

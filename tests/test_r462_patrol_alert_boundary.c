@@ -1,5 +1,5 @@
 /* R462: native reaction comparisons at the inclusive alert-distance boundary. */
-#include "../new/multiplayer/zt_mp_actor_pool.h"
+#include "../src/multiplayer/zt_mp_actor_pool.h"
 #include "../src/native_m68k_rt_r158.h"
 #include <assert.h>
 #include <stdio.h>

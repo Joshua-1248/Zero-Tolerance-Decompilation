@@ -1,6 +1,6 @@
 /* Exercise the production X11 fullscreen checkpoint composition, with the
  * original sequence in a host-clocked worker rather than synthetic RGB. */
-#include "../new/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_mode.c"
 #include "../src/gui_x11.c"
 #include <assert.h>
 int main(int argc,char **argv){

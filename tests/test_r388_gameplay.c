@@ -2,7 +2,7 @@
  * actual coordinator ticks. Native CPU exports are test-only. */
 #include "native_game_r158.h"
 #include "retail_rom_check.h"
-#include "../new/multiplayer/zt_mp_gameplay.h"
+#include "../src/multiplayer/zt_mp_gameplay.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>

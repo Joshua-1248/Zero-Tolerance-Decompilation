@@ -5,7 +5,7 @@
 #define main r388_main_unused
 #include "test_r388_gameplay.c"
 #undef main
-#include "../new/multiplayer/zt_mp_weapon.h"
+#include "../src/multiplayer/zt_mp_weapon.h"
 static unsigned stage_seen,spawn_count,displaced_count,changed_projectiles;
 static uint8_t live[65536];
 static unsigned asr2(unsigned x){int n=(int16_t)x;return (uint16_t)(n>=0?n/4:-((-n+3)/4));}

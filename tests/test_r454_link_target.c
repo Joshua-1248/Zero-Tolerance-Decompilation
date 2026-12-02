@@ -1,6 +1,6 @@
 /* Compare two-participant target policy directly with original System Link
  * $1649C, using synthetic map collision tables, no retail ROM required. */
-#include "../new/multiplayer/zt_mp_actor_pool.h"
+#include "../src/multiplayer/zt_mp_actor_pool.h"
 #include "../src/native_m68k_rt_r158.h"
 #include <assert.h>
 #include <stdio.h>

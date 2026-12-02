@@ -3,10 +3,10 @@
 #define main r388_main_unused
 #include "test_r388_gameplay.c"
 #undef main
-#include "../new/multiplayer/zt_mp_boot.h"
-#include "../new/multiplayer/zt_mp_spawn.h"
-#include "../new/multiplayer/zt_mp_hud.h"
-#include "../new/multiplayer/zt_mp_weapon.h"
+#include "../src/multiplayer/zt_mp_boot.h"
+#include "../src/multiplayer/zt_mp_spawn.h"
+#include "../src/multiplayer/zt_mp_hud.h"
+#include "../src/multiplayer/zt_mp_weapon.h"
 #include "native_game_r158_gen.h"
 extern void f_011C2C(ZTCpu *);
 static uint8_t target_ram[65536];

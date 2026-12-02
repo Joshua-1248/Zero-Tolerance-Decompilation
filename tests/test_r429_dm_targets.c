@@ -3,7 +3,7 @@
 #define main r388_main_unused
 #include "test_r388_gameplay.c"
 #undef main
-#include "../new/multiplayer/zt_mp_weapon.h"
+#include "../src/multiplayer/zt_mp_weapon.h"
 extern void f_011C2C(ZTCpu *);
 #define POOL 0x11e8u
 #define REC 76u

@@ -21,5 +21,5 @@ with tempfile.TemporaryDirectory() as d:
  for cc in ('gcc','clang'):
   for test in ('test_r552_impact','test_r553_actor_scheduler','test_r554_impact_render','test_r555_shot_plan','test_r556_target_filter'):
    exe=Path(d)/(cc+'_'+test)
-   subprocess.run([cc,'-O2','-std=c11','-Wall','-Wextra','-Werror','-pedantic','-Ioriginal_c','-Isrc','-ffunction-sections','-fdata-sections',str(p),'original_c/player_collision_r11.c','tests/'+test+'.c',*(['src/bzt/bzt_renderer_setup.c','src/bzt/bzt_native.c'] if test=='test_r554_impact_render' else []),'-Wl,--gc-sections','-o',str(exe)],check=True)
+   subprocess.run([cc,'-O2','-std=c11','-Wall','-Wextra','-Werror','-pedantic','-Isrc/original_c','-Isrc','-ffunction-sections','-fdata-sections',str(p),'src/original_c/player_collision_r11.c','tests/'+test+'.c',*(['src/bzt/bzt_renderer_setup.c','src/bzt/bzt_native.c'] if test=='test_r554_impact_render' else []),'-Wl,--gc-sections','-o',str(exe)],check=True)
    print(cc,test,flush=True);subprocess.run([str(exe),str(rom)],check=True)

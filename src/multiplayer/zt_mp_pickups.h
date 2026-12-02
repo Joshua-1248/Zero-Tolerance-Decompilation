@@ -1,7 +1,7 @@
 #ifndef ZT_MP_PICKUPS_H
 #define ZT_MP_PICKUPS_H
 #include "zt_multiplayer.h"
-#include "../../original_c/item_inventory_r24.h"
+#include "../original_c/item_inventory_r24.h"
 /* Detached original five-slot inventory stage. No live actor callbacks,
  * extended bank, health pickups, link transport or rendering are executed. */
 #define ZT_MP_NATIVE_SLOTS 64u

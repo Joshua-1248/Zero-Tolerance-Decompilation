@@ -1,7 +1,7 @@
 #include "zt_mp_lifecycle.h"
 #include "zt_mp_gameplay.h"
-#include "../../src/native_texture_clock_r209.h"
-#include "../../src/native_m68k_rt_r158.h"
+#include "../native_texture_clock_r209.h"
+#include "../native_m68k_rt_r158.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

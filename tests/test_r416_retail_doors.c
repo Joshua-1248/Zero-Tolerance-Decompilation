@@ -1,5 +1,5 @@
-#include "../new/multiplayer/zt_mp_mode.c"
-#include "../original_c/tile_events_r13.h"
+#include "../src/multiplayer/zt_mp_mode.c"
+#include "../src/original_c/tile_events_r13.h"
 #include <assert.h>
 static void place(ZtMpCombatMember*m,const uint8_t*rom,unsigned f,unsigned cell,unsigned heading){
  uint8_t*r=m->ram;unsigned grid=GRID+1024*f;

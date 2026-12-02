@@ -1,4 +1,4 @@
-#include "../new/multiplayer/zt_mp_lifecycle.h"
+#include "../src/multiplayer/zt_mp_lifecycle.h"
 #include "../src/native_game_r158.h"
 #include <assert.h>
 #include <stdio.h>

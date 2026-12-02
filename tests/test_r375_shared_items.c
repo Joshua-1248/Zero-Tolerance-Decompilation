@@ -1,8 +1,8 @@
 #define main r374_main_unused
 #include "test_r374_pickups.c"
 #undef main
-#include "../new/multiplayer/zt_mp_shared_items.h"
-#include "../new/multiplayer/zt_mp_damage.h"
+#include "../src/multiplayer/zt_mp_shared_items.h"
+#include "../src/multiplayer/zt_mp_damage.h"
 extern void f_00D800(ZTCpu *);
 extern void f_00D7DC(ZTCpu *);
 extern void f_00D7C0(ZTCpu *);

@@ -1,7 +1,7 @@
 #define main r374_main_unused
 #include "test_r374_pickups.c"
 #undef main
-#include "../new/multiplayer/zt_mp_actor_pool.h"
+#include "../src/multiplayer/zt_mp_actor_pool.h"
 extern void f_0131E8(ZTCpu *);
 static uint8_t ref[65536],before[65536];
 static unsigned at(unsigned i){return 0x11e8u+i*76u;}
@@ -22,7 +22,7 @@ static Trace native_pass(void){
 static void init_actor(unsigned a,unsigned floor,unsigned x,unsigned y,unsigned state,unsigned timer){
     w(a+32,x);w(a+34,y);w(a+56,x+24);w(a+58,y);ram[a+50]=floor;ram[a+52]=state;ram[a+53]=timer;w(a+54,200);l(a+18,0x1a92a);l(a+6,0xff119c);l(a+22,0x13298);
 }
-#include "../new/multiplayer/zt_mp_combat.h"
+#include "../src/multiplayer/zt_mp_combat.h"
 extern void f_00D800(ZTCpu *);
 extern void f_00D7DC(ZTCpu *);
 static uint8_t players[3][65536],initial[3][65536],expected[65536];

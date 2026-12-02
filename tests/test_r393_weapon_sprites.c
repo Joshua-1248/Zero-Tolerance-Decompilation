@@ -1,8 +1,8 @@
 #define main r388_main_unused
 #include "test_r388_gameplay.c"
 #undef main
-#include "../new/multiplayer/zt_mp_weapon.h"
-#include "../new/multiplayer/zt_mp_view.h"
+#include "../src/multiplayer/zt_mp_weapon.h"
+#include "../src/multiplayer/zt_mp_view.h"
 #include "native_quicksave_r320.h"
 static uint8_t target_ram[65536];
 static void armed(uint8_t*r,unsigned level,unsigned floor,unsigned k,unsigned x,unsigned y){
@@ -37,7 +37,7 @@ static void npc_and_rollback(void){
     }
     puts("PASS native NPC injury via participant weapon, other-floor exclusion and late scheduler rollback");
 }
-#include "../new/multiplayer/zt_mp_hud.h"
+#include "../src/multiplayer/zt_mp_hud.h"
 int main(int argc,char**argv){assert(argc==2);FILE*f=fopen(argv[1],"rb");assert(f&&fread(rom,1,sizeof rom,f)==sizeof rom);fclose(f);assert(zt_test_is_exact_retail_rom(rom,sizeof rom));
     for(unsigned k=0;k<=14;k=k? k+2:8){
         init_world(world_ram,16);armed(private_ram,16,0,k,3200,3200);armed(target_ram,16,0,8,3320,3200);if(!k){put(private_ram,0x1038,0);put(private_ram,0x1030,3);}ZtMpActorLife life={0};assert(zt_mp_pool_refresh(world_ram,&life));ZtMpCombatMember m[36]={{0}};m[0]=(ZtMpCombatMember){private_ram,NULL,1};m[1]=(ZtMpCombatMember){target_ram,NULL,1};

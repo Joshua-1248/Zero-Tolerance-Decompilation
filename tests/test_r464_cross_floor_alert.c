@@ -1,6 +1,6 @@
 /* R464: exercise the recovered full hit and patrol callbacks on two floors.
  * Distinct reference-only owner records stand in for independent participants. */
-#include "../new/multiplayer/zt_mp_actor_pool.h"
+#include "../src/multiplayer/zt_mp_actor_pool.h"
 #include "../src/native_m68k_rt_r158.h"
 #include <assert.h>
 #include <stdio.h>

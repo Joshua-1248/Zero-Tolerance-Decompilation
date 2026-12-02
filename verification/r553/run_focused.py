@@ -21,5 +21,5 @@ with tempfile.TemporaryDirectory() as d:
  for cc in ('gcc','clang'):
   for test in ('test_r552_impact','test_r553_actor_scheduler'):
    exe=Path(d)/(cc+'_'+test)
-   subprocess.run([cc,'-O2','-std=c11','-Wall','-Wextra','-Werror','-pedantic','-Ioriginal_c','-Isrc',str(p),'original_c/player_collision_r11.c','tests/'+test+'.c','-o',str(exe)],check=True)
+   subprocess.run([cc,'-O2','-std=c11','-Wall','-Wextra','-Werror','-pedantic','-Isrc/original_c','-Isrc',str(p),'src/original_c/player_collision_r11.c','tests/'+test+'.c','-o',str(exe)],check=True)
    print(cc,test,flush=True);subprocess.run([str(exe),str(rom)],check=True)

@@ -1,7 +1,7 @@
 #define main r388_main_unused
 #include "test_r388_gameplay.c"
 #undef main
-#include "../new/multiplayer/zt_mp_lifecycle.h"
+#include "../src/multiplayer/zt_mp_lifecycle.h"
 static ZtMpArmedDriver driver={{rom,sizeof rom,zt_mp_combat_native_hit,NULL},2,1,NULL};
 static ZtMpBackend ops={new_level,free_level,new_member,free_member,attach,detach,zt_mp_armed_coordinator_tick,no_render};
 static void start390(ZtMpSession*s,unsigned mode,unsigned limit,unsigned humans,unsigned bots){

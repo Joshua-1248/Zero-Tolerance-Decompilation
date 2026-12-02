@@ -1,5 +1,5 @@
 /* R460: independent native reaction calls with each soldier's owner projected. */
-#include "../new/multiplayer/zt_mp_actor_pool.h"
+#include "../src/multiplayer/zt_mp_actor_pool.h"
 #include "../src/native_m68k_rt_r158.h"
 #include <assert.h>
 #include <stdio.h>

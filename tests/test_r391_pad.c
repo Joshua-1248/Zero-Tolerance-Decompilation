@@ -1,4 +1,4 @@
-#include "../new/multiplayer/zt_mp_pad.h"
+#include "../src/multiplayer/zt_mp_pad.h"
 #include <linux/joystick.h>
 #include <assert.h>
 #include <unistd.h>

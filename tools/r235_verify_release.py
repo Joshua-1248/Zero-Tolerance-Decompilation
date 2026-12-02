@@ -17,7 +17,7 @@ def digest(path):
 
 
 def originals(root):
-    return sorted([p.relative_to(root) for p in (root/'original_c').rglob('*') if p.is_file()] +
+    return sorted([p.relative_to(root) for p in (root/('src/original_c' if (root/'src/original_c').is_dir() else 'original_c')).rglob('*') if p.is_file()] +
                   [Path('src')/name for name in ('native_game_r158_gen.c', 'native_view_r158_gen.c', 'native_z80_r164_gen.c')])
 
 

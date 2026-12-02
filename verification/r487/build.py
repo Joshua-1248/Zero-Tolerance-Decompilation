@@ -5,17 +5,17 @@ cmd=shlex.split(line);j=cmd.index('-o');cmd=cmd[:j]+cmd[j+2:];src=[x for x in cm
 objs=[]
 for f in src:
  o=f.replace('/','_')+'.o';p=next((d/o for d in roots if (d/o).exists()),roots[0]/o)
- if (f in ('src/main.c','src/gui_x11.c','new/multiplayer/zt_mp_mode.c','new/multiplayer/zt_mp_hud.c') and '--tests-only' not in sys.argv) or not p.exists():
+ if (f in ('src/main.c','src/gui_x11.c','src/multiplayer/zt_mp_mode.c','src/multiplayer/zt_mp_hud.c') and '--tests-only' not in sys.argv) or not p.exists():
   p=roots[0]/o;subprocess.run([cc,*flags,'-c',f,'-o',str(p)],check=True)
  objs.append(str(p))
 binary='zt_pc' if cc=='gcc' else 'zt_pc_clang'
 subprocess.run([cc,*objs,*rest,'-o','build/'+binary],check=True);subprocess.run(['cp','build/'+binary,binary],check=True)
-exclude=('src_main.c.o','src_gui_x11.c.o','new_multiplayer_zt_mp_mode.c.o')
+exclude=('src_main.c.o','src_gui_x11.c.o','src_multiplayer_zt_mp_mode.c.o')
 for test in ('r487_mp_inventory','r487_mp_feedback','r486_mp_selection','r485_mp_jump','r484_mp_analog'):
  subprocess.run([cc,*flags,'tests/test_'+test+'.c',*[o for o in objs if not o.endswith(exclude)],*rest,'-o',f'build/{test}_{cc}'],check=True)
 print('PASS build',cc)
 # R486 regression reference: exact archived host mode and HUD sources, with
 # the same unchanged game and engine objects.
 ref=roots[0]/'zt_mp_hud_r486_reference.o'
-subprocess.run([cc,*flags,'-Inew/multiplayer','-x','c','-c','verification/r487/zt_mp_hud_r486_reference.h','-o',str(ref)],check=True)
-subprocess.run([cc,*flags,'-Inew/multiplayer','-DR486_REFERENCE','tests/test_r487_mp_inventory.c',*[o for o in objs if not o.endswith(exclude+('new_multiplayer_zt_mp_hud.c.o',))],str(ref),*rest,'-o',f'build/r487_inventory_reference_{cc}'],check=True)
+subprocess.run([cc,*flags,'-Isrc/multiplayer','-x','c','-c','verification/r487/zt_mp_hud_r486_reference.h','-o',str(ref)],check=True)
+subprocess.run([cc,*flags,'-Isrc/multiplayer','-DR486_REFERENCE','tests/test_r487_mp_inventory.c',*[o for o in objs if not o.endswith(exclude+('src_multiplayer_zt_mp_hud.c.o',))],str(ref),*rest,'-o',f'build/r487_inventory_reference_{cc}'],check=True)

@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[2]
 assert not (root/'beyond_zero_tolerance'/'source').exists(), 'obsolete BZT source tree exists'
 files=sorted(p.relative_to(root).as_posix() for p in (root/'src/bzt').glob('*') if p.suffix in ('.c','.h'))
 assert files, 'missing BZT source'
-for directory in ('src','new','original_c','src/inventory','beyond_zero_tolerance'):
+for directory in ('src','beyond_zero_tolerance'):
     for p in (root/directory).rglob('bzt_*'):
         if p.suffix in ('.c','.h','.inc'):
             assert p.is_relative_to(root/'src/bzt'), f'BZT source outside src/bzt: {p}'
@@ -17,7 +17,7 @@ for variable, suffix in [('R505_CAMPAIGN_SRC','.c'),('R505_CAMPAIGN_HDR','.h')]:
     expected={p for p in files if p.endswith(suffix)}
     assert actual==expected,(variable,sorted(expected-actual),sorted(actual-expected))
 old='beyond_zero_tolerance/'+'source'
-for directory in ('src','new','tests','tools','scripts','verification'):
+for directory in ('src','tests','tools','scripts','verification'):
     for p in (root/directory).rglob('*'):
         if p.is_file() and p.suffix in ('.c','.h','.inc','.py','.sh'):
             assert old not in p.read_text(errors='replace'), f'obsolete build/test path: {p}'

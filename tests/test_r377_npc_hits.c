@@ -1,7 +1,7 @@
 #define main r374_main_unused
 #include "test_r374_pickups.c"
 #undef main
-#include "../new/multiplayer/zt_mp_actor_pool.h"
+#include "../src/multiplayer/zt_mp_actor_pool.h"
 extern void f_016B02(ZTCpu *);
 extern void f_01C902(ZTCpu *);
 extern void f_01C8F4(ZTCpu *);

@@ -2,7 +2,7 @@
 #define ZT_MP_MODE_H
 #include "zt_multiplayer.h"
 #include "zt_mp_hud.h"
-#include "../../src/native_enhancements_r160.h"
+#include "../native_enhancements_r160.h"
 typedef struct ZtMpMode ZtMpMode;
 /* Host owns window, event pump, clock, settings and mode lifetime. No host I/O
  * or secondary main loop inside this module. Native adapters are transitional. */

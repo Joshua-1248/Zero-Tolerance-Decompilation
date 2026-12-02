@@ -2,9 +2,9 @@
  * activation to a detached world with a stale draw-only gate. */
 #include <assert.h>
 #ifdef R457_BASELINE
-#include "../new/multiplayer/zt_mp_spawn_r457_testonly.inc"
+#include "../src/multiplayer/zt_mp_spawn_r457_testonly.inc"
 #else
-#include "../new/multiplayer/zt_mp_spawn.c"
+#include "../src/multiplayer/zt_mp_spawn.c"
 #endif
 static uint8_t rom[2097152],world_ram[65536],scratch[65536],reference[65536];
 static uint8_t poses[36][65536];

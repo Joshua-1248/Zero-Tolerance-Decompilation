@@ -1,5 +1,5 @@
-#include "../new/multiplayer/zt_mp_weapon.h"
-#include "../new/multiplayer/zt_mp_gameplay.h"
+#include "../src/multiplayer/zt_mp_weapon.h"
+#include "../src/multiplayer/zt_mp_gameplay.h"
 #include "retail_rom_check.h"
 #include <assert.h>
 #include <stdio.h>

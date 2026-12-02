@@ -1,4 +1,4 @@
-#include "../new/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_mode.c"
 #include "retail_rom_check.h"
 #include <assert.h>
 int main(int argc,char**argv){

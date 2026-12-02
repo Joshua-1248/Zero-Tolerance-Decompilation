@@ -2,7 +2,7 @@
 #define main r388_main_unused
 #include "test_r388_gameplay.c"
 #undef main
-#include "../new/multiplayer/zt_mp_weapon.h"
+#include "../src/multiplayer/zt_mp_weapon.h"
 extern void f_0108D6(ZTCpu *);
 int main(int argc,char **argv){
  assert(argc==2);FILE*f=fopen(argv[1],"rb");assert(f&&fread(rom,1,sizeof rom,f)==sizeof rom&&fgetc(f)==EOF);fclose(f);assert(zt_test_is_exact_retail_rom(rom,sizeof rom));

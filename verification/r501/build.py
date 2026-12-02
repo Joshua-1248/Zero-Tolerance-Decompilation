@@ -3,10 +3,10 @@ cc=sys.argv[1];line=next(x for x in pathlib.Path('verification/r481/production-b
 objs=[]
 for f in src:
  p=d/(f.replace('/','_')+'.o');objs.append(str(p))
- if not p.exists() or p.stat().st_mtime<max(pathlib.Path(f).stat().st_mtime, pathlib.Path('new/multiplayer/zt_mp_combat.h').stat().st_mtime if f.startswith('new/multiplayer/') or f in ('src/gui_x11.c','src/main.c') else 0):subprocess.run([cc,*flags,'-c',f,'-o',str(p)],check=True)
+ if not p.exists() or p.stat().st_mtime<max(pathlib.Path(f).stat().st_mtime, pathlib.Path('src/multiplayer/zt_mp_combat.h').stat().st_mtime if f.startswith('src/multiplayer/') or f in ('src/gui_x11.c','src/main.c') else 0):subprocess.run([cc,*flags,'-c',f,'-o',str(p)],check=True)
 if '--objects' in sys.argv:sys.exit(0)
 if '--test' in sys.argv:
- name=sys.argv[sys.argv.index('--test')+1];exclude=('src_main.c.o','src_gui_x11.c.o','new_multiplayer_zt_mp_mode.c.o') if name not in ('r498_native_successor','r495_native_region') else ('src_main.c.o','src_gui_x11.c.o')
+ name=sys.argv[sys.argv.index('--test')+1];exclude=('src_main.c.o','src_gui_x11.c.o','src_multiplayer_zt_mp_mode.c.o') if name not in ('r498_native_successor','r495_native_region') else ('src_main.c.o','src_gui_x11.c.o')
  subprocess.run([cc,*flags,'tests/test_'+name+'.c',*[o for o in objs if not o.endswith(exclude)],*rest,'-o',f'build/{name}_{cc}'],check=True)
 else:
  binary='zt_pc' if cc=='gcc' else 'zt_pc_clang';subprocess.run([cc,*objs,*rest,'-o','build/'+binary],check=True);subprocess.run(['cp','build/'+binary,binary],check=True)

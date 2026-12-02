@@ -1,7 +1,7 @@
 #define main r388_main_unused
 #include "test_r388_gameplay.c"
 #undef main
-#include "../new/multiplayer/zt_mp_weapon.h"
+#include "../src/multiplayer/zt_mp_weapon.h"
 static uint8_t target_ram[65536];
 static void armed(uint8_t*r,unsigned level,unsigned floor,unsigned k,unsigned x,unsigned y){init_member(r,level,floor,0,x,y);put(r,0x1036,k);put(r,0x1038,0x1000);r[0x104f]=1;r[0x1050]=(uint8_t)k;r[0x1051]=255;}
 static int accept_event(void*u,const ZtMpActorAttackEvent*e){unsigned*n=u;*n+=e->hit;return 1;}

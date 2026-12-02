@@ -1,6 +1,6 @@
 #include "native_game_r158.h"
 #include "retail_rom_check.h"
-#include "../new/multiplayer/zt_mp_pickups.h"
+#include "../src/multiplayer/zt_mp_pickups.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>

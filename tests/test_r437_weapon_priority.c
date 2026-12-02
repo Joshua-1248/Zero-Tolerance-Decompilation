@@ -4,7 +4,7 @@
 #define main r388_main_unused
 #include "test_r388_gameplay.c"
 #undef main
-#include "../new/multiplayer/zt_mp_weapon.h"
+#include "../src/multiplayer/zt_mp_weapon.h"
 extern void module_dispatch(ZTCpu *,uint32_t);
 static unsigned prefix_end,weapon_end,inventory_end;
 static unsigned ncmd, pending, ids[8], preempt[8], holds[8], matched;

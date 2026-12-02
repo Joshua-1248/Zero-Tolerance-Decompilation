@@ -1,7 +1,7 @@
 #ifdef R487_REFERENCE
 #include "../verification/r488/zt_mp_mode_r487_reference.h"
 #else
-#include "../new/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_mode.c"
 #endif
 #include <assert.h>
 static void frame(ZtMpMode*m){const uint32_t*p;unsigned w,h;assert(zt_mp_mode_frame(m,&p,&w,&h)&&p&&w==640&&h==224);}

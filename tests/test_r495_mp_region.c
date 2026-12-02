@@ -1,7 +1,7 @@
 /* Production mode: directed transition producer countdown, not a cleared
  * campaign. The original region loader, private inventories and live ticks
  * all execute using the retail ROM. */
-#include "../new/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_mode.c"
 #include <assert.h>
 static unsigned quantity(const ZtMpCombatMember *m,unsigned k){if(m->bank){for(unsigned i=0;i<15;i++)if(m->bank->bank.items[i].kind==k)return m->bank->bank.items[i].amount;}else for(unsigned i=0;i<5;i++)if(word(m->ram,0x1036+4*i)==k)return word(m->ram,0x1038+4*i);return 0;}
 int main(int argc,char **argv){assert(argc==2);uint8_t *rom=malloc(2097152);FILE*f=fopen(argv[1],"rb");assert(rom&&f&&fread(rom,1,2097152,f)==2097152);fclose(f);

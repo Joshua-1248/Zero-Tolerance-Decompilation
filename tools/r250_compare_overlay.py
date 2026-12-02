@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory(prefix='zt_r250_') as d:
         (work/'reference.c').write_bytes(archive.read(names[0]))
     for cc in ('gcc', 'clang'):
         print(cc, flush=True)
-        flags = ['-O2', '-g', '-std=c11', '-Wall', '-Wextra', '-Werror', '-pedantic', '-Isrc', '-Ioriginal_c', '-ffunction-sections', '-fdata-sections']
+        flags = ['-O2', '-g', '-std=c11', '-Wall', '-Wextra', '-Werror', '-pedantic', '-Isrc', '-Isrc/original_c', '-ffunction-sections', '-fdata-sections']
         obj = work/'reference.o'
         sp.run([cc, *flags, '-c', str(work/'reference.c'), '-o', str(obj)], cwd=root, check=True)
         symbols = sp.check_output(['nm', '-g', '--defined-only', str(obj)], text=True)

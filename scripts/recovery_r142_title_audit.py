@@ -15,7 +15,7 @@ CASE = re.compile(r'\bcase\s+0x([0-9A-Fa-f]+)u?\s*:')
 
 
 def audit():
-    src = ROOT / 'original_c/menu_graphics_r43.c'
+    src = ROOT / 'src/original_c/menu_graphics_r43.c'
     host = ROOT / 'src/native_original_startup.c'
     bridge = {int(x, 16) for x in CASE.findall(host.read_text())}
     sites = []
@@ -29,10 +29,10 @@ def audit():
     missing = [s for s in sites if not s['bridge_present']]
     result = {
         'revision': 'R142',
-        'source': 'original_c/menu_graphics_r43.c',
+        'source': 'src/original_c/menu_graphics_r43.c',
         'entry': '0x0029DA',
         'related_input_routine': '0x0C6362',
-        'distinct_from': 'original_c/startup_menu_r44.c at 0x002CEC (level/status selection)',
+        'distinct_from': 'src/original_c/startup_menu_r44.c at 0x002CEC (level/status selection)',
         'unique_callback_targets': unique,
         'implemented_unique_targets': implemented,
         'missing_unique_targets': unique - implemented,

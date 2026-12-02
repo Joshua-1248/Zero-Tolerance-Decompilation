@@ -1,5 +1,5 @@
 #include "native_host_menu_adapter.h"
-#include "../new/multiplayer/zt_mp_mode.h"
+#include "../src/multiplayer/zt_mp_mode.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>

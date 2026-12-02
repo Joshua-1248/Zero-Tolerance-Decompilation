@@ -1,8 +1,8 @@
 #define main r388_main_unused
 #include "test_r388_gameplay.c"
 #undef main
-#include "../new/multiplayer/zt_mp_weapon.h"
-#include "../new/multiplayer/zt_mp_view.h"
+#include "../src/multiplayer/zt_mp_weapon.h"
+#include "../src/multiplayer/zt_mp_view.h"
 #include "native_quicksave_r320.h"
 static uint8_t target_ram[65536];
 static void armed(uint8_t*r,unsigned level,unsigned floor,unsigned k,unsigned x,unsigned y){

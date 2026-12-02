@@ -2,7 +2,7 @@
 #define ZT_MP_GAMEPLAY_H
 #include "zt_mp_combat.h"
 #include "zt_mp_tile_events.h"
-#include "../../src/native_present_r158.h"
+#include "../native_present_r158.h"
 /* Scoped native movement + tile stage on a detached level and member RAM.
  * These functions are called inside the combat transaction; they MUST NOT
  * be called with live RAM. No device writes. Only normal 16-floor grids.

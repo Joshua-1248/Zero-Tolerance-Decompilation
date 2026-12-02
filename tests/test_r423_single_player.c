@@ -1,4 +1,4 @@
-#include "../new/multiplayer/zt_mp_boot.h"
+#include "../src/multiplayer/zt_mp_boot.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>

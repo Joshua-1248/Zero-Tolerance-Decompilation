@@ -1,6 +1,6 @@
 /* Pure host-layer verification; no retail gameplay is simulated by this fixture. */
 #define _POSIX_C_SOURCE 200809L
-#include "../new/multiplayer/zt_multiplayer.h"
+#include "../src/multiplayer/zt_multiplayer.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>

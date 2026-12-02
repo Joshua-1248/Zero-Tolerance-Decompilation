@@ -1,6 +1,6 @@
 /* Both interpolation endpoints must include the committed native yaw/pitch
  * displacement. No renderer or input stage may apply it again. */
-#include "../new/multiplayer/zt_mp_gameplay.h"
+#include "../src/multiplayer/zt_mp_gameplay.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>

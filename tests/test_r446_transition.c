@@ -1,5 +1,5 @@
 /* Actual generated native frame tail and branch selection; synthetic RAM. */
-#include "../new/multiplayer/zt_mp_transition.h"
+#include "../src/multiplayer/zt_mp_transition.h"
 #include "../src/native_m68k_rt_r158.h"
 #include <assert.h>
 #include <stdio.h>

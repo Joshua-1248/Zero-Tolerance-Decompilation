@@ -1,7 +1,7 @@
 /* Scoped bridge to recovered original injury routine. Experimental targets
  * globalize the two entries when linking; generated source is not edited. */
 #include "zt_mp_combat.h"
-#include "../../src/native_m68k_rt_r158.h"
+#include "../native_m68k_rt_r158.h"
 #include <limits.h>
 extern void f_00D800(ZTCpu *);
 extern void f_00D7DC(ZTCpu *);

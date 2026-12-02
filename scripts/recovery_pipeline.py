@@ -60,11 +60,12 @@ def asm_index(asm_dir):
 
 
 def verify_original_c(working,reference):
-    originals=list(sorted((working/'original_c').glob('*.[ch]')))
+    originals=list(sorted((working/'src/original_c').glob('*.[ch]')))
     info={'source_count':len(originals),'available_reference':bool(reference and reference.is_dir())}
     if not reference or not reference.is_dir(): return info
     reference_c=reference/'c'
     if not reference_c.is_dir(): reference_c=reference/'original_c'
+    if not reference_c.is_dir(): reference_c=reference/'src/original_c'
     missing=[]; changed=[];matched=[]
     for p in originals:
         rp=reference_c/p.name
@@ -76,7 +77,7 @@ def verify_original_c(working,reference):
 
 
 def scan(working,asm_dir,reference_dir):
-    original=working/'original_c'/'startup_menu_r44.c'
+    original=working/'src/original_c'/'startup_menu_r44.c'
     bridge=working/'src'/'native_original_startup.c'
     assert original.is_file() and bridge.is_file(), 'run from an extracted R139 native source directory'
     callbacks=source_callbacks(original)

@@ -1,8 +1,8 @@
 #define main preview_main
-#include "../new/multiplayer/zt_mp_preview_r393.c"
+#include "../src/multiplayer/zt_mp_preview_r393.c"
 #undef main
 #include <assert.h>
-#include "../new/multiplayer/zt_mp_gameplay.h"
+#include "../src/multiplayer/zt_mp_gameplay.h"
 extern void f_00B4E4(ZTCpu *);
 extern void f_00E3F8(ZTCpu *);
 static uint8_t world[RAM],p[RAM],ref[RAM];

@@ -1,5 +1,5 @@
-#include "../new/multiplayer/zt_mp_mode.c"
-#include "../new/multiplayer/zt_mp_gameplay.h"
+#include "../src/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_gameplay.h"
 #include "native_m68k_rt_r158.h"
 #include "native_items_r367.h"
 #include <assert.h>

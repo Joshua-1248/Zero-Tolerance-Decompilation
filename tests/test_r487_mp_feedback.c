@@ -1,4 +1,4 @@
-#include "../new/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_mode.c"
 #include <assert.h>
 static void frame(ZtMpMode*m){const uint32_t*p;unsigned w,h;assert(zt_mp_mode_frame(m,&p,&w,&h)&&p&&w==640&&h==224);}
 static void vb(ZtMpMode*m,unsigned flags){ZtMpCommand c[36]={0};c[0].flags=flags;assert(zt_mp_mode_vblank(m,c)==1);}

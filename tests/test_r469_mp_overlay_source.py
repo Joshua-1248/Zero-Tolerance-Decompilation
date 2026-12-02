@@ -17,7 +17,7 @@ code='''#include <pthread.h>
 #include <stdlib.h>
 #include <assert.h>
 #include <stdio.h>
-#include "new/multiplayer/zt_mp_hud.h"
+#include "src/multiplayer/zt_mp_hud.h"
 #include "src/native_world_hd_r281.h"
 '''+s[a:b]+'\n'+s[c:d]+r'''
 #define CHANGE(field,index) do {m->field[index]^=1;assert(!r469_mp_source_equal(o,m));m->field[index]^=1;assert(r469_mp_source_equal(o,m));n+=2;} while(0)
@@ -33,5 +33,5 @@ printf("PASS %u exact input mutation/restoration checks; GUI-owned synchronous c
 '''
 with tempfile.TemporaryDirectory() as d:
  p=pathlib.Path(d);(p/'test.c').write_text(code)
- subprocess.run([sys.argv[1],'-std=c11','-Wall','-Wextra','-Werror','-I'+str(root),'-I'+str(root/'original_c'),'-I'+str(root/'src'),str(p/'test.c'),'-o',str(p/'test')],check=True)
+ subprocess.run([sys.argv[1],'-std=c11','-Wall','-Wextra','-Werror','-I'+str(root),'-I'+str(root/'src/original_c'),'-I'+str(root/'src'),str(p/'test.c'),'-o',str(p/'test')],check=True)
  subprocess.run([str(p/'test')],check=True)

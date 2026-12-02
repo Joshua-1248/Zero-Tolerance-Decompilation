@@ -1,4 +1,4 @@
-#include "../new/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_mode.c"
 #include "retail_rom_check.h"
 #include <assert.h>
 static void dead(ZtMpCombatMember*a){a->alive=0;put(a->ram,0xde4,0);put(a->ram,0xde6,0);put(a->ram,0xde2,1);}

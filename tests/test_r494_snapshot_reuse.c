@@ -1,7 +1,7 @@
 /* R494: compare caller-owned VDP scratch with unchanged R493 object. */
 #include "native_game_r158.h"
 #include "native_present_r158.h"
-#include "../new/multiplayer/zt_mp_boot.h"
+#include "../src/multiplayer/zt_mp_boot.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>

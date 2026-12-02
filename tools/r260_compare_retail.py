@@ -13,7 +13,7 @@ with zipfile.ZipFile(parent) as z,tempfile.TemporaryDirectory() as td:
     (t/'parent.c').write_bytes(z.read(src))
     for cc in ['gcc','clang']:
         if os.environ.get('ZT_CC',cc)!=cc:continue
-        flags=['-O2','-g','-std=c11','-Wall','-Wextra','-Werror','-pedantic','-Isrc','-Ioriginal_c','-ffunction-sections','-fdata-sections']
+        flags=['-O2','-g','-std=c11','-Wall','-Wextra','-Werror','-pedantic','-Isrc','-Isrc/original_c','-ffunction-sections','-fdata-sections']
         obj=t/'parent.o';exe=t/'compare'
         sp.run([cc,*flags,'-c',str(t/'parent.c'),'-o',str(obj)],cwd=root,check=True)
         syms=sp.check_output(['nm','-g','--defined-only',str(obj)],text=True)

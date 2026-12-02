@@ -1,6 +1,6 @@
 #include "zt_mp_weapon.h"
-#include "../../src/native_items_r367.h"
-#include "../../src/native_m68k_rt_r158.h"
+#include "../native_items_r367.h"
+#include "../native_m68k_rt_r158.h"
 #include <stdlib.h>
 #include <string.h>
 #include <limits.h>

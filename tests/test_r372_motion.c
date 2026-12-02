@@ -1,7 +1,7 @@
 /* Independent native context prerequisite, not a shared multiplayer backend. */
 #include "native_game_r158.h"
 #include "retail_rom_check.h"
-#include "../new/multiplayer/zt_mp_motion.h"
+#include "../src/multiplayer/zt_mp_motion.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>

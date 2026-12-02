@@ -1,5 +1,5 @@
 #define main preview_main
-#include "../new/multiplayer/zt_mp_preview_r393.c"
+#include "../src/multiplayer/zt_mp_preview_r393.c"
 #undef main
 #include <assert.h>
 int main(int argc,char **argv){

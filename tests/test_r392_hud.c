@@ -1,4 +1,4 @@
-#include "../new/multiplayer/zt_mp_hud.h"
+#include "../src/multiplayer/zt_mp_hud.h"
 #include "native_quicksave_r320.h"
 #include "../src/inventory/zt_inventory_hud_r304.h"
 #include <assert.h>

@@ -1,6 +1,6 @@
 /* Original $B900/$B906 objective progression and private checkpoint scope.
  * ROM bytes are synthetic divisors, password permutation and alphabet. */
-#include "../new/multiplayer/zt_mp_combat.h"
+#include "../src/multiplayer/zt_mp_combat.h"
 #include "../src/native_m68k_rt_r158.h"
 #include <assert.h>
 #include <stdio.h>

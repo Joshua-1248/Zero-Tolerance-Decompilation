@@ -1,7 +1,7 @@
 #define main r374_main_unused
 #include "test_r374_pickups.c"
 #undef main
-#include "../new/multiplayer/zt_mp_actor_pool.h"
+#include "../src/multiplayer/zt_mp_actor_pool.h"
 static ZTCpu scratch_cpu(uint8_t *r,const uint8_t *cart,size_t len){ZTCpu c={0};c.ram=r;c.rom=cart;c.rom_len=(uint32_t)len;c.a[6]=0xff8000;c.a[7]=0xfff000;c.irq_at=INT64_MAX;c.step_limit=500000;c.io_read=io_read;c.io_write=io_write;return c;}
 static int receipt(void *user,uint8_t *r,const uint8_t *cart,size_t len,unsigned kind){(void)user;ZTCpu c=scratch_cpu(r,cart,len);c.d[0]=kind;zt_r305_test_pickup(&c);if(c.fault||c.a[7]!=0xfff004)return -1;return (uint16_t)c.d[7]==0;}
 static void center_bank(struct zt_native_bank *b){assert(!zt_native_import(b,ram,sizeof ram,rom,sizeof rom));assert(!zt_scroll_init(&b->bank.cursor,(b->bank.cursor.selected+13u)%15u,b->bank.cursor.selected));assert(!zt_native_publish(b,ram,sizeof ram,rom,sizeof rom));}

@@ -1,6 +1,6 @@
 #ifndef ZT_MP_BOOT_H
 #define ZT_MP_BOOT_H
-#include "../../src/native_game_r158.h"
+#include "../native_game_r158.h"
 /* Run the original title, character-selection and map initialization path.
  * New host match selection changes the native campaign map byte while the
  * roster is parked, before the original level-entry routine reads it.

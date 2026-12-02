@@ -1,7 +1,7 @@
 /* Execute the actual recovered $E816 prefix up to the first map/SAT stage.
  * No retail ROM required: empty map fixture, no ROM-driven tile events.
  * This is native C reference parity, not a hardware or retail-ROM run. */
-#include "../new/multiplayer/zt_mp_combat.h"
+#include "../src/multiplayer/zt_mp_combat.h"
 #include "../src/native_m68k_rt_r158.h"
 #include <assert.h>
 #include <stdio.h>

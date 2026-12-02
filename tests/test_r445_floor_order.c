@@ -1,6 +1,6 @@
 /* Real recovered B4E4 travel, then B900/B906 progression and E3F8 entry.
  * Synthetic map, dispatch pointers and password tables; no retail ROM. */
-#include "../new/multiplayer/zt_mp_gameplay.h"
+#include "../src/multiplayer/zt_mp_gameplay.h"
 #include "../src/native_m68k_rt_r158.h"
 #include <assert.h>
 #include <stdio.h>

@@ -1,7 +1,7 @@
 /* Synthetic table routes to the recovered original lift-start callbacks.
  * Compare production floor-step bridge with original E3F8 under shared
  * objective state, including stale private state and full radio queues. */
-#include "../new/multiplayer/zt_mp_gameplay.h"
+#include "../src/multiplayer/zt_mp_gameplay.h"
 #include "../src/native_m68k_rt_r158.h"
 #include <assert.h>
 #include <stdio.h>

@@ -13,7 +13,7 @@ with tempfile.TemporaryDirectory() as tmp:
         if a.sanitize:
             exe=Path(tmp)/('san_'+cc)
             files=['tests/test_r281_retail.c','src/native_game_r158.c','src/native_present_r158.c','src/native_direct_controls_r160.c','src/native_frame_stability_r161.c','src/native_audio_r164.c','src/native_sound_chips_r164.c','src/native_cheats_r165.c','src/native_intro_skip_r165.c','src/native_menu_vdp.c','src/native_window3d_r176.c','src/native_world_hd_r281.c']+[f'build/{cc}_native_{n}.o' for n in ('view_r158_gen','z80_r164_gen','game_r208_adapted')]
-            subprocess.run([cc,'-O1','-g','-std=c11','-Ioriginal_c','-Isrc','-Itests','-ffunction-sections','-fdata-sections','-fsanitize=address,undefined','-fno-omit-frame-pointer',*files,'-Wl,--gc-sections','-pthread','-ldl','-lm','-lcrypto','-lpng','-o',str(exe)],cwd=root,check=True)
+            subprocess.run([cc,'-O1','-g','-std=c11','-Isrc/original_c','-Isrc','-Itests','-ffunction-sections','-fdata-sections','-fsanitize=address,undefined','-fno-omit-frame-pointer',*files,'-Wl,--gc-sections','-pthread','-ldl','-lm','-lcrypto','-lpng','-o',str(exe)],cwd=root,check=True)
             slots=(0,16,43)
         else:
             exe=root/'build'/f'test_r281_retail_{cc}';subprocess.run(['make',f'build/test_r281_retail_{cc}'],cwd=root,check=True);slots=range(48)

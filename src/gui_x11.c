@@ -8,14 +8,14 @@
 #include "native_scene_dev.h"
 #include "native_game_r158.h"
 #include "native_items_r367.h"
-#include "../new/multiplayer/zt_multiplayer.h"
+#include "multiplayer/zt_multiplayer.h"
 #ifdef ZT_R393_LAUNCH
-#include "../new/multiplayer/zt_mp_launch.h"
+#include "multiplayer/zt_mp_launch.h"
 #ifdef ZT_R401_IN_PROCESS
-#include "../new/multiplayer/zt_mp_mode.h"
-#include "../new/multiplayer/zt_mp_live_audio.h"
-#include "../new/multiplayer/zt_mp_pad.h"
-#include "../new/multiplayer/zt_mp_turn_input.h"
+#include "multiplayer/zt_mp_mode.h"
+#include "multiplayer/zt_mp_live_audio.h"
+#include "multiplayer/zt_mp_pad.h"
+#include "multiplayer/zt_mp_turn_input.h"
 #endif
 #endif
 #ifdef ZT_R324_QUICKSAVE
@@ -63,7 +63,7 @@
 #include <X11/Xlib.h>
 #include "native_host_menu_adapter.h"
 #include <X11/keysym.h>
-#include "../new/multiplayer/zt_mp_spy_x11.h"
+#include "multiplayer/zt_mp_spy_x11.h"
 #include <string.h>
 #include <time.h>
 #include <stdlib.h>

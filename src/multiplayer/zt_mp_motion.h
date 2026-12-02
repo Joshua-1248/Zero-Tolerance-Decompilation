@@ -1,7 +1,7 @@
 #ifndef ZT_MP_MOTION_H
 #define ZT_MP_MOTION_H
 #include "zt_mp_native_observe.h"
-#include "../../original_c/player_update_r12.h"
+#include "../original_c/player_update_r12.h"
 /* Partial same-level simulation: one shared read-only geometry and independent
  * actor movement state. No player-player collisions, tile events or combat. */
 typedef struct { unsigned level; uint8_t grid[1024],property[256],shape[256]; ZTDirectionR10 directions[512]; } ZtMpMotionWorld;

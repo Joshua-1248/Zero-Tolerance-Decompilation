@@ -1,8 +1,8 @@
 #include "zt_mp_spawn.h"
 #include "zt_mp_hud.h"
 #include "zt_mp_gameplay.h"
-#include "../../src/native_game_r158.h"
-#include "../../src/native_game_r158_gen.h"
+#include "../native_game_r158.h"
+#include "../native_game_r158_gen.h"
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
@@ -24,15 +24,22 @@ static unsigned template_address(unsigned cls){
     if(cls>=0x65&&cls<=0x6b)return 0xab7e + 38*(cls-0x65);
     return 0;
 }
-typedef struct {unsigned cell,bx,by,x,y,d[3],cls;} Candidate;
-typedef struct {unsigned grid,count,sounds,sound,all;uint8_t seen[1024];Candidate list[1024];} Trace;
+typedef struct {unsigned cell,bx,by,x,y,d[3],cls,observer;} Candidate;
+typedef struct {unsigned grid,count,sounds,sound,all,observer;uint8_t seen[1024];Candidate list[1024];} Trace;
 static _Thread_local Trace *trace;
 static void discover(ZTCpu *c){
     Trace *t=trace;
-    unsigned cls=c->d[3]&255u;if(c->last_pc!=0x9226||(!t->all?cls!=0x66:!template_address(cls)))return;
+    /* $9B60 is reached only after the native render-only and distance
+     * gates. $9226 is also used by draw-only passes; recording its first
+     * visit can lose a subsequent real activation of the same tile. */
+    if(c->last_pc!=0x9b60)return;
     unsigned addr=c->a[0];if(addr<BUS+t->grid||addr>=BUS+t->grid+1024)return;
-    unsigned cell=addr-BUS-t->grid;if(t->seen[cell])return;t->seen[cell]=1;
-    t->list[t->count++]=(Candidate){cell,word(c->ram,0xe06),word(c->ram,0xe08),word(c->ram,0xdec),word(c->ram,0xdee),{c->d[0],c->d[1],c->d[2]},cls};
+    unsigned cell=addr-BUS-t->grid;
+    unsigned cls=c->ram[0x7bc6+c->ram[t->grid+cell]];
+    if((!t->all?cls!=0x66:!template_address(cls))||word(c->ram,0xe7c))return;
+    if(t->seen[cell])return;
+    t->seen[cell]=1;
+    t->list[t->count++]=(Candidate){cell,word(c->ram,0xe06),word(c->ram,0xe08),word(c->ram,0xdec),word(c->ram,0xdee),{c->d[0],c->d[1],c->d[2]},cls,t->observer};
 }
 static void sound(ZTCpu *c){if(c->last_pc==0xd760){trace->sounds++;trace->sound=(uint16_t)c->d[0];}}
 static ZTCpu cpu(uint8_t *r,const uint8_t *rom,ZTR158Game *g){ZTCpu c={0};c.ram=r;c.rom=rom;c.rom_len=2097152;c.user=g;c.a[6]=BUS+0x8000;c.a[7]=BUS+0xef00;c.step_limit=20000000;c.irq_at=INT64_MAX;c.io_read=rd;c.io_write=wr;return c;}
@@ -45,6 +52,9 @@ static int replay(ZtMpCombatWorld *w,unsigned floor,const Candidate *q,const uin
     unsigned dx=(uint16_t)(cell%32-q->bx),dy=(uint16_t)(cell/32-q->by);
     if(getenv("ZT_MP_TRACE_DEFER")&&((q->d[0]&65535u)!=dx||(q->d[1]&65535u)!=dy))fprintf(stderr,"spawn normalized class=%x cell=%u d0=%x d1=%x offsets=%x,%x\n",q->cls,cell,q->d[0],q->d[1],dx,dy);
     memcpy(r,w->ram,RAM);put(r,0x1028,floor);putl(r,0x1024,BUS+grid);put(r,0xdec,q->x);put(r,0xdee,q->y);put(r,0xe06,q->bx);put(r,0xe08,q->by);put(r,2,0);
+    /* The recorded $9B60 entry proves the original draw-only gate was
+     * clear. Do not replay with the unrelated startup/world raster gate. */
+    put(r,0xe7c,0);
     ZTCpu c=cpu(r,rom,g);c.a[0]=BUS+grid+cell;c.d[0]=dx;c.d[1]=dy;c.d[2]=q->d[2];c.d[3]=q->cls;c.raster_hook=sound;Trace t={0};trace=&t;f_009226(&c);trace=NULL;
     if(c.fault||c.a[7]!=BUS+0xef04){if(getenv("ZT_MP_TRACE_DEFER"))fprintf(stderr,"spawn dispatcher fault pc=%x info=%x\n",c.fault_pc,c.fault_info);return 0;}
     ZtMpActorLife next=w->life;if(!zt_mp_pool_refresh(r,&next)){if(getenv("ZT_MP_TRACE_DEFER"))fprintf(stderr,"spawn pool refresh reject class=%x\n",q->cls);return 0;}
@@ -56,7 +66,9 @@ static int replay(ZtMpCombatWorld *w,unsigned floor,const Candidate *q,const uin
     for(unsigned i=0;i<64;i++)if(w->life.snapshot.occupied&bit(i))if(memcmp(next.snapshot.record[i]+4,w->life.snapshot.record[i]+4,72)){if(getenv("ZT_MP_TRACE_DEFER"))fprintf(stderr,"spawn mutated occupied slot=%u\n",i);return 0;}
     for(unsigned i=GRID;i<GRID+16*1024;i++)if(i!=grid+cell&&r[i]!=w->ram[i]){if(getenv("ZT_MP_TRACE_DEFER"))fprintf(stderr,"spawn mutated other cell=%x\n",i);return 0;}
     unsigned n=w->result.spawn_count;if(n>=64)return 0;
-    memcpy(w->ram+POOL,r+POOL,END-POOL);memcpy(w->ram+6,r+6,4);w->ram[grid+cell]=0;w->life=next;
+    memcpy(w->ram+POOL,r+POOL,END-POOL);memcpy(w->ram+6,r+6,4);w->ram[grid+cell]=0;/* $9C32 assigns the local-player proxy. Retain the actual observer. */
+    if(lng(a,18)==0x1a92a&&lng(a,6)==BUS+0x119c&&q->observer<ZT_MP_ACTORS){next.owner_peer[slot]=(uint8_t)(q->observer+1);next.owner_generation[slot]=next.generation[slot];}
+    w->life=next;
     w->result.spawn[n]=(ZtMpSpawnEvent){slot,floor,t.sound,next.generation[slot],(uint16_t)word(a,32),(uint16_t)word(a,34),0};w->result.spawn_count++;
     return 1;
 }
@@ -80,7 +92,7 @@ static int spawn_stage(ZtMpCombatWorld *w,uint64_t members,const ZtMpCombatMembe
             memcpy(r+0x105e,s+0x105e,6);
             if(!zt_mp_view_environment(r,rom,len,&g->vdp,floor,camera.vertical))goto done;
         }
-        memset(t,0,sizeof *t);t->grid=grid;t->all=all;ZTCpu c=cpu(r,rom,g);c.raster_hook=discover;trace=t;PUSH32(&c,0x16d4);zt_r158_game_00B9A6(&c);trace=NULL;
+        memset(t,0,sizeof *t);t->grid=grid;t->all=all;t->observer=p;ZTCpu c=cpu(r,rom,g);c.raster_hook=discover;trace=t;PUSH32(&c,0x16d4);zt_r158_game_00B9A6(&c);trace=NULL;
         if(c.fault||c.a[7]!=BUS+0xef00){if(getenv("ZT_MP_TRACE_DEFER"))fprintf(stderr,"spawn discovery fault pc=%x info=%x\n",c.fault_pc,c.fault_info);goto done;}
         /* B9D2/BA00 clears 128 words at FF6126; $167C4 reads the
          * center word at FF61A6 and $1266E uses adjacent columns.

@@ -1,6 +1,6 @@
 # Zero Tolerance RE5: Linux native-C foundation, not a playable game.
 # The original C translations below are SHA-exact copied from R91.
-CFLAGS = -O2 -g -std=c11 -Wall -Wextra -Werror -pedantic -Ioriginal_c -Isrc
+CFLAGS = -O2 -g -std=c11 -Wall -Wextra -Werror -pedantic -Isrc/original_c -Isrc
 LDFLAGS = -lcrypto -pthread -ldl -lm -lpng
 X11_OK := $(shell pkg-config --exists x11 2>/dev/null && echo 1 || echo 0)
 ifeq ($(X11_OK),1)
@@ -8,7 +8,7 @@ ifeq ($(X11_OK),1)
   LDFLAGS += $(shell pkg-config --libs x11)
 endif
 R158_HOST_SRC = src/native_game_r158.c src/native_present_r158.c src/native_direct_controls_r160.c src/native_frame_stability_r161.c src/native_audio_r164.c src/native_sound_chips_r164.c src/native_cheats_r165.c src/native_intro_skip_r165.c
-HOST_SRC = new/multiplayer/zt_multiplayer.c src/native_crash_r321.c src/native_world_hd_r281.c src/native_hud_assets_r275.c src/native_hud_hd_r274.c src/main.c src/rom_discovery.c src/port.c src/gui_x11.c src/audio_pump.c src/native_raster_r65.c src/native_raster_r59_math.c src/native_raster_r59_slope.c src/native_raster_r59_span.c src/native_raster_r59_advance.c src/native_raster_r59_dispatch.c src/native_raster_r59_copy.c src/native_raster_r59_column.c src/native_raster_r59_scan.c src/native_raster_present.c src/native_play_input.c src/native_scene_dev.c src/native_host_timing_r156.c src/native_wall_textures_r154.c src/native_planes_r155.c src/native_raster_stage_r157.c src/native_projection_r157.c src/native_tile_decode_r149.c src/native_campaign_setup_r149.c src/native_campaign_postload_r152.c src/native_level_status_r153.c src/native_new_game_roster_r150.c src/native_host_gamepad_r151.c src/native_window_scale_r159.c src/native_controls_r159.c src/native_enhancements_r160.c src/native_highres_world_r162.c src/native_window3d_r176.c src/native_menu_vdp.c src/native_original_startup.c src/native_original_vblank.c src/native_original_bulk.c src/native_original_menu_selection.c src/native_original_hud_d98e.c src/native_original_counter_1e00e.c src/native_original_mode_r143.c src/native_original_vdp_setup_r143.c src/native_original_builder_r144.c src/native_original_palette_r145.c src/native_original_joypad_r146.c src/native_original_sound_r147.c src/native_original_menu_anim_r147.c src/native_original_intro_r148.c
+HOST_SRC = src/multiplayer/zt_multiplayer.c src/native_crash_r321.c src/native_world_hd_r281.c src/native_hud_assets_r275.c src/native_hud_hd_r274.c src/main.c src/rom_discovery.c src/port.c src/gui_x11.c src/audio_pump.c src/native_raster_r65.c src/native_raster_r59_math.c src/native_raster_r59_slope.c src/native_raster_r59_span.c src/native_raster_r59_advance.c src/native_raster_r59_dispatch.c src/native_raster_r59_copy.c src/native_raster_r59_column.c src/native_raster_r59_scan.c src/native_raster_present.c src/native_play_input.c src/native_scene_dev.c src/native_host_timing_r156.c src/native_wall_textures_r154.c src/native_planes_r155.c src/native_raster_stage_r157.c src/native_projection_r157.c src/native_tile_decode_r149.c src/native_campaign_setup_r149.c src/native_campaign_postload_r152.c src/native_level_status_r153.c src/native_new_game_roster_r150.c src/native_host_gamepad_r151.c src/native_window_scale_r159.c src/native_controls_r159.c src/native_enhancements_r160.c src/native_highres_world_r162.c src/native_window3d_r176.c src/native_menu_vdp.c src/native_original_startup.c src/native_original_vblank.c src/native_original_bulk.c src/native_original_menu_selection.c src/native_original_hud_d98e.c src/native_original_counter_1e00e.c src/native_original_mode_r143.c src/native_original_vdp_setup_r143.c src/native_original_builder_r144.c src/native_original_palette_r145.c src/native_original_joypad_r146.c src/native_original_sound_r147.c src/native_original_menu_anim_r147.c src/native_original_intro_r148.c
 ORIGINAL_MODULES = mode_path_r61 mode_entry_r62 screen_scale_entry_r62 level_loader_r4 level_post_r6 engine_boot_r7 player_controls_r10 player_collision_r11 player_corner_r12 player_update_r11 player_update_r12 tile_events_r13 tile_events_r13_tables tile_events_r14 audio_command_r16 z80_sound_queue_r17 item_inventory_r24 z80_driver_r18 z80_sound_handlers_r19 raster_clip_r59 menu_graphics_r43 menu_input_r43 startup_menu_r44 boot_stage2 vdp_command_queue_r40 link_stream_r40 z80_handshake_r39 controller_r3 audio_dispatch_r38
 GCC_ORIG_OBJS = $(addprefix build/gcc_,$(addsuffix .o,$(ORIGINAL_MODULES)))
 CLANG_ORIG_OBJS = $(addprefix build/clang_,$(addsuffix .o,$(ORIGINAL_MODULES)))
@@ -19,10 +19,10 @@ all: gcc clang
 gcc: build/zt_pc
 clang: build/zt_pc_clang
 
-build/gcc_%.o: original_c/%.c
+build/gcc_%.o: src/original_c/%.c
 	@mkdir -p build
 	gcc $(CFLAGS) -c $< -o $@
-build/clang_%.o: original_c/%.c
+build/clang_%.o: src/original_c/%.c
 	@mkdir -p build
 	clang $(CFLAGS) -c $< -o $@
 
@@ -76,10 +76,10 @@ build/libzt_recovered_clang.a: $(CLANG_ORIG_OBJS)
 R208_GCC_OBJS = $(filter-out build/gcc_native_game_r158_gen.o,$(GCC_R158_OBJS)) build/gcc_native_game_r208_adapted.o
 R208_CLANG_OBJS = $(filter-out build/clang_native_game_r158_gen.o,$(CLANG_R158_OBJS)) build/clang_native_game_r208_adapted.o
 
-build/reference_r301/zt_pc: src/native_dedither_r298.h src/native_quick_kick_r291.h $(HOST_SRC) src/port.h src/rom_discovery.h src/native_raster_r65.h src/native_raster_r59_math.h src/native_raster_r59_slope.h src/native_raster_r59_span.h src/native_raster_r59_advance.h src/native_raster_r59_dispatch.h src/native_raster_r59_copy.h src/native_raster_r59_column.h src/native_raster_r59_scan.h src/native_raster_present.h src/native_play_input.h src/native_scene_dev.h src/native_wall_textures_r154.h src/native_planes_r155.h src/native_raster_stage_r157.h src/native_projection_r157.h src/native_tile_decode_r149.h src/native_campaign_setup_r149.h src/native_campaign_postload_r152.h src/native_new_game_roster_r150.h src/native_host_gamepad_r151.h src/native_menu_vdp.h src/native_original_startup.h src/native_original_vblank.h src/native_original_bulk.h src/native_original_menu_selection.h src/native_original_hud_d98e.h src/native_original_counter_1e00e.h src/native_original_mode_r143.h src/native_original_vdp_setup_r143.h src/native_original_builder_r144.h src/native_original_palette_r145.h src/native_original_joypad_r146.h src/native_original_sound_r147.h src/native_original_menu_anim_r147.h original_c/vdp_command_queue_r40.h build/libzt_recovered_gcc.a $(R208_GCC_OBJS) $(R158_HOST_SRC) src/native_game_r158.h src/native_present_r158.h src/native_texture_clock_r209.h
+build/reference_r301/zt_pc: src/native_dedither_r298.h src/native_quick_kick_r291.h $(HOST_SRC) src/port.h src/rom_discovery.h src/native_raster_r65.h src/native_raster_r59_math.h src/native_raster_r59_slope.h src/native_raster_r59_span.h src/native_raster_r59_advance.h src/native_raster_r59_dispatch.h src/native_raster_r59_copy.h src/native_raster_r59_column.h src/native_raster_r59_scan.h src/native_raster_present.h src/native_play_input.h src/native_scene_dev.h src/native_wall_textures_r154.h src/native_planes_r155.h src/native_raster_stage_r157.h src/native_projection_r157.h src/native_tile_decode_r149.h src/native_campaign_setup_r149.h src/native_campaign_postload_r152.h src/native_new_game_roster_r150.h src/native_host_gamepad_r151.h src/native_menu_vdp.h src/native_original_startup.h src/native_original_vblank.h src/native_original_bulk.h src/native_original_menu_selection.h src/native_original_hud_d98e.h src/native_original_counter_1e00e.h src/native_original_mode_r143.h src/native_original_vdp_setup_r143.h src/native_original_builder_r144.h src/native_original_palette_r145.h src/native_original_joypad_r146.h src/native_original_sound_r147.h src/native_original_menu_anim_r147.h src/original_c/vdp_command_queue_r40.h build/libzt_recovered_gcc.a $(R208_GCC_OBJS) $(R158_HOST_SRC) src/native_game_r158.h src/native_present_r158.h src/native_texture_clock_r209.h
 	@mkdir -p $(@D)
 	gcc $(CFLAGS) $(R158_HOST_SRC) $(HOST_SRC) $(R208_GCC_OBJS) build/libzt_recovered_gcc.a -o $@ $(LDFLAGS)
-build/reference_r301/zt_pc_clang: src/native_dedither_r298.h src/native_quick_kick_r291.h $(HOST_SRC) src/port.h src/rom_discovery.h src/native_raster_r65.h src/native_raster_r59_math.h src/native_raster_r59_slope.h src/native_raster_r59_span.h src/native_raster_r59_advance.h src/native_raster_r59_dispatch.h src/native_raster_r59_copy.h src/native_raster_r59_column.h src/native_raster_r59_scan.h src/native_raster_present.h src/native_play_input.h src/native_scene_dev.h src/native_wall_textures_r154.h src/native_planes_r155.h src/native_raster_stage_r157.h src/native_projection_r157.h src/native_tile_decode_r149.h src/native_campaign_setup_r149.h src/native_campaign_postload_r152.h src/native_new_game_roster_r150.h src/native_host_gamepad_r151.h src/native_menu_vdp.h src/native_original_startup.h src/native_original_vblank.h src/native_original_bulk.h src/native_original_menu_selection.h src/native_original_hud_d98e.h src/native_original_counter_1e00e.h src/native_original_mode_r143.h src/native_original_vdp_setup_r143.h src/native_original_builder_r144.h src/native_original_palette_r145.h src/native_original_joypad_r146.h src/native_original_sound_r147.h src/native_original_menu_anim_r147.h original_c/vdp_command_queue_r40.h build/libzt_recovered_clang.a $(R208_CLANG_OBJS) $(R158_HOST_SRC) src/native_game_r158.h src/native_present_r158.h src/native_texture_clock_r209.h
+build/reference_r301/zt_pc_clang: src/native_dedither_r298.h src/native_quick_kick_r291.h $(HOST_SRC) src/port.h src/rom_discovery.h src/native_raster_r65.h src/native_raster_r59_math.h src/native_raster_r59_slope.h src/native_raster_r59_span.h src/native_raster_r59_advance.h src/native_raster_r59_dispatch.h src/native_raster_r59_copy.h src/native_raster_r59_column.h src/native_raster_r59_scan.h src/native_raster_present.h src/native_play_input.h src/native_scene_dev.h src/native_wall_textures_r154.h src/native_planes_r155.h src/native_raster_stage_r157.h src/native_projection_r157.h src/native_tile_decode_r149.h src/native_campaign_setup_r149.h src/native_campaign_postload_r152.h src/native_new_game_roster_r150.h src/native_host_gamepad_r151.h src/native_menu_vdp.h src/native_original_startup.h src/native_original_vblank.h src/native_original_bulk.h src/native_original_menu_selection.h src/native_original_hud_d98e.h src/native_original_counter_1e00e.h src/native_original_mode_r143.h src/native_original_vdp_setup_r143.h src/native_original_builder_r144.h src/native_original_palette_r145.h src/native_original_joypad_r146.h src/native_original_sound_r147.h src/native_original_menu_anim_r147.h src/original_c/vdp_command_queue_r40.h build/libzt_recovered_clang.a $(R208_CLANG_OBJS) $(R158_HOST_SRC) src/native_game_r158.h src/native_present_r158.h src/native_texture_clock_r209.h
 	@mkdir -p $(@D)
 	clang $(CFLAGS) $(R158_HOST_SRC) $(HOST_SRC) $(R208_CLANG_OBJS) build/libzt_recovered_clang.a -o $@ $(LDFLAGS)
 
@@ -153,13 +153,13 @@ UNICORN_INCLUDE ?=
 UNICORN_LIBDIR ?=
 UNICORN_TEST_FLAGS = -Wno-pedantic -isystem $(UNICORN_INCLUDE)
 UNICORN_TEST_LIBS = -L$(UNICORN_LIBDIR) -Wl,-rpath,$(UNICORN_LIBDIR) -lunicorn -lcrypto
-build/test_r59_original_68k_gcc: tests/test_r59_original_68k.c tests/retail_rom_check.h original_c/raster_clip_r59.h build/libzt_recovered_gcc.a
+build/test_r59_original_68k_gcc: tests/test_r59_original_68k.c tests/retail_rom_check.h src/original_c/raster_clip_r59.h build/libzt_recovered_gcc.a
 	gcc $(CFLAGS) $(UNICORN_TEST_FLAGS) $< build/libzt_recovered_gcc.a -o $@ $(UNICORN_TEST_LIBS)
-build/test_r59_original_68k_clang: tests/test_r59_original_68k.c tests/retail_rom_check.h original_c/raster_clip_r59.h build/libzt_recovered_clang.a
+build/test_r59_original_68k_clang: tests/test_r59_original_68k.c tests/retail_rom_check.h src/original_c/raster_clip_r59.h build/libzt_recovered_clang.a
 	clang $(CFLAGS) $(UNICORN_TEST_FLAGS) $< build/libzt_recovered_clang.a -o $@ $(UNICORN_TEST_LIBS)
-build/test_r24_original_68k_gcc: tests/test_r24_original_68k.c tests/retail_rom_check.h original_c/item_inventory_r24.h build/libzt_recovered_gcc.a
+build/test_r24_original_68k_gcc: tests/test_r24_original_68k.c tests/retail_rom_check.h src/original_c/item_inventory_r24.h build/libzt_recovered_gcc.a
 	gcc $(CFLAGS) $(UNICORN_TEST_FLAGS) $< build/libzt_recovered_gcc.a -o $@ $(UNICORN_TEST_LIBS)
-build/test_r24_original_68k_clang: tests/test_r24_original_68k.c tests/retail_rom_check.h original_c/item_inventory_r24.h build/libzt_recovered_clang.a
+build/test_r24_original_68k_clang: tests/test_r24_original_68k.c tests/retail_rom_check.h src/original_c/item_inventory_r24.h build/libzt_recovered_clang.a
 	clang $(CFLAGS) $(UNICORN_TEST_FLAGS) $< build/libzt_recovered_clang.a -o $@ $(UNICORN_TEST_LIBS)
 build/test_r59_column_original_68k_gcc: tests/test_r59_column_original_68k.c tests/retail_rom_check.h src/native_raster_r59_math.c src/native_raster_r59_math.h
 	gcc $(CFLAGS) $(UNICORN_TEST_FLAGS) $< src/native_raster_r59_math.c -o $@ $(UNICORN_TEST_LIBS)
@@ -342,10 +342,10 @@ build/close_native_play_window: tests/close_native_play_window.c
 # The real startup requires Genesis VDP/boot/timing/external routines.
 # This test covers source-backed menu control/ROM graphics command order
 # with a synthetic 2 MiB ROM. It does NOT render the actual title screen.
-ORIGINAL_FRONTEND = original_c/menu_input_r43.c original_c/menu_graphics_r43.c original_c/startup_menu_r44.c
-build/test_original_frontend_gcc: tests/test_original_frontend.c $(ORIGINAL_FRONTEND) original_c/zt_r41_bus.h
+ORIGINAL_FRONTEND = src/original_c/menu_input_r43.c src/original_c/menu_graphics_r43.c src/original_c/startup_menu_r44.c
+build/test_original_frontend_gcc: tests/test_original_frontend.c $(ORIGINAL_FRONTEND) src/original_c/zt_r41_bus.h
 	gcc $(CFLAGS) tests/test_original_frontend.c $(ORIGINAL_FRONTEND) -o $@
-build/test_original_frontend_clang: tests/test_original_frontend.c $(ORIGINAL_FRONTEND) original_c/zt_r41_bus.h
+build/test_original_frontend_clang: tests/test_original_frontend.c $(ORIGINAL_FRONTEND) src/original_c/zt_r41_bus.h
 	clang $(CFLAGS) tests/test_original_frontend.c $(ORIGINAL_FRONTEND) -o $@
 .PHONY: test-original-frontend
 test-original-frontend: build/test_original_frontend_gcc build/test_original_frontend_clang
@@ -358,10 +358,10 @@ build/test_native_menu_vdp_gcc: tests/test_native_menu_vdp.c src/native_menu_vdp
 	gcc $(CFLAGS) tests/test_native_menu_vdp.c src/native_menu_vdp.c -o $@
 build/test_native_menu_vdp_clang: tests/test_native_menu_vdp.c src/native_menu_vdp.c src/native_menu_vdp.h
 	clang $(CFLAGS) tests/test_native_menu_vdp.c src/native_menu_vdp.c -o $@
-build/test_native_original_startup_gcc: tests/test_native_original_startup.c src/native_original_startup.c src/native_original_vblank.c src/native_original_bulk.c src/native_original_menu_selection.c src/native_original_hud_d98e.c src/native_original_counter_1e00e.c src/native_original_mode_r143.c src/native_original_vdp_setup_r143.c src/native_original_builder_r144.c src/native_original_palette_r145.c src/native_original_joypad_r146.c src/native_original_sound_r147.c src/native_original_menu_anim_r147.c original_c/audio_dispatch_r38.c original_c/startup_menu_r44.c original_c/menu_graphics_r43.c original_c/menu_input_r43.c original_c/mode_path_r61.c original_c/mode_entry_r62.c original_c/screen_scale_entry_r62.c original_c/z80_sound_queue_r17.c original_c/vdp_command_queue_r40.c
-	gcc $(CFLAGS) tests/test_native_original_startup.c src/native_original_startup.c src/native_original_vblank.c src/native_original_bulk.c src/native_original_menu_selection.c src/native_original_hud_d98e.c src/native_original_counter_1e00e.c src/native_original_mode_r143.c src/native_original_vdp_setup_r143.c src/native_original_builder_r144.c src/native_original_palette_r145.c src/native_original_joypad_r146.c src/native_original_sound_r147.c src/native_original_menu_anim_r147.c original_c/audio_dispatch_r38.c original_c/startup_menu_r44.c original_c/menu_graphics_r43.c original_c/menu_input_r43.c original_c/mode_path_r61.c original_c/mode_entry_r62.c original_c/screen_scale_entry_r62.c original_c/z80_sound_queue_r17.c original_c/vdp_command_queue_r40.c -o $@
-build/test_native_original_startup_clang: tests/test_native_original_startup.c src/native_original_startup.c src/native_original_vblank.c src/native_original_bulk.c src/native_original_menu_selection.c src/native_original_hud_d98e.c src/native_original_counter_1e00e.c src/native_original_mode_r143.c src/native_original_vdp_setup_r143.c src/native_original_builder_r144.c src/native_original_palette_r145.c src/native_original_joypad_r146.c src/native_original_sound_r147.c src/native_original_menu_anim_r147.c original_c/audio_dispatch_r38.c original_c/startup_menu_r44.c original_c/menu_graphics_r43.c original_c/menu_input_r43.c original_c/mode_path_r61.c original_c/mode_entry_r62.c original_c/screen_scale_entry_r62.c original_c/z80_sound_queue_r17.c original_c/vdp_command_queue_r40.c
-	clang $(CFLAGS) tests/test_native_original_startup.c src/native_original_startup.c src/native_original_vblank.c src/native_original_bulk.c src/native_original_menu_selection.c src/native_original_hud_d98e.c src/native_original_counter_1e00e.c src/native_original_mode_r143.c src/native_original_vdp_setup_r143.c src/native_original_builder_r144.c src/native_original_palette_r145.c src/native_original_joypad_r146.c src/native_original_sound_r147.c src/native_original_menu_anim_r147.c original_c/audio_dispatch_r38.c original_c/startup_menu_r44.c original_c/menu_graphics_r43.c original_c/menu_input_r43.c original_c/mode_path_r61.c original_c/mode_entry_r62.c original_c/screen_scale_entry_r62.c original_c/z80_sound_queue_r17.c original_c/vdp_command_queue_r40.c -o $@
+build/test_native_original_startup_gcc: tests/test_native_original_startup.c src/native_original_startup.c src/native_original_vblank.c src/native_original_bulk.c src/native_original_menu_selection.c src/native_original_hud_d98e.c src/native_original_counter_1e00e.c src/native_original_mode_r143.c src/native_original_vdp_setup_r143.c src/native_original_builder_r144.c src/native_original_palette_r145.c src/native_original_joypad_r146.c src/native_original_sound_r147.c src/native_original_menu_anim_r147.c src/original_c/audio_dispatch_r38.c src/original_c/startup_menu_r44.c src/original_c/menu_graphics_r43.c src/original_c/menu_input_r43.c src/original_c/mode_path_r61.c src/original_c/mode_entry_r62.c src/original_c/screen_scale_entry_r62.c src/original_c/z80_sound_queue_r17.c src/original_c/vdp_command_queue_r40.c
+	gcc $(CFLAGS) tests/test_native_original_startup.c src/native_original_startup.c src/native_original_vblank.c src/native_original_bulk.c src/native_original_menu_selection.c src/native_original_hud_d98e.c src/native_original_counter_1e00e.c src/native_original_mode_r143.c src/native_original_vdp_setup_r143.c src/native_original_builder_r144.c src/native_original_palette_r145.c src/native_original_joypad_r146.c src/native_original_sound_r147.c src/native_original_menu_anim_r147.c src/original_c/audio_dispatch_r38.c src/original_c/startup_menu_r44.c src/original_c/menu_graphics_r43.c src/original_c/menu_input_r43.c src/original_c/mode_path_r61.c src/original_c/mode_entry_r62.c src/original_c/screen_scale_entry_r62.c src/original_c/z80_sound_queue_r17.c src/original_c/vdp_command_queue_r40.c -o $@
+build/test_native_original_startup_clang: tests/test_native_original_startup.c src/native_original_startup.c src/native_original_vblank.c src/native_original_bulk.c src/native_original_menu_selection.c src/native_original_hud_d98e.c src/native_original_counter_1e00e.c src/native_original_mode_r143.c src/native_original_vdp_setup_r143.c src/native_original_builder_r144.c src/native_original_palette_r145.c src/native_original_joypad_r146.c src/native_original_sound_r147.c src/native_original_menu_anim_r147.c src/original_c/audio_dispatch_r38.c src/original_c/startup_menu_r44.c src/original_c/menu_graphics_r43.c src/original_c/menu_input_r43.c src/original_c/mode_path_r61.c src/original_c/mode_entry_r62.c src/original_c/screen_scale_entry_r62.c src/original_c/z80_sound_queue_r17.c src/original_c/vdp_command_queue_r40.c
+	clang $(CFLAGS) tests/test_native_original_startup.c src/native_original_startup.c src/native_original_vblank.c src/native_original_bulk.c src/native_original_menu_selection.c src/native_original_hud_d98e.c src/native_original_counter_1e00e.c src/native_original_mode_r143.c src/native_original_vdp_setup_r143.c src/native_original_builder_r144.c src/native_original_palette_r145.c src/native_original_joypad_r146.c src/native_original_sound_r147.c src/native_original_menu_anim_r147.c src/original_c/audio_dispatch_r38.c src/original_c/startup_menu_r44.c src/original_c/menu_graphics_r43.c src/original_c/menu_input_r43.c src/original_c/mode_path_r61.c src/original_c/mode_entry_r62.c src/original_c/screen_scale_entry_r62.c src/original_c/z80_sound_queue_r17.c src/original_c/vdp_command_queue_r40.c -o $@
 .PHONY: test-native-original-menu
 test-native-original-menu: build/test_native_menu_vdp_gcc build/test_native_menu_vdp_clang build/test_native_original_startup_gcc build/test_native_original_startup_clang
 	./build/test_native_menu_vdp_gcc
@@ -416,7 +416,7 @@ test-original-r141-menu: build/test_r141_original_68k_gcc build/test_r141_origin
 
 # R142: verified R91 original $000744-$000803 VDP queue and $000D36
 # link handoff. Imported source copies remain unchanged.
-R142_QUEUE_SRC = original_c/vdp_command_queue_r40.c original_c/link_stream_r40.c
+R142_QUEUE_SRC = src/original_c/vdp_command_queue_r40.c src/original_c/link_stream_r40.c
 build/test_r142_queue_gcc: tests/test_r142_queue.c $(R142_QUEUE_SRC)
 	gcc $(CFLAGS) $< $(R142_QUEUE_SRC) -o $@
 build/test_r142_queue_clang: tests/test_r142_queue.c $(R142_QUEUE_SRC)
@@ -428,10 +428,10 @@ test-r142-queue: build/test_r142_queue_gcc build/test_r142_queue_clang
 test-native-raster: test-r142-queue
 
 # Reference-only M68000 differential: $079A queue, Z80 callbacks intercepted.
-build/test_r142_original_68k_queue_gcc: tests/test_r142_original_68k_queue.c tests/retail_rom_check.h original_c/vdp_command_queue_r40.c
-	gcc $(CFLAGS) $(UNICORN_TEST_FLAGS) $< original_c/vdp_command_queue_r40.c -o $@ $(UNICORN_TEST_LIBS)
-build/test_r142_original_68k_queue_clang: tests/test_r142_original_68k_queue.c tests/retail_rom_check.h original_c/vdp_command_queue_r40.c
-	clang $(CFLAGS) $(UNICORN_TEST_FLAGS) $< original_c/vdp_command_queue_r40.c -o $@ $(UNICORN_TEST_LIBS)
+build/test_r142_original_68k_queue_gcc: tests/test_r142_original_68k_queue.c tests/retail_rom_check.h src/original_c/vdp_command_queue_r40.c
+	gcc $(CFLAGS) $(UNICORN_TEST_FLAGS) $< src/original_c/vdp_command_queue_r40.c -o $@ $(UNICORN_TEST_LIBS)
+build/test_r142_original_68k_queue_clang: tests/test_r142_original_68k_queue.c tests/retail_rom_check.h src/original_c/vdp_command_queue_r40.c
+	clang $(CFLAGS) $(UNICORN_TEST_FLAGS) $< src/original_c/vdp_command_queue_r40.c -o $@ $(UNICORN_TEST_LIBS)
 .PHONY: test-original-r142-queue
 test-original-r142-queue: build/test_r142_original_68k_queue_gcc build/test_r142_original_68k_queue_clang
 	@test -n "$(ROM)" && test -r "$(ROM)" || (echo 'Set ROM=/private/path/to/retail.rom' && exit 2)
@@ -501,7 +501,7 @@ recovery-r142-title-audit:
 
 # R143 original video-mode selection, palette and menu-controller VDP setup.
 R143_SRC = src/native_original_mode_r143.c src/native_original_vdp_setup_r143.c
-R143_REF = original_c/mode_path_r61.c original_c/mode_entry_r62.c original_c/screen_scale_entry_r62.c
+R143_REF = src/original_c/mode_path_r61.c src/original_c/mode_entry_r62.c src/original_c/screen_scale_entry_r62.c
 build/test_native_r143_modes_gcc: tests/test_native_r143_modes.c $(R143_SRC) $(R143_REF) src/native_menu_vdp.c
 	gcc $(CFLAGS) $< $(R143_SRC) $(R143_REF) src/native_menu_vdp.c -o $@
 build/test_native_r143_modes_clang: tests/test_native_r143_modes.c $(R143_SRC) $(R143_REF) src/native_menu_vdp.c
@@ -604,9 +604,9 @@ test-original-r145: build/test_r145_original_68k_palette_gcc build/test_r145_ori
 
 # R146: actual original controller $8F8 probe and $804 sampled input into
 # FF002E/FF0032; native host 3-button port shim is separate from original C.
-build/test_native_joypad_r146_gcc: tests/test_native_joypad_r146.c src/native_original_joypad_r146.c original_c/controller_r3.c
+build/test_native_joypad_r146_gcc: tests/test_native_joypad_r146.c src/native_original_joypad_r146.c src/original_c/controller_r3.c
 	gcc $(CFLAGS) $^ -o $@
-build/test_native_joypad_r146_clang: tests/test_native_joypad_r146.c src/native_original_joypad_r146.c original_c/controller_r3.c
+build/test_native_joypad_r146_clang: tests/test_native_joypad_r146.c src/native_original_joypad_r146.c src/original_c/controller_r3.c
 	clang $(CFLAGS) $^ -o $@
 .PHONY: test-r146
 test-r146: build/test_native_joypad_r146_gcc build/test_native_joypad_r146_clang
@@ -626,7 +626,7 @@ test: test-rom-r146
 
 # R147: original sound dispatcher and menu selection animation with explicit
 # pending $C6A50 final cleanup. No native Z80 synthesis is claimed.
-R147_FIXTURE_SRC = src/native_original_sound_r147.c src/native_original_menu_anim_r147.c src/native_original_builder_r144.c src/native_menu_vdp.c original_c/audio_dispatch_r38.c
+R147_FIXTURE_SRC = src/native_original_sound_r147.c src/native_original_menu_anim_r147.c src/native_original_builder_r144.c src/native_menu_vdp.c src/original_c/audio_dispatch_r38.c
 build/test_r147_audio_anim_gcc: tests/test_native_r147_audio_anim.c $(R147_FIXTURE_SRC)
 	gcc $(CFLAGS) $^ -o $@
 build/test_r147_audio_anim_clang: tests/test_native_r147_audio_anim.c $(R147_FIXTURE_SRC)
@@ -822,9 +822,9 @@ test-r154-textures: build/test_r154_textures_gcc build/test_r154_textures_clang
 test: test-r154-textures
 
 build/test_r154_san_gcc: tests/test_r154_wall_textures.c src/native_scene_dev.c src/native_host_timing_r156.c src/native_wall_textures_r154.c src/native_planes_r155.c src/native_raster_stage_r157.c src/native_projection_r157.c $(R142_TITLE_SRC) build/libzt_recovered_gcc.a
-	gcc -O1 -g -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Ioriginal_c -Isrc tests/test_r154_wall_textures.c src/native_scene_dev.c src/native_host_timing_r156.c src/native_wall_textures_r154.c src/native_planes_r155.c src/native_raster_stage_r157.c src/native_projection_r157.c $(R142_TITLE_SRC) build/libzt_recovered_gcc.a -o $@ -lcrypto -fsanitize=address,undefined
+	gcc -O1 -g -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc/original_c -Isrc tests/test_r154_wall_textures.c src/native_scene_dev.c src/native_host_timing_r156.c src/native_wall_textures_r154.c src/native_planes_r155.c src/native_raster_stage_r157.c src/native_projection_r157.c $(R142_TITLE_SRC) build/libzt_recovered_gcc.a -o $@ -lcrypto -fsanitize=address,undefined
 build/test_r154_san_clang: tests/test_r154_wall_textures.c src/native_scene_dev.c src/native_host_timing_r156.c src/native_wall_textures_r154.c src/native_planes_r155.c src/native_raster_stage_r157.c src/native_projection_r157.c $(R142_TITLE_SRC) build/libzt_recovered_clang.a
-	clang -O1 -g -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Ioriginal_c -Isrc tests/test_r154_wall_textures.c src/native_scene_dev.c src/native_host_timing_r156.c src/native_wall_textures_r154.c src/native_planes_r155.c src/native_raster_stage_r157.c src/native_projection_r157.c $(R142_TITLE_SRC) build/libzt_recovered_clang.a -o $@ -lcrypto -fsanitize=address,undefined
+	clang -O1 -g -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc/original_c -Isrc tests/test_r154_wall_textures.c src/native_scene_dev.c src/native_host_timing_r156.c src/native_wall_textures_r154.c src/native_planes_r155.c src/native_raster_stage_r157.c src/native_projection_r157.c $(R142_TITLE_SRC) build/libzt_recovered_clang.a -o $@ -lcrypto -fsanitize=address,undefined
 .PHONY: test-r154-sanitizers
 test-r154-sanitizers: build/test_r154_san_gcc build/test_r154_san_clang
 	@test -n "$(ROM)" || (echo 'Set ROM=/path/to/original ROM' && exit 2)
@@ -844,9 +844,9 @@ test-r155-planes: build/test_r155_planes_gcc build/test_r155_planes_clang
 	./build/test_r155_planes_clang "$(ROM)"
 test: test-r155-planes
 build/test_r155_san_gcc: tests/test_r155_planes.c src/native_planes_r155.c src/native_raster_stage_r157.c src/native_projection_r157.c src/native_scene_dev.c src/native_host_timing_r156.c src/native_wall_textures_r154.c $(R142_TITLE_SRC) build/libzt_recovered_gcc.a
-	gcc -O1 -g -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Ioriginal_c -Isrc tests/test_r155_planes.c src/native_planes_r155.c src/native_raster_stage_r157.c src/native_projection_r157.c src/native_scene_dev.c src/native_host_timing_r156.c src/native_wall_textures_r154.c $(R142_TITLE_SRC) build/libzt_recovered_gcc.a -o $@ -lcrypto -fsanitize=address,undefined
+	gcc -O1 -g -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc/original_c -Isrc tests/test_r155_planes.c src/native_planes_r155.c src/native_raster_stage_r157.c src/native_projection_r157.c src/native_scene_dev.c src/native_host_timing_r156.c src/native_wall_textures_r154.c $(R142_TITLE_SRC) build/libzt_recovered_gcc.a -o $@ -lcrypto -fsanitize=address,undefined
 build/test_r155_san_clang: tests/test_r155_planes.c src/native_planes_r155.c src/native_raster_stage_r157.c src/native_projection_r157.c src/native_scene_dev.c src/native_host_timing_r156.c src/native_wall_textures_r154.c $(R142_TITLE_SRC) build/libzt_recovered_clang.a
-	clang -O1 -g -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Ioriginal_c -Isrc tests/test_r155_planes.c src/native_planes_r155.c src/native_raster_stage_r157.c src/native_projection_r157.c src/native_scene_dev.c src/native_host_timing_r156.c src/native_wall_textures_r154.c $(R142_TITLE_SRC) build/libzt_recovered_clang.a -o $@ -lcrypto -fsanitize=address,undefined
+	clang -O1 -g -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer -Isrc/original_c -Isrc tests/test_r155_planes.c src/native_planes_r155.c src/native_raster_stage_r157.c src/native_projection_r157.c src/native_scene_dev.c src/native_host_timing_r156.c src/native_wall_textures_r154.c $(R142_TITLE_SRC) build/libzt_recovered_clang.a -o $@ -lcrypto -fsanitize=address,undefined
 test-r155-sanitizers: build/test_r155_san_gcc build/test_r155_san_clang
 	@test -r "$(ROM)" || (echo 'Set ROM=/path/to/user-owned/original.rom' && exit 2)
 	ASAN_OPTIONS=detect_leaks=0 ./build/test_r155_san_gcc "$(ROM)"
@@ -922,7 +922,7 @@ build/asan/zt_pc: $(HOST_SRC) $(R158_HOST_SRC) src/native_game_r158_gen.c src/na
 	gcc $(R158_GEN_CFLAGS) $(R158_SAN) -c src/native_game_r158_gen.c -o build/asan/game_gen.o
 	gcc $(R158_GEN_CFLAGS) $(R158_SAN) -c src/native_view_r158_gen.c -o build/asan/view_gen.o
 	gcc $(R158_GEN_CFLAGS) $(R158_SAN) -c src/native_z80_r164_gen.c -o build/asan/z80_gen.o
-	gcc $(CFLAGS) -O1 $(R158_SAN) $(R158_HOST_SRC) $(HOST_SRC) $(addprefix original_c/,$(addsuffix .c,$(ORIGINAL_MODULES))) build/asan/game_gen.o build/asan/view_gen.o build/asan/z80_gen.o -o $@ $(LDFLAGS)
+	gcc $(CFLAGS) -O1 $(R158_SAN) $(R158_HOST_SRC) $(HOST_SRC) $(addprefix src/original_c/,$(addsuffix .c,$(ORIGINAL_MODULES))) build/asan/game_gen.o build/asan/view_gen.o build/asan/z80_gen.o -o $@ $(LDFLAGS)
 test-r158-sanitizers: build/asan/zt_pc
 	@test -r "$(ROM)" || (echo 'Set ROM=/path/to/original ROM' && exit 2)
 	ASAN_OPTIONS=detect_leaks=0 python3 tests/test_r158_game_x11.py "$(ROM)" ./build/asan/zt_pc
@@ -2866,7 +2866,7 @@ test-r301-card-retail: build/test_r301_card_retail_gcc build/test_r301_card_reta
 R303_INV_SRC = src/inventory/zt_inventory_adapter.c src/inventory/zt_inventory_scroll.c src/inventory/zt_passive_route.c src/inventory/zt_native_transaction.c
 build/r303_inventory_cpu_%.o: build/%_native_game_r208_adapted.o
 	objcopy --globalize-symbol=f_011084 --globalize-symbol=f_011C02 --globalize-symbol=f_010BD8 --globalize-symbol=f_010CC6 --globalize-symbol=f_010DC0 --globalize-symbol=f_010EAC --globalize-symbol=f_010F98 $< $@
-build/test_r303_inventory_retail_%: tests/test_r303_inventory_retail.c $(R303_INV_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c original_c/item_inventory_r24.c build/r303_inventory_cpu_%.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
+build/test_r303_inventory_retail_%: tests/test_r303_inventory_retail.c $(R303_INV_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c src/original_c/item_inventory_r24.c build/r303_inventory_cpu_%.o build/%_native_z80_r164_gen.o build/%_native_view_r158_gen.o
 	$* $(CFLAGS) -Itests -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 .PHONY: test-r303-inventory-retail
 test-r303-inventory-retail: build/test_r303_inventory_retail_gcc build/test_r303_inventory_retail_clang
@@ -3055,7 +3055,7 @@ build/zt_pc_r312_gcc build/zt_pc_r312_clang build/test_r312_carousel_gcc build/t
 R313_FLAGS = $(R312_FLAGS) -DZT_R367_ITEMS -DZT_R313_RELEASE -DZT_R317_CONTINUATION -DZT_R321_CRASH -DZT_R355_WORKER_CRASH
 R316_SRC = src/inventory/zt_inventory_capture_r316.c src/inventory/zt_inventory_persist_r309.c
 R317_SRC = $(R312_SRC) $(R316_SRC) src/inventory/zt_inventory_restore_r317.c src/inventory/zt_inventory_password_r310.c
-R313_DEPS = new/multiplayer/zt_multiplayer.h src/native_items_r367.c src/native_quicksave_r320.c $(HOST_SRC) $(R158_HOST_SRC) $(R317_SRC) $(R311_HEADERS) $(wildcard src/inventory/*.h src/*.h src/*.inc) Makefile
+R313_DEPS = src/multiplayer/zt_multiplayer.h src/native_items_r367.c src/native_quicksave_r320.c $(HOST_SRC) $(R158_HOST_SRC) $(R317_SRC) $(R311_HEADERS) $(wildcard src/inventory/*.h src/*.h src/*.inc) Makefile
 .PHONY: r301-reference
 r301-reference: build/reference_r301/zt_pc build/reference_r301/zt_pc_clang
 
@@ -3472,113 +3472,113 @@ build/test_r369_flamethrower_%: tests/test_r369_flamethrower.c src/native_items_
 
 # R370: isolated host multiplayer coordinator, menu model and compositor.
 .PHONY: test-r370-multiplayer
-build/test_r370_multiplayer_%: tests/test_r370_multiplayer.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_multiplayer.h
+build/test_r370_multiplayer_%: tests/test_r370_multiplayer.c src/multiplayer/zt_multiplayer.c src/multiplayer/zt_multiplayer.h
 	@mkdir -p build
 	$* -O2 -g -std=c11 -Wall -Wextra -Werror -pedantic $(filter %.c,$^) -o $@
 test-r370-multiplayer: build/test_r370_multiplayer_gcc build/test_r370_multiplayer_clang
 	./build/test_r370_multiplayer_gcc
 	./build/test_r370_multiplayer_clang
 
-build/test_r370_world_instances_%: tests/test_r370_world_instances.c new/multiplayer/zt_multiplayer.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r367_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r370_world_instances_%: tests/test_r370_world_instances.c src/multiplayer/zt_multiplayer.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r367_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R371: per-player Spycam bindings and actual native frame verification.
 .PHONY: test-r371-spycam
-build/test_r371_spycam_%: tests/test_r371_spycam.c tests/test_r370_multiplayer.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_multiplayer.h
+build/test_r371_spycam_%: tests/test_r371_spycam.c tests/test_r370_multiplayer.c src/multiplayer/zt_multiplayer.c src/multiplayer/zt_multiplayer.h
 	$* -O2 -g -std=c11 -Wall -Wextra -Werror -pedantic $(filter-out tests/test_r370_multiplayer.c,$(filter %.c,$^)) -o $@
 test-r371-spycam: build/test_r371_spycam_gcc build/test_r371_spycam_clang
 	./build/test_r371_spycam_gcc
 	./build/test_r371_spycam_clang
-build/test_r371_native_spycam_%: tests/test_r371_native_spycam.c new/multiplayer/zt_multiplayer.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r367_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r371_native_spycam_%: tests/test_r371_native_spycam.c src/multiplayer/zt_multiplayer.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r367_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R372: native read-only actor/world observation and command-only walking pilot.
-build/test_r372_native_pilot_%: tests/test_r372_native_pilot.c new/multiplayer/zt_mp_native_observe.c new/multiplayer/zt_mp_native_observe.h new/multiplayer/zt_multiplayer.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r367_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r372_native_pilot_%: tests/test_r372_native_pilot.c src/multiplayer/zt_mp_native_observe.c src/multiplayer/zt_mp_native_observe.h src/multiplayer/zt_multiplayer.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r367_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # Scoped original movement differential: test-only symbol export, no production changes.
-R372_MOTION_SRC = original_c/player_controls_r10.c original_c/player_collision_r11.c original_c/player_update_r11.c original_c/player_corner_r12.c original_c/player_update_r12.c
+R372_MOTION_SRC = src/original_c/player_controls_r10.c src/original_c/player_collision_r11.c src/original_c/player_update_r11.c src/original_c/player_corner_r12.c src/original_c/player_update_r12.c
 build/r372_motion_cpu_%.o: build/r367_cpu_%.o
 	objcopy --globalize-symbol=f_00DAB8 $< $@
-build/test_r372_motion_%: tests/test_r372_motion.c new/multiplayer/zt_mp_motion.c new/multiplayer/zt_mp_motion.h $(R372_MOTION_SRC) src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r372_motion_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r372_motion_%: tests/test_r372_motion.c src/multiplayer/zt_mp_motion.c src/multiplayer/zt_mp_motion.h $(R372_MOTION_SRC) src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r372_motion_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R373: shared mutable tile-event stage; test-only exports of original handlers.
-R373_TILE_SRC = original_c/tile_events_r13.c original_c/tile_events_r13_tables.c original_c/tile_events_r14.c
+R373_TILE_SRC = src/original_c/tile_events_r13.c src/original_c/tile_events_r13_tables.c src/original_c/tile_events_r14.c
 R373_TILE_SYMBOLS = f_00A3DE f_00A33A f_00A3EC f_00A38C f_00A456 f_00A472 f_00A48E f_00A4AA f_00A4C6 f_00A4EC f_00B25E f_00B29A
 build/r373_tile_cpu_%.o: build/r367_cpu_%.o
 	objcopy $(foreach sym,$(R373_TILE_SYMBOLS),--globalize-symbol=$(sym)) $< $@
-build/test_r373_tile_events_%: tests/test_r373_tile_events.c new/multiplayer/zt_mp_tile_events.c new/multiplayer/zt_mp_tile_events.h new/multiplayer/zt_mp_motion.c $(R372_MOTION_SRC) $(R373_TILE_SRC) src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r373_tile_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r373_tile_events_%: tests/test_r373_tile_events.c src/multiplayer/zt_mp_tile_events.c src/multiplayer/zt_mp_tile_events.h src/multiplayer/zt_mp_motion.c $(R372_MOTION_SRC) $(R373_TILE_SRC) src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r373_tile_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R374: detached original-inventory receipt and level pickup ownership.
-build/test_r374_pickups_%: tests/test_r374_pickups.c new/multiplayer/zt_mp_pickups.c new/multiplayer/zt_mp_pickups.h original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r367_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r374_pickups_%: tests/test_r374_pickups.c src/multiplayer/zt_mp_pickups.c src/multiplayer/zt_mp_pickups.h src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r367_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R375: shared actor identity, retail distance and expanded inventory transactions.
 build/r375_distance_cpu_%.o: build/r367_cpu_%.o
 	objcopy --globalize-symbol=f_00D7C0 --globalize-symbol=f_0186B8 --globalize-symbol=f_00D800 --globalize-symbol=f_00D7DC $< $@
-build/test_r375_shared_items_%: tests/test_r375_shared_items.c tests/test_r374_pickups.c new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_damage.h new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_shared_items.h new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r375_distance_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r375_shared_items_%: tests/test_r375_shared_items.c tests/test_r374_pickups.c src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_damage.h src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_shared_items.h src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r375_distance_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r374_pickups.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R376: original allocator/unlink and link-mode hit receivers, scratch fixtures.
 build/r376_pool_cpu_%.o: build/r375_distance_cpu_%.o
 	objcopy --globalize-symbol=f_013466 --globalize-symbol=f_013526 --globalize-symbol=f_01C8F4 --globalize-symbol=f_01C8A2 --globalize-symbol=f_01C902 --globalize-symbol=f_016B02 $< $@
-build/test_r376_actor_pool_%: tests/test_r376_actor_pool.c tests/test_r375_shared_items.c tests/test_r374_pickups.c new/multiplayer/zt_mp_actor_pool.c new/multiplayer/zt_mp_actor_pool.h new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r376_pool_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r376_actor_pool_%: tests/test_r376_actor_pool.c tests/test_r375_shared_items.c tests/test_r374_pickups.c src/multiplayer/zt_mp_actor_pool.c src/multiplayer/zt_mp_actor_pool.h src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r376_pool_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r375_shared_items.c tests/test_r374_pickups.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R377: record-local actor hit callbacks, native receiver differential.
-build/test_r377_npc_hits_%: tests/test_r377_npc_hits.c tests/test_r374_pickups.c new/multiplayer/zt_mp_actor_pool.c new/multiplayer/zt_mp_actor_pool.h new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r376_pool_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r377_npc_hits_%: tests/test_r377_npc_hits.c tests/test_r374_pickups.c src/multiplayer/zt_mp_actor_pool.c src/multiplayer/zt_mp_actor_pool.h src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r376_pool_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r374_pickups.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R378: atomic external hit effects and actor list gate
 build/r378_actor_cpu_%.o: build/r376_pool_cpu_%.o
 	objcopy --globalize-symbol=f_0131E8 $< $@
-build/test_r378_world_hits_%: tests/test_r378_world_hits.c tests/test_r377_npc_hits.c tests/test_r374_pickups.c new/multiplayer/zt_mp_actor_pool.c new/multiplayer/zt_mp_actor_pool.h new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r378_actor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r378_world_hits_%: tests/test_r378_world_hits.c tests/test_r377_npc_hits.c tests/test_r374_pickups.c src/multiplayer/zt_mp_actor_pool.c src/multiplayer/zt_mp_actor_pool.h src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r378_actor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r374_pickups.c tests/test_r377_npc_hits.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R379: scoped native actor behavior and peer selection
-build/test_r379_actor_behavior_%: tests/test_r379_actor_behavior.c tests/test_r374_pickups.c new/multiplayer/zt_mp_actor_pool.c new/multiplayer/zt_mp_actor_pool.h new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r378_actor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r379_actor_behavior_%: tests/test_r379_actor_behavior.c tests/test_r374_pickups.c src/multiplayer/zt_mp_actor_pool.c src/multiplayer/zt_mp_actor_pool.h src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r378_actor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r374_pickups.c tests/test_r377_npc_hits.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R380: moving debris and living reaction transitions
-build/test_r380_actor_motion_%: tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c new/multiplayer/zt_mp_actor_pool.c new/multiplayer/zt_mp_actor_pool.h new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r378_actor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r380_actor_motion_%: tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c src/multiplayer/zt_mp_actor_pool.c src/multiplayer/zt_mp_actor_pool.h src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r378_actor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r379_actor_behavior.c tests/test_r374_pickups.c tests/test_r377_npc_hits.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R381: NPC-owner recovery verification
-build/test_r381_npc_owner_%: tests/test_r381_npc_owner.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c new/multiplayer/zt_mp_actor_pool.c new/multiplayer/zt_mp_actor_pool.h new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r378_actor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r381_npc_owner_%: tests/test_r381_npc_owner.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c src/multiplayer/zt_mp_actor_pool.c src/multiplayer/zt_mp_actor_pool.h src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r378_actor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r379_actor_behavior.c tests/test_r374_pickups.c tests/test_r377_npc_hits.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R382: native quiet windup
-build/test_r382_windup_%: tests/test_r382_windup.c tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c new/multiplayer/zt_mp_actor_pool.c new/multiplayer/zt_mp_actor_pool.h new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r378_actor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r382_windup_%: tests/test_r382_windup.c tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c src/multiplayer/zt_mp_actor_pool.c src/multiplayer/zt_mp_actor_pool.h src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r378_actor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c tests/test_r377_npc_hits.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R383: native periodic target rescan
-build/test_r383_rescan_%: tests/test_r383_rescan.c tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c new/multiplayer/zt_mp_actor_pool.c new/multiplayer/zt_mp_actor_pool.h new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r378_actor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r383_rescan_%: tests/test_r383_rescan.c tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c src/multiplayer/zt_mp_actor_pool.c src/multiplayer/zt_mp_actor_pool.h src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r378_actor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c tests/test_r377_npc_hits.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R384: native offline range fallback
-build/test_r384_fallback_%: tests/test_r384_fallback.c tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c new/multiplayer/zt_mp_actor_pool.c new/multiplayer/zt_mp_actor_pool.h new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r378_actor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r384_fallback_%: tests/test_r384_fallback.c tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c src/multiplayer/zt_mp_actor_pool.c src/multiplayer/zt_mp_actor_pool.h src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r378_actor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c tests/test_r377_npc_hits.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R385: native five-ray sight
 build/r385_sight_cpu_%.o: build/r378_actor_cpu_%.o
 	objcopy --globalize-symbol=f_0166A0 $< $@
-build/test_r385_sight_%: tests/test_r385_sight.c tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c new/multiplayer/zt_mp_actor_pool.c new/multiplayer/zt_mp_actor_pool.h new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r385_sight_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r385_sight_%: tests/test_r385_sight.c tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c src/multiplayer/zt_mp_actor_pool.c src/multiplayer/zt_mp_actor_pool.h src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r385_sight_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c tests/test_r377_npc_hits.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R386: native attack call journal
-build/test_r386_attacks_%: tests/test_r386_attacks.c tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c new/multiplayer/zt_mp_actor_pool.c new/multiplayer/zt_mp_actor_pool.h new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r385_sight_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r386_attacks_%: tests/test_r386_attacks.c tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c src/multiplayer/zt_mp_actor_pool.c src/multiplayer/zt_mp_actor_pool.h src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r385_sight_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c tests/test_r377_npc_hits.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # R387: ordered combat transaction and scoped NPC/death callbacks
-R388_MOTION_SRC = new/multiplayer/zt_mp_gameplay.c new/multiplayer/zt_mp_motion.c new/multiplayer/zt_mp_tile_events.c $(R372_MOTION_SRC) $(R373_TILE_SRC)
-R388_MOTION_HEADERS = new/multiplayer/zt_mp_gameplay.h new/multiplayer/zt_mp_motion.h new/multiplayer/zt_mp_tile_events.h
-build/test_r387_combat_%: $(R388_MOTION_SRC) $(R388_MOTION_HEADERS) tests/test_r387_combat.c tests/test_r386_attacks.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_combat.c new/multiplayer/zt_mp_combat_native.c new/multiplayer/zt_mp_combat.h tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c new/multiplayer/zt_mp_actor_pool.c new/multiplayer/zt_mp_actor_pool.h new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r385_sight_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+R388_MOTION_SRC = src/multiplayer/zt_mp_gameplay.c src/multiplayer/zt_mp_motion.c src/multiplayer/zt_mp_tile_events.c $(R372_MOTION_SRC) $(R373_TILE_SRC)
+R388_MOTION_HEADERS = src/multiplayer/zt_mp_gameplay.h src/multiplayer/zt_mp_motion.h src/multiplayer/zt_mp_tile_events.h
+build/test_r387_combat_%: $(R388_MOTION_SRC) $(R388_MOTION_HEADERS) tests/test_r387_combat.c tests/test_r386_attacks.c src/multiplayer/zt_multiplayer.c src/multiplayer/zt_mp_combat.c src/multiplayer/zt_mp_combat_native.c src/multiplayer/zt_mp_combat.h tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c src/multiplayer/zt_mp_actor_pool.c src/multiplayer/zt_mp_actor_pool.h src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r385_sight_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r386_attacks.c tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c tests/test_r377_npc_hits.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 # Explicit mixed-compiler cross-check: host code GCC, recovered CPU/view/Z80 Clang.
-build/test_r387_combat_gcc_host_clang_reference: $(R388_MOTION_SRC) $(R388_MOTION_HEADERS) tests/test_r387_combat.c tests/test_r386_attacks.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_combat.c new/multiplayer/zt_mp_combat_native.c new/multiplayer/zt_mp_combat.h tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c new/multiplayer/zt_mp_actor_pool.c new/multiplayer/zt_mp_actor_pool.h new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r385_sight_cpu_clang.o build/clang_native_view_r158_gen.o build/clang_native_z80_r164_gen.o
+build/test_r387_combat_gcc_host_clang_reference: $(R388_MOTION_SRC) $(R388_MOTION_HEADERS) tests/test_r387_combat.c tests/test_r386_attacks.c src/multiplayer/zt_multiplayer.c src/multiplayer/zt_mp_combat.c src/multiplayer/zt_mp_combat_native.c src/multiplayer/zt_mp_combat.h tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c src/multiplayer/zt_mp_actor_pool.c src/multiplayer/zt_mp_actor_pool.h src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c build/r385_sight_cpu_clang.o build/clang_native_view_r158_gen.o build/clang_native_z80_r164_gen.o
 	gcc $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r386_attacks.c tests/test_r380_actor_motion.c tests/test_r379_actor_behavior.c tests/test_r374_pickups.c tests/test_r377_npc_hits.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 
 .PHONY: test-r387-combat-clang test-r387-combat-mixed
@@ -3590,10 +3590,10 @@ test-r387-combat-mixed: build/test_r387_combat_gcc_host_clang_reference
 # R388 input-driven movement, tile events and combat transaction.
 build/r388_gameplay_cpu_%.o: build/r385_sight_cpu_%.o
 	objcopy --globalize-symbol=f_00DAB8 $< $@
-R388_GAMEPLAY_SRC = tests/test_r388_gameplay.c $(R388_MOTION_SRC) new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_combat.c new/multiplayer/zt_mp_combat_native.c new/multiplayer/zt_mp_actor_pool.c new/multiplayer/zt_mp_damage.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_pickups.c original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c
-build/test_r388_gameplay_%: $(R388_GAMEPLAY_SRC) $(R388_MOTION_HEADERS) new/multiplayer/zt_mp_combat.h build/r388_gameplay_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+R388_GAMEPLAY_SRC = tests/test_r388_gameplay.c $(R388_MOTION_SRC) src/multiplayer/zt_multiplayer.c src/multiplayer/zt_mp_combat.c src/multiplayer/zt_mp_combat_native.c src/multiplayer/zt_mp_actor_pool.c src/multiplayer/zt_mp_damage.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_pickups.c src/original_c/item_inventory_r24.c src/native_items_r367.c src/native_quicksave_r320.c $(R317_SRC) $(R158_HOST_SRC) src/native_menu_vdp.c src/native_window3d_r176.c
+build/test_r388_gameplay_%: $(R388_GAMEPLAY_SRC) $(R388_MOTION_HEADERS) src/multiplayer/zt_mp_combat.h build/r388_gameplay_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
-build/test_r388_gameplay_mixed: $(R388_GAMEPLAY_SRC) $(R388_MOTION_HEADERS) new/multiplayer/zt_mp_combat.h build/r388_gameplay_cpu_clang.o build/clang_native_view_r158_gen.o build/clang_native_z80_r164_gen.o
+build/test_r388_gameplay_mixed: $(R388_GAMEPLAY_SRC) $(R388_MOTION_HEADERS) src/multiplayer/zt_mp_combat.h build/r388_gameplay_cpu_clang.o build/clang_native_view_r158_gen.o build/clang_native_z80_r164_gen.o
 	gcc $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 .PHONY: test-r388-gameplay
 test-r388-gameplay: build/test_r388_gameplay_gcc build/test_r388_gameplay_clang
@@ -3614,39 +3614,39 @@ test-r388-automap: $(foreach cc,gcc clang,build/test_r388_fullmap_$(cc) build/te
 # R389 detached original hitscan and bot adapter; no production hooks.
 build/r389_weapon_cpu_%.o: build/r388_gameplay_cpu_%.o
 	objcopy --globalize-symbol=f_011C2C $< $@
-R389_WEAPON_SRC = $(filter-out tests/test_r388_gameplay.c,$(R388_GAMEPLAY_SRC)) new/multiplayer/zt_mp_weapon.c new/multiplayer/zt_mp_view.c tests/test_r389_weapons.c
-build/test_r389_weapons_mixed: $(R389_WEAPON_SRC) new/multiplayer/zt_mp_weapon.h new/multiplayer/zt_mp_view.h build/r389_weapon_cpu_clang.o build/clang_native_view_r158_gen.o build/clang_native_z80_r164_gen.o
+R389_WEAPON_SRC = $(filter-out tests/test_r388_gameplay.c,$(R388_GAMEPLAY_SRC)) src/multiplayer/zt_mp_weapon.c src/multiplayer/zt_mp_view.c tests/test_r389_weapons.c
+build/test_r389_weapons_mixed: $(R389_WEAPON_SRC) src/multiplayer/zt_mp_weapon.h src/multiplayer/zt_mp_view.h build/r389_weapon_cpu_clang.o build/clang_native_view_r158_gen.o build/clang_native_z80_r164_gen.o
 	gcc $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
-build/test_r389_weapons_%: $(R389_WEAPON_SRC) new/multiplayer/zt_mp_weapon.h new/multiplayer/zt_mp_view.h build/r389_weapon_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r389_weapons_%: $(R389_WEAPON_SRC) src/multiplayer/zt_mp_weapon.h src/multiplayer/zt_mp_view.h build/r389_weapon_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
-build/test_r389_weapons_gcc build/test_r389_weapons_clang build/test_r389_weapons_mixed: tests/test_r388_gameplay.c new/multiplayer/zt_mp_combat.h
+build/test_r389_weapons_gcc build/test_r389_weapons_clang build/test_r389_weapons_mixed: tests/test_r388_gameplay.c src/multiplayer/zt_mp_combat.h
 .PHONY: test-r389-weapons
 test-r389-weapons: build/test_r389_weapons_gcc build/test_r389_weapons_clang
 	ZT_AUDIO_DEVICE=null ./build/test_r389_weapons_gcc "$(ROM)"
 	ZT_AUDIO_DEVICE=null ./build/test_r389_weapons_clang "$(ROM)"
 
 # R390 whole-session lifecycle (experimental, detached; native hit callbacks only).
-R390_LIFECYCLE_SRC = $(filter-out tests/test_r389_weapons.c,$(R389_WEAPON_SRC)) new/multiplayer/zt_mp_lifecycle.c tests/test_r390_lifecycle.c
-build/test_r390_lifecycle_%: $(R390_LIFECYCLE_SRC) new/multiplayer/zt_mp_lifecycle.h tests/test_r388_gameplay.c build/r389_weapon_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+R390_LIFECYCLE_SRC = $(filter-out tests/test_r389_weapons.c,$(R389_WEAPON_SRC)) src/multiplayer/zt_mp_lifecycle.c tests/test_r390_lifecycle.c
+build/test_r390_lifecycle_%: $(R390_LIFECYCLE_SRC) src/multiplayer/zt_mp_lifecycle.h tests/test_r388_gameplay.c build/r389_weapon_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 .PHONY: test-r390-lifecycle
 test-r390-lifecycle: build/test_r390_lifecycle_gcc build/test_r390_lifecycle_clang
 	ZT_AUDIO_DEVICE=null ./build/test_r390_lifecycle_gcc "$(ROM)"
 	ZT_AUDIO_DEVICE=null ./build/test_r390_lifecycle_clang "$(ROM)"
 # Standalone experimental X11 saved-floor preview; NOT the production game.
-R390_PREVIEW_SRC = $(filter-out tests/test_r390_lifecycle.c,$(R390_LIFECYCLE_SRC)) new/multiplayer/zt_mp_preview.c
-build/zt_mp_preview_%: $(R390_PREVIEW_SRC) new/multiplayer/zt_mp_lifecycle.h build/r389_weapon_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+R390_PREVIEW_SRC = $(filter-out tests/test_r390_lifecycle.c,$(R390_LIFECYCLE_SRC)) src/multiplayer/zt_mp_preview.c
+build/zt_mp_preview_%: $(R390_PREVIEW_SRC) src/multiplayer/zt_mp_lifecycle.h build/r389_weapon_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R391 standalone preview: original sound driver and per-viewer joystick input.
 build/r391_audio_cpu_%.o: build/r389_weapon_cpu_%.o
 	objcopy --globalize-symbol=f_0C615A $< $@
-build/zt_mp_r391_%: $(filter-out new/multiplayer/zt_mp_preview.c,$(R390_PREVIEW_SRC)) new/multiplayer/zt_mp_preview_r391.c new/multiplayer/zt_mp_live_audio.c new/multiplayer/zt_mp_pad.c new/multiplayer/zt_mp_live_audio.h new/multiplayer/zt_mp_pad.h build/r391_audio_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/zt_mp_r391_%: $(filter-out src/multiplayer/zt_mp_preview.c,$(R390_PREVIEW_SRC)) src/multiplayer/zt_mp_preview_r391.c src/multiplayer/zt_mp_live_audio.c src/multiplayer/zt_mp_pad.c src/multiplayer/zt_mp_live_audio.h src/multiplayer/zt_mp_pad.h build/r391_audio_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 R391_CYCLE_SRC = $(filter-out tests/test_r389_weapons.c,$(R389_WEAPON_SRC)) tests/test_r391_weapon_cycle.c
 build/test_r391_cycle_%: $(R391_CYCLE_SRC) tests/test_r389_weapons.c tests/test_r388_gameplay.c build/r389_weapon_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r389_weapons.c tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
-build/test_r391_pad_%: tests/test_r391_pad.c new/multiplayer/zt_mp_pad.c new/multiplayer/zt_mp_pad.h | build
+build/test_r391_pad_%: tests/test_r391_pad.c src/multiplayer/zt_mp_pad.c src/multiplayer/zt_mp_pad.h | build
 	$* -std=c11 -Wall -Wextra -Werror -pedantic -O2 $(filter %.c,$^) -o $@
 .PHONY: test-r391
 test-r391: build/test_r391_pad_gcc build/test_r391_pad_clang build/test_r391_cycle_gcc build/test_r391_cycle_clang
@@ -3658,10 +3658,10 @@ test-r391: build/test_r391_pad_gcc build/test_r391_pad_clang build/test_r391_cyc
 # R392 independent native HUD subset in the standalone preview.
 build/r392_hud_cpu_%.o: build/r391_audio_cpu_%.o
 	objcopy --globalize-symbol=f_00D98E --globalize-symbol=f_0108D6 $< $@
-R392_PREVIEW_SRC = original_c/vdp_command_queue_r40.c $(filter-out new/multiplayer/zt_mp_preview.c src/native_level_status_r153.c,$(R390_PREVIEW_SRC)) src/native_level_status_r153.c new/multiplayer/zt_mp_hud.c new/multiplayer/zt_mp_live_audio.c new/multiplayer/zt_mp_pad.c src/native_world_hd_r281.c src/native_enhancements_r160.c
-build/zt_mp_r392_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_preview_r392.c new/multiplayer/zt_mp_hud.h src/native_automap_zoom_r347.h build/r392_hud_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+R392_PREVIEW_SRC = src/original_c/vdp_command_queue_r40.c $(filter-out src/multiplayer/zt_mp_preview.c src/native_level_status_r153.c,$(R390_PREVIEW_SRC)) src/native_level_status_r153.c src/multiplayer/zt_mp_hud.c src/multiplayer/zt_mp_live_audio.c src/multiplayer/zt_mp_pad.c src/native_world_hd_r281.c src/native_enhancements_r160.c
+build/zt_mp_r392_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_preview_r392.c src/multiplayer/zt_mp_hud.h src/native_automap_zoom_r347.h build/r392_hud_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
-build/test_r392_hud_%: $(R392_PREVIEW_SRC) tests/test_r392_hud.c new/multiplayer/zt_mp_hud.h src/native_automap_zoom_r347.h build/r392_hud_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r392_hud_%: $(R392_PREVIEW_SRC) tests/test_r392_hud.c src/multiplayer/zt_mp_hud.h src/native_automap_zoom_r347.h build/r392_hud_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -o $@
 .PHONY: test-r392-hud
 test-r392-hud: build/test_r392_hud_gcc build/test_r392_hud_clang
@@ -3669,20 +3669,20 @@ test-r392-hud: build/test_r392_hud_gcc build/test_r392_hud_clang
 	ZT_AUDIO_DEVICE=null ./build/test_r392_hud_clang "$(ROM)" "$(SAVE)"
 
 # R393: per-participant committed native weapon presentation.
-build/zt_mp_r393_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_spawn.c new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_preview_r393.c new/multiplayer/zt_mp_hud.h new/multiplayer/zt_mp_combat.h build/r395_spawn_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/zt_mp_r393_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_spawn.c src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_preview_r393.c src/multiplayer/zt_mp_hud.h src/multiplayer/zt_mp_combat.h build/r395_spawn_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
-build/test_r393_boot_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c tests/test_r393_boot.c build/r392_hud_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r393_boot_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c tests/test_r393_boot.c build/r392_hud_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 # Optional experimental host menu launch; does not replace production binaries.
-build/zt_pc_r393_gcc: $(R313_DEPS) new/multiplayer/zt_mp_launch.c new/multiplayer/zt_mp_launch.h build/r367_cpu_gcc.o build/gcc_native_view_r158_gen.o build/gcc_native_z80_r164_gen.o build/libzt_recovered_gcc.a
+build/zt_pc_r393_gcc: $(R313_DEPS) src/multiplayer/zt_mp_launch.c src/multiplayer/zt_mp_launch.h build/r367_cpu_gcc.o build/gcc_native_view_r158_gen.o build/gcc_native_z80_r164_gen.o build/libzt_recovered_gcc.a
 	gcc $(R313_FLAGS) -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -DZT_R393_LAUNCH $(filter %.c %.o %.a,$^) -o $@ $(LDFLAGS)
-build/zt_pc_r393_clang: $(R313_DEPS) new/multiplayer/zt_mp_launch.c new/multiplayer/zt_mp_launch.h build/r367_cpu_clang.o build/clang_native_view_r158_gen.o build/clang_native_z80_r164_gen.o build/libzt_recovered_clang.a
+build/zt_pc_r393_clang: $(R313_DEPS) src/multiplayer/zt_mp_launch.c src/multiplayer/zt_mp_launch.h build/r367_cpu_clang.o build/clang_native_view_r158_gen.o build/clang_native_z80_r164_gen.o build/libzt_recovered_clang.a
 	clang $(R313_FLAGS) -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -DZT_R393_LAUNCH $(filter %.c %.o %.a,$^) -o $@ $(LDFLAGS)
 build/test_r393_weapon_sprites_%: $(R392_PREVIEW_SRC) tests/test_r393_weapon_sprites.c build/r392_hud_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R394 retail map smoke matrix.
-build/test_r394_retail_world_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r394_retail_world.c build/r395_spawn_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r394_retail_world_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r394_retail_world.c build/r395_spawn_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 build/test_r394_patrol_%: $(R392_PREVIEW_SRC) tests/test_r394_patrol.c build/r392_hud_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
@@ -3696,9 +3696,9 @@ build/test_r394_phase_%: $(R392_PREVIEW_SRC) tests/test_r394_phase.c build/r394_
 # R395 native tile dispatcher for authoritative soldier spawning.
 build/r395_spawn_cpu_%.o: build/r392_hud_cpu_%.o
 	objcopy --globalize-symbol=f_009226 $< $@
-build/test_r395_spawn_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r395_spawn.c build/r395_spawn_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r395_spawn_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r395_spawn.c build/r395_spawn_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
-build/test_r395_retail_world_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r395_retail_world.c build/r395_spawn_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r395_retail_world_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r395_retail_world.c build/r395_spawn_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R396: native corpse ammunition receipt (shared transaction).
@@ -3710,7 +3710,7 @@ build/test_r396_regression_%: $(R392_PREVIEW_SRC) tests/test_r387_combat.c build
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R397: native system-link remote-player render projection.
-build/test_r397_link_render_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c tests/test_r397_link_render.c build/r392_hud_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r397_link_render_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c tests/test_r397_link_render.c build/r392_hud_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 # R397: live bank weapon projection.
 build/test_r397_bank_%: $(R392_PREVIEW_SRC) tests/test_r397_bank.c build/r392_hud_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
@@ -3724,61 +3724,61 @@ build/test_r397_ground_%: $(R392_PREVIEW_SRC) tests/test_r397_ground.c build/r39
 # R398 native independent floor traversal reference and real map fixture.
 build/r398_floor_cpu_%.o: build/r395_spawn_cpu_%.o
 	objcopy --globalize-symbol=f_00B4E4 --globalize-symbol=f_00E3F8 $< $@
-build/test_r398_floor_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r398_floor.c build/r398_floor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r398_floor_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r398_floor.c build/r398_floor_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R399: use original register-level native dispatcher without editing generated source.
 build/r399_native_cpu_%.o: build/r392_hud_cpu_%.o
 	objcopy --globalize-symbol=module_dispatch --globalize-symbol=f_009226 --globalize-symbol=zt_r292_kick $< $@
-build/test_r399_spawn_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r399_spawn.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r399_spawn_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r399_spawn.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 build/test_r399_weapons_%: $(R392_PREVIEW_SRC) tests/test_r399_weapons.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
-build/zt_mp_r399_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_spawn.c new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_preview_r393.c new/multiplayer/zt_mp_hud.h new/multiplayer/zt_mp_combat.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/zt_mp_r399_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_spawn.c src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_preview_r393.c src/multiplayer/zt_mp_hud.h src/multiplayer/zt_mp_combat.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
-build/test_r399_retail_world_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r399_retail_world.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r399_retail_world_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r399_retail_world.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R400: one executable per compiler, containing single-player and multiplayer.
-R400_MP_SRC = $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_spawn.c new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_mode.c
-R505_CAMPAIGN_SRC = src/bzt/bzt_renderer_setup.c src/bzt/bzt_engine_leaves.c src/bzt/bzt_render_leaves.c new/campaign/zt_campaign_select.c src/bzt/bzt_native.c src/bzt/bzt_backported.c src/bzt/bzt_audio.c src/bzt/bzt_startup.c src/bzt/bzt_map.c src/bzt/bzt_sound_init.c src/bzt/bzt_sound_dispatch.c src/bzt/bzt_frontend_graphics.c src/bzt/bzt_frontend_menu.c src/bzt/bzt_frontend_runtime.c src/bzt/bzt_frontend_x11.c
-R505_CAMPAIGN_HDR = src/bzt/bzt_modern_r549.h src/bzt/bzt_special_wall_r548.h src/native_shared_direct_sprite_r548.h src/bzt/bzt_weapon_kind8_r547.h src/bzt/bzt_weapon_r546.h src/bzt/bzt_live_hud_r543.h src/native_host_menu_adapter.h src/bzt/bzt_game_motion_r540.h src/bzt/bzt_player_r539.h src/bzt/bzt_game_frame_r537.h src/native_shared_frame_r537.h src/bzt/bzt_game_entry_r536.h src/native_shared_counter_r536.h src/bzt/bzt_video_transfer_r535.h src/bzt/bzt_automap_markers_r534.h src/bzt/bzt_automap_draw_r533.h src/bzt/bzt_automap_r531.h src/native_shared_leaves_r520.h src/native_shared_video_transfer_r535.h src/native_shared_projection_r520.h src/native_shared_span_r522.h src/native_shared_setup_r523.h src/native_shared_dispatch_r524.h src/native_shared_clip_r526.h src/native_shared_ray_enum_r527.h src/native_shared_cardinal_r529.h src/native_shared_postray_r530.h src/native_shared_automap_r531.h src/native_shared_wall_callbacks_r521.inc src/bzt/bzt_renderer_setup.h src/bzt/bzt_cardinal_r529.h src/bzt/bzt_engine_leaves.h src/bzt/bzt_render_leaves.h new/campaign/zt_campaign_select.h src/bzt/bzt_native.h src/bzt/bzt_backported.h src/bzt/bzt_audio.h src/bzt/bzt_startup.h src/bzt/bzt_map.h src/bzt/bzt_sound_init.h src/bzt/bzt_sound_dispatch.h src/bzt/bzt_frontend_graphics.h src/bzt/bzt_frontend_menu.h src/bzt/bzt_frontend_runtime.h
+R400_MP_SRC = $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_spawn.c src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_mode.c
+R505_CAMPAIGN_SRC = src/bzt/bzt_renderer_setup.c src/bzt/bzt_engine_leaves.c src/bzt/bzt_render_leaves.c src/campaign/zt_campaign_select.c src/bzt/bzt_native.c src/bzt/bzt_backported.c src/bzt/bzt_audio.c src/bzt/bzt_startup.c src/bzt/bzt_map.c src/bzt/bzt_sound_init.c src/bzt/bzt_sound_dispatch.c src/bzt/bzt_frontend_graphics.c src/bzt/bzt_frontend_menu.c src/bzt/bzt_frontend_runtime.c src/bzt/bzt_frontend_x11.c
+R505_CAMPAIGN_HDR = src/bzt/bzt_modern_r549.h src/bzt/bzt_special_wall_r548.h src/native_shared_direct_sprite_r548.h src/bzt/bzt_weapon_kind8_r547.h src/bzt/bzt_weapon_r546.h src/bzt/bzt_live_hud_r543.h src/native_host_menu_adapter.h src/bzt/bzt_game_motion_r540.h src/bzt/bzt_player_r539.h src/bzt/bzt_game_frame_r537.h src/native_shared_frame_r537.h src/bzt/bzt_game_entry_r536.h src/native_shared_counter_r536.h src/bzt/bzt_video_transfer_r535.h src/bzt/bzt_automap_markers_r534.h src/bzt/bzt_automap_draw_r533.h src/bzt/bzt_automap_r531.h src/native_shared_leaves_r520.h src/native_shared_video_transfer_r535.h src/native_shared_projection_r520.h src/native_shared_span_r522.h src/native_shared_setup_r523.h src/native_shared_dispatch_r524.h src/native_shared_clip_r526.h src/native_shared_ray_enum_r527.h src/native_shared_cardinal_r529.h src/native_shared_postray_r530.h src/native_shared_automap_r531.h src/native_shared_wall_callbacks_r521.inc src/bzt/bzt_renderer_setup.h src/bzt/bzt_cardinal_r529.h src/bzt/bzt_engine_leaves.h src/bzt/bzt_render_leaves.h src/campaign/zt_campaign_select.h src/bzt/bzt_native.h src/bzt/bzt_backported.h src/bzt/bzt_audio.h src/bzt/bzt_startup.h src/bzt/bzt_map.h src/bzt/bzt_sound_init.h src/bzt/bzt_sound_dispatch.h src/bzt/bzt_frontend_graphics.h src/bzt/bzt_frontend_menu.h src/bzt/bzt_frontend_runtime.h src/bzt/bzt_actor_pool_r552.h src/bzt/bzt_actor_projection_r553.h src/bzt/bzt_actor_scheduler_r553.h src/bzt/bzt_enemy_ai_r566.h src/bzt/bzt_enemy_attack_r567.h src/bzt/bzt_enemy_motion_r565.h src/bzt/bzt_enemy_sprite_r564.h src/bzt/bzt_impact_context_r554.h src/bzt/bzt_impact_render_r554.h src/bzt/bzt_impact_trace_r552.h src/bzt/bzt_mixed_scheduler_r566.h src/bzt/bzt_player_damage_r568.h src/bzt/bzt_quicksave_r559.h src/bzt/bzt_special_trigger_r553.h src/bzt/bzt_wall_enemy_init_r563.h src/bzt/bzt_wall_queue_r561.h src/bzt/bzt_wall_spawn_r563.h
 R400_SRC = $(sort $(filter %.c,$(R313_DEPS)) $(R400_MP_SRC) $(R505_CAMPAIGN_SRC))
 R400_FLAGS = -DZT_R505_CAMPAIGNS $(R313_FLAGS) -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -DZT_R393_LAUNCH -DZT_R400_INTEGRATED -DZT_R401_IN_PROCESS
-build/zt_pc: $(R400_SRC) $(R505_CAMPAIGN_HDR) $(R313_DEPS) $(wildcard new/multiplayer/*.h) build/r399_native_cpu_gcc.o build/gcc_native_view_r158_gen.o build/gcc_native_z80_r164_gen.o build/libzt_recovered_gcc.a
+build/zt_pc: $(R400_SRC) $(R505_CAMPAIGN_HDR) $(R313_DEPS) $(wildcard src/multiplayer/*.h) build/r399_native_cpu_gcc.o build/gcc_native_view_r158_gen.o build/gcc_native_z80_r164_gen.o build/libzt_recovered_gcc.a
 	gcc $(R400_FLAGS) $(filter %.c %.o %.a,$^) -o $@ $(LDFLAGS) -lX11
-build/zt_pc_clang: $(R400_SRC) $(R505_CAMPAIGN_HDR) $(R313_DEPS) $(wildcard new/multiplayer/*.h) build/r399_native_cpu_clang.o build/clang_native_view_r158_gen.o build/clang_native_z80_r164_gen.o build/libzt_recovered_clang.a
+build/zt_pc_clang: $(R400_SRC) $(R505_CAMPAIGN_HDR) $(R313_DEPS) $(wildcard src/multiplayer/*.h) build/r399_native_cpu_clang.o build/clang_native_view_r158_gen.o build/clang_native_z80_r164_gen.o build/libzt_recovered_clang.a
 	clang $(R400_FLAGS) $(filter %.c %.o %.a,$^) -o $@ $(LDFLAGS) -lX11
-build/test_r405_retail_combat_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r405_retail_combat.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r405_retail_combat_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r405_retail_combat.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
-build/test_r405_kick_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r405_kick.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r405_kick_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r405_kick.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
-build/test_r405_mode_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r405_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r405_mode_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r405_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 
-build/test_r405_pain_preferences_%: tests/test_r405_pain_preferences.c new/multiplayer/zt_mp_combat.c new/multiplayer/zt_mp_combat.h new/multiplayer/zt_mp_actor_pool.h
+build/test_r405_pain_preferences_%: tests/test_r405_pain_preferences.c src/multiplayer/zt_mp_combat.c src/multiplayer/zt_mp_combat.h src/multiplayer/zt_mp_actor_pool.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Isrc/original_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -o $@
 
-build/test_r405_bot_spawn_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r405_bot_spawn.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r405_bot_spawn_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r405_bot_spawn.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R406: isolated actual bot command, synthetic map and sight fixture.
-build/test_r406_bot_goals_%: tests/test_r406_bot_goals.c new/multiplayer/zt_mp_weapon.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_shared_items.c
+build/test_r406_bot_goals_%: tests/test_r406_bot_goals.c src/multiplayer/zt_mp_weapon.c src/multiplayer/zt_multiplayer.c src/multiplayer/zt_mp_shared_items.c
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Isrc/original_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -o $@
 .PHONY: test-r406-bot-goals
 test-r406-bot-goals: build/test_r406_bot_goals_gcc build/test_r406_bot_goals_clang
 	./build/test_r406_bot_goals_gcc
 	./build/test_r406_bot_goals_clang
 
 # R407: exercise the X11 host key-routing helper without a retail ROM.
-build/test_r407_spy_arrows_%: tests/test_r407_spy_arrows.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_spy_x11.h
+build/test_r407_spy_arrows_%: tests/test_r407_spy_arrows.c src/multiplayer/zt_multiplayer.c src/multiplayer/zt_mp_spy_x11.h
 	@mkdir -p build
 	$* $(CFLAGS) $(filter %.c,$^) -lX11 -o $@
 .PHONY: test-r407-spy-arrows
@@ -3787,28 +3787,28 @@ test-r407-spy-arrows: build/test_r407_spy_arrows_gcc build/test_r407_spy_arrows_
 	xvfb-run -a ./build/test_r407_spy_arrows_clang
 
 # R408: stateful host bot navigation regression, synthetic collision map.
-build/test_r408_bot_nav_%: tests/test_r408_bot_nav.c new/multiplayer/zt_mp_weapon.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_combat.h new/multiplayer/zt_mp_weapon.h
+build/test_r408_bot_nav_%: tests/test_r408_bot_nav.c src/multiplayer/zt_mp_weapon.c src/multiplayer/zt_multiplayer.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_combat.h src/multiplayer/zt_mp_weapon.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Isrc/original_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -o $@
 .PHONY: test-r408-bot-nav
 test-r408-bot-nav: build/test_r408_bot_nav_gcc build/test_r408_bot_nav_clang
 	./build/test_r408_bot_nav_gcc
 	./build/test_r408_bot_nav_clang
 
 # R409 native-movement synthetic floor traversal regression.
-R409_FLOOR_SRC = new/multiplayer/zt_mp_weapon.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_gameplay.c new/multiplayer/zt_mp_motion.c new/multiplayer/zt_mp_tile_events.c original_c/player_controls_r10.c original_c/player_collision_r11.c original_c/player_corner_r12.c original_c/tile_events_r13.c original_c/tile_events_r13_tables.c original_c/tile_events_r14.c
-build/test_r409_bot_floors_%: tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) new/multiplayer/zt_mp_combat.h
+R409_FLOOR_SRC = src/multiplayer/zt_mp_weapon.c src/multiplayer/zt_multiplayer.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_gameplay.c src/multiplayer/zt_mp_motion.c src/multiplayer/zt_mp_tile_events.c src/original_c/player_controls_r10.c src/original_c/player_collision_r11.c src/original_c/player_corner_r12.c src/original_c/tile_events_r13.c src/original_c/tile_events_r13_tables.c src/original_c/tile_events_r14.c
+build/test_r409_bot_floors_%: tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) src/multiplayer/zt_mp_combat.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -lm -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Isrc/original_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter %.c,$^) -Wl,--gc-sections -lm -o $@
 .PHONY: test-r409-bot-floors
 test-r409-bot-floors: build/test_r409_bot_floors_gcc build/test_r409_bot_floors_clang
 	./build/test_r409_bot_floors_gcc
 	./build/test_r409_bot_floors_clang
 
 # R410 retail staircase geometry regression; private verified ROM required.
-build/test_r410_retail_stair_audit_%: tests/test_r410_retail_stair_audit.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) new/multiplayer/zt_mp_combat.h
+build/test_r410_retail_stair_audit_%: tests/test_r410_retail_stair_audit.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) src/multiplayer/zt_mp_combat.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Isrc/original_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
 .PHONY: test-r410-retail-stairs
 test-r410-retail-stairs: build/test_r410_retail_stair_audit_gcc build/test_r410_retail_stair_audit_clang
 	@test -n "$(ROM)" || { echo 'Set ROM to the original retail ROM'; exit 1; }
@@ -3817,27 +3817,27 @@ test-r410-retail-stairs: build/test_r410_retail_stair_audit_gcc build/test_r410_
 	./build/test_r410_retail_stair_audit_clang "$(ROM)"
 
 # R411: diagonal collision-aware retail staircase routing.
-build/test_r411_retail_stair_routes_%: tests/test_r411_retail_stair_routes.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) new/multiplayer/zt_mp_combat.h
+build/test_r411_retail_stair_routes_%: tests/test_r411_retail_stair_routes.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) src/multiplayer/zt_mp_combat.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Isrc/original_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
 .PHONY: test-r411-retail-stairs
 test-r411-retail-stairs: build/test_r411_retail_stair_routes_gcc build/test_r411_retail_stair_routes_clang
 	@test -n "$(ROM)" || { echo 'Set ROM to the original retail ROM'; exit 1; }
 	@printf '%s  %s\n' 02e98d4dbf68c2279bf1471bfc7df4d6b8dc864435582beea92d2915febd0eeb "$(ROM)" | sha256sum -c -
 	./build/test_r411_retail_stair_routes_gcc "$(ROM)"
 	./build/test_r411_retail_stair_routes_clang "$(ROM)"
-build/test_r411_triangle_routes_%: tests/test_r411_triangle_routes.c tests/test_r408_bot_nav.c new/multiplayer/zt_mp_weapon.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_combat.h
+build/test_r411_triangle_routes_%: tests/test_r411_triangle_routes.c tests/test_r408_bot_nav.c src/multiplayer/zt_mp_weapon.c src/multiplayer/zt_multiplayer.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_combat.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r408_bot_nav.c,$(filter %.c,$^)) -Wl,--gc-sections -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Isrc/original_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r408_bot_nav.c,$(filter %.c,$^)) -Wl,--gc-sections -o $@
 .PHONY: test-r411-triangles
 test-r411-triangles: build/test_r411_triangle_routes_gcc build/test_r411_triangle_routes_clang
 	./build/test_r411_triangle_routes_gcc
 	./build/test_r411_triangle_routes_clang
 
 # R412 full floor-region and actual lift shaft routes.
-build/test_r412_retail_region_routes_%: tests/test_r412_retail_region_routes.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) new/multiplayer/zt_mp_combat.h
+build/test_r412_retail_region_routes_%: tests/test_r412_retail_region_routes.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) src/multiplayer/zt_mp_combat.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Isrc/original_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
 .PHONY: test-r412-retail-regions
 test-r412-retail-regions: build/test_r412_retail_region_routes_gcc build/test_r412_retail_region_routes_clang
 	@test -n "$(ROM)" || { echo 'Set ROM to the original retail ROM'; exit 1; }
@@ -3846,9 +3846,9 @@ test-r412-retail-regions: build/test_r412_retail_region_routes_gcc build/test_r4
 	./build/test_r412_retail_region_routes_clang "$(ROM)"
 
 # R413 real lift intermediate stop and re-entry.
-build/test_r413_lift_stops_%: tests/test_r413_lift_stops.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) new/multiplayer/zt_mp_combat.h
+build/test_r413_lift_stops_%: tests/test_r413_lift_stops.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) src/multiplayer/zt_mp_combat.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Isrc/original_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
 .PHONY: test-r413-lift-stops
 test-r413-lift-stops: build/test_r413_lift_stops_gcc build/test_r413_lift_stops_clang
 	@test -n "$(ROM)" || { echo 'Set ROM to the original retail ROM'; exit 1; }
@@ -3857,9 +3857,9 @@ test-r413-lift-stops: build/test_r413_lift_stops_gcc build/test_r413_lift_stops_
 	./build/test_r413_lift_stops_clang "$(ROM)"
 
 # R414 live mid-ride retargeting and sealed vestibule recovery.
-build/test_r414_lift_retarget_%: tests/test_r414_lift_retarget.c tests/test_r413_lift_stops.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) new/multiplayer/zt_mp_combat.h
+build/test_r414_lift_retarget_%: tests/test_r414_lift_retarget.c tests/test_r413_lift_stops.c tests/test_r409_bot_floors.c $(R409_FLOOR_SRC) src/multiplayer/zt_mp_combat.h
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c tests/test_r413_lift_stops.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Isrc/original_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $(filter-out tests/test_r409_bot_floors.c tests/test_r413_lift_stops.c,$(filter %.c,$^)) -Wl,--gc-sections -lm -o $@
 .PHONY: test-r414-lift-retarget
 test-r414-lift-retarget: build/test_r414_lift_retarget_gcc build/test_r414_lift_retarget_clang
 	@test -n "$(ROM)" || { echo 'Set ROM to the original retail ROM'; exit 1; }
@@ -3867,34 +3867,34 @@ test-r414-lift-retarget: build/test_r414_lift_retarget_gcc build/test_r414_lift_
 	./build/test_r414_lift_retarget_gcc "$(ROM)"
 	./build/test_r414_lift_retarget_clang "$(ROM)"
 
-build/test_r415_mode_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r415_mode.c new/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
-	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
+build/test_r415_mode_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r415_mode.c src/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out src/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
-build/test_r416_doors_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r416_doors.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r416_doors_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r416_doors.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
-build/test_r416_retail_doors_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r416_retail_doors.c new/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
-	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
+build/test_r416_retail_doors_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r416_retail_doors.c src/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out src/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
-build/test_r417_spawn_%: tests/test_r417_spawn.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_multiplayer.h
+build/test_r417_spawn_%: tests/test_r417_spawn.c src/multiplayer/zt_multiplayer.c src/multiplayer/zt_multiplayer.h
 	$* -O2 -g -std=c11 -Wall -Wextra -Werror -pedantic $(filter %.c,$^) -o $@
 
-build/test_r417_mode_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r417_mode.c new/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
-	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
+build/test_r417_mode_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r417_mode.c src/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out src/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
-build/test_r417_capacity_%: tests/test_r417_capacity.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_multiplayer.h
+build/test_r417_capacity_%: tests/test_r417_capacity.c src/multiplayer/zt_multiplayer.c src/multiplayer/zt_multiplayer.h
 	$* $(CFLAGS) $(filter %.c,$^) -o $@
 
 # R418: shared animated texture clock and retail parity.
 build/zt_pc build/zt_pc_clang: src/native_texture_clock_r209.h
-build/test_r418_texture_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r418_texture.c new/multiplayer/zt_mp_mode.c src/native_texture_clock_r209.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
-	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
+build/test_r418_texture_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r418_texture.c src/multiplayer/zt_mp_mode.c src/native_texture_clock_r209.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out src/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R419: per-view native floor signage and radar state.
-build/test_r419_floor_view_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r419_floor_view.c new/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
-	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
-build/test_r420_shared_tick_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r420_shared_tick.c new/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
-	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
+build/test_r419_floor_view_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r419_floor_view.c src/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out src/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
+build/test_r420_shared_tick_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r420_shared_tick.c src/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out src/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R421: navigation regression using linked production native dispatch.
 build/test_r421_native_nav_%: $(R392_PREVIEW_SRC) tests/test_r412_retail_region_routes.c tests/test_r409_bot_floors.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
@@ -3911,19 +3911,19 @@ build/test_r422_ground_%: $(R392_PREVIEW_SRC) tests/test_r397_ground.c build/r42
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R423: native actor/discovery/door stage order and rollback regression.
-build/test_r423_discovery_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r423_discovery.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r423_discovery_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r423_discovery.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 # R423 smoke test of the unmodified native single-player coordinator.
-build/test_r423_single_player_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c tests/test_r423_single_player.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r423_single_player_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c tests/test_r423_single_player.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R424: shared periodic native equipment stage.
-build/test_r424_equipment_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r424_equipment.c new/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
-	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
+build/test_r424_equipment_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r424_equipment.c src/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out src/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R425 native transition announcements, ambient playback and equipment input parity.
-build/test_r425_native_parity_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r425_native_parity.c new/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
-	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
+build/test_r425_native_parity_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r425_native_parity.c src/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out src/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R426: original camera bob and footstep stage, paired with restore.
 build/test_r426_camera_%: $(R392_PREVIEW_SRC) tests/test_r426_camera.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
@@ -3934,56 +3934,56 @@ build/test_r426_frame_aim_%: $(R392_PREVIEW_SRC) tests/test_r426_frame_aim.c tes
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R427: original world geometry depth and hitscan selection.
-build/test_r427_weapon_depth_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r427_weapon_depth.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r427_weapon_depth_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r427_weapon_depth.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -Itests -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R428: native ordinary weapon world effects, real actor allocation and DM projection isolation.
-build/test_r428_weapon_world_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r428_weapon_world.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r428_weapon_world_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r428_weapon_world.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
-build/test_r429_dm_targets_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r429_dm_targets.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r429_dm_targets_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r429_dm_targets.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 # R430 native per-tick inventory sprite descriptors and blink countdowns.
-build/test_r430_inventory_sat_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r430_inventory_sat.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r430_inventory_sat_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r430_inventory_sat.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
-build/test_r430_inventory_render_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r430_inventory_render.c tests/test_r420_shared_tick.c new/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
-	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r420_shared_tick.c new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
+build/test_r430_inventory_render_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r430_inventory_render.c tests/test_r420_shared_tick.c src/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r420_shared_tick.c src/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R431: native ECE2 prefix and original sprite record order.
-build/test_r431_sprite_prefix_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r431_sprite_prefix.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r431_sprite_prefix_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r431_sprite_prefix.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R432 ordinary native ECE2 tail.
-build/test_r432_sprite_tail_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r432_sprite_tail.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r432_sprite_tail_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r432_sprite_tail.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
-build/test_r432_tail_render_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r432_tail_render.c tests/test_r420_shared_tick.c new/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
-	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r420_shared_tick.c new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
+build/test_r432_tail_render_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r432_tail_render.c tests/test_r420_shared_tick.c src/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r420_shared_tick.c src/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 
 # R433 active native effects.
-build/test_r433_active_effect_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r433_active_effect.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r433_active_effect_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r433_active_effect.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
-build/test_r433_effect_render_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r433_effect_render.c tests/test_r420_shared_tick.c new/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
-	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r420_shared_tick.c new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
+build/test_r433_effect_render_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r433_effect_render.c tests/test_r420_shared_tick.c src/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r420_shared_tick.c src/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R434 original actor-triggered effect delivery.
-build/test_r434_actor_effect_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r434_actor_effect.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r434_actor_effect_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r434_actor_effect.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R435: original off-floor transient callbacks.
-build/test_r435_off_floor_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r435_off_floor.c tests/test_r434_actor_effect.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r435_off_floor_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r435_off_floor.c tests/test_r434_actor_effect.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c tests/test_r434_actor_effect.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R436: priority sound events and native VBlank hold timing.
-build/test_r436_audio_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r436_audio.c new/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
-	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
+build/test_r436_audio_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r436_audio.c src/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out src/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R437: original grenade/area-effect priority command boundaries.
-build/test_r437_actor_priority_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r437_actor_priority.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r437_actor_priority_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r437_actor_priority.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
-build/test_r437_weapon_priority_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r437_weapon_priority.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r437_weapon_priority_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r437_weapon_priority.c tests/test_r388_gameplay.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out tests/test_r388_gameplay.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R439: original E816 prefix comparison without private retail ROM.
@@ -4014,46 +4014,46 @@ build/test_r445_floor_order_%: $(R392_PREVIEW_SRC) tests/test_r445_floor_order.c
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R446 native mode-transition boundary preview (ROM-free).
-build/test_r446_transition_%: $(R392_PREVIEW_SRC) tests/test_r446_transition.c new/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r446_transition_%: $(R392_PREVIEW_SRC) tests/test_r446_transition.c src/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R447 committed actor transition journal (ROM-free).
-build/test_r447_transition_journal_%: $(R392_PREVIEW_SRC) tests/test_r447_transition_journal.c new/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r447_transition_journal_%: $(R392_PREVIEW_SRC) tests/test_r447_transition_journal.c src/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R448 private native transition-preamble capture (ROM-free).
-build/test_r448_transition_fade_%: $(R392_PREVIEW_SRC) tests/test_r448_transition_fade.c new/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r448_transition_fade_%: $(R392_PREVIEW_SRC) tests/test_r448_transition_fade.c src/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R449 private native campaign inventory capture (ROM-free).
-build/test_r449_campaign_inventory_%: $(R392_PREVIEW_SRC) tests/test_r449_campaign_inventory.c new/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r449_campaign_inventory_%: $(R392_PREVIEW_SRC) tests/test_r449_campaign_inventory.c src/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R450 private native region checkpoint capture (ROM-free).
-build/test_r450_campaign_checkpoint_%: $(R392_PREVIEW_SRC) tests/test_r450_campaign_checkpoint.c new/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r450_campaign_checkpoint_%: $(R392_PREVIEW_SRC) tests/test_r450_campaign_checkpoint.c src/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R451 private native region transition plan (ROM-free).
-build/test_r451_campaign_region_%: $(R392_PREVIEW_SRC) tests/test_r451_campaign_region.c new/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r451_campaign_region_%: $(R392_PREVIEW_SRC) tests/test_r451_campaign_region.c src/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R452 staged native region loader prefix (ROM-free).
-build/test_r452_campaign_load_prefix_%: $(R392_PREVIEW_SRC) original_c/level_loader_r4.c tests/test_r452_campaign_load_prefix.c new/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r452_campaign_load_prefix_%: $(R392_PREVIEW_SRC) src/original_c/level_loader_r4.c tests/test_r452_campaign_load_prefix.c src/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R453 native reverse tile lookup metadata.
-build/test_r453_campaign_load_metadata_%: $(R392_PREVIEW_SRC) original_c/level_loader_r4.c tests/test_r453_campaign_load_metadata.c new/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+build/test_r453_campaign_load_metadata_%: $(R392_PREVIEW_SRC) src/original_c/level_loader_r4.c tests/test_r453_campaign_load_metadata.c src/multiplayer/zt_mp_transition.h build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
 	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter %.c %.o,$^) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 
 # R515: host quick-turn interpolation, bot graph/combat and native audio options.
 build/test_r515_quick_turn_%: tests/test_r515_quick_turn.c src/native_present_r158.c
 	@mkdir -p build
 	$* $(CFLAGS) -ffunction-sections -fdata-sections $^ -Wl,--gc-sections -o $@
-build/test_r515_bot_combat_%: tests/test_r515_bot_combat.c new/multiplayer/zt_mp_weapon.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_shared_items.c
+build/test_r515_bot_combat_%: tests/test_r515_bot_combat.c src/multiplayer/zt_mp_weapon.c src/multiplayer/zt_multiplayer.c src/multiplayer/zt_mp_shared_items.c
 	@mkdir -p build
-	$* -std=c11 -O2 -Wall -Wextra -Werror -Ioriginal_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $^ -Wl,--gc-sections -o $@
-build/test_r515_audio_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r515_audio.c new/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
-	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
+	$* -std=c11 -O2 -Wall -Wextra -Werror -Isrc/original_c -Isrc -Isrc/inventory -ffunction-sections -fdata-sections $^ -Wl,--gc-sections -o $@
+build/test_r515_audio_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r515_audio.c src/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out src/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 .PHONY: test-r515-host test-r515-audio
 test-r515-host: build/test_r515_quick_turn_gcc build/test_r515_quick_turn_clang build/test_r515_bot_combat_gcc build/test_r515_bot_combat_clang
 	./build/test_r515_quick_turn_gcc
@@ -4065,14 +4065,14 @@ test-r515-audio: build/test_r515_audio_gcc build/test_r515_audio_clang
 	./build/test_r515_audio_clang "$(ROM)"
 
 # R518 retail-derived melee projection, stockpile goals and death pose.
-build/test_r518_mp_behavior_%: tests/test_r518_mp_behavior.c new/multiplayer/zt_mp_weapon.c new/multiplayer/zt_multiplayer.c new/multiplayer/zt_mp_shared_items.c new/multiplayer/zt_mp_gameplay.c new/multiplayer/zt_mp_motion.c original_c/player_controls_r10.c src/native_present_r158.c
+build/test_r518_mp_behavior_%: tests/test_r518_mp_behavior.c src/multiplayer/zt_mp_weapon.c src/multiplayer/zt_multiplayer.c src/multiplayer/zt_mp_shared_items.c src/multiplayer/zt_mp_gameplay.c src/multiplayer/zt_mp_motion.c src/original_c/player_controls_r10.c src/native_present_r158.c
 	$* $(CFLAGS) -Isrc/inventory -ffunction-sections -fdata-sections $^ -Wl,--gc-sections -lcrypto -o $@
 .PHONY: test-r518-mp
 test-r518-mp: build/test_r518_mp_behavior_gcc build/test_r518_mp_behavior_clang
 	./build/test_r518_mp_behavior_gcc "$(ROM)"
 	./build/test_r518_mp_behavior_clang "$(ROM)"
-build/test_r518_death_mode_%: $(R392_PREVIEW_SRC) new/multiplayer/zt_mp_boot.c new/multiplayer/zt_mp_spawn.c tests/test_r518_death_mode.c new/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
-	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out new/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
+build/test_r518_death_mode_%: $(R392_PREVIEW_SRC) src/multiplayer/zt_mp_boot.c src/multiplayer/zt_mp_spawn.c tests/test_r518_death_mode.c src/multiplayer/zt_mp_mode.c build/r399_native_cpu_%.o build/%_native_view_r158_gen.o build/%_native_z80_r164_gen.o
+	$* $(R317_FLAGS) -DZT_R367_ITEMS -DZT_R324_QUICKSAVE -DZT_R325_GLOBAL_LOAD -ffunction-sections -fdata-sections $(filter-out src/multiplayer/zt_mp_mode.c,$(filter %.c %.o,$^)) -Wl,--gc-sections -pthread -ldl -lm -lcrypto -lX11 -o $@
 .PHONY: test-r518-death-mode
 test-r518-death-mode: build/test_r518_death_mode_gcc build/test_r518_death_mode_clang
 	./build/test_r518_death_mode_gcc "$(ROM)"

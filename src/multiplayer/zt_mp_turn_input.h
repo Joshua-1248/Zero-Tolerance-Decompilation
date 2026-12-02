@@ -1,7 +1,7 @@
 #ifndef ZT_MP_TURN_INPUT_H
 #define ZT_MP_TURN_INPUT_H
 #include "zt_multiplayer.h"
-#include "../../src/native_direct_controls_r160.h"
+#include "../native_direct_controls_r160.h"
 /* Analog ownership must survive neutral host samples between gameplay ticks.
  * Digital input takes ownership back only when the simulation consumes it. */
 static inline unsigned zt_mp_turn_input(unsigned *analog,const ZTR160Motion *motion,int commit){

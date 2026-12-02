@@ -34,7 +34,7 @@ fail:
  * the original gameplay head and SP inventory hooks on its own thread.
  * No generated/original game routine is changed. */
 #include "zt_mp_transition.h"
-#include "../../src/inventory/zt_inventory_hooks_r308.h"
+#include "../inventory/zt_inventory_hooks_r308.h"
 #include <string.h>
 extern int zt_r325_bank_install(ZTCpu *,const struct zt_r305_hooks *) __attribute__((weak));
 extern const struct zt_r305_hooks *zt_r311_current(ZTCpu *) __attribute__((weak));

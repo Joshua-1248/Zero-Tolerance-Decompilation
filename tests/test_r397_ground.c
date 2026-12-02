@@ -2,7 +2,7 @@
 #include "test_r388_gameplay.c"
 #undef main
 #include "../src/native_m68k_rt_r158.h"
-#include "../new/multiplayer/zt_mp_weapon.h"
+#include "../src/multiplayer/zt_mp_weapon.h"
 extern void f_011AB4(ZTCpu *);
 static uint8_t ref[65536],other_ram[65536];
 static uint32_t rd0(ZTCpu*c,uint32_t a,unsigned n){(void)c;(void)a;(void)n;return 0;}

@@ -1,7 +1,7 @@
 #define main r388_main_unused
 #include "test_r388_gameplay.c"
 #undef main
-#include "../new/multiplayer/zt_mp_weapon.h"
+#include "../src/multiplayer/zt_mp_weapon.h"
 extern void f_011C2C(ZTCpu *);
 static uint8_t target_ram[65536];
 static unsigned hits,hit_address;

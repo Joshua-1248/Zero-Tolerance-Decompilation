@@ -1,6 +1,6 @@
 /* Original frame-head objective reminder and native queue capacity. */
-#include "../new/multiplayer/zt_mp_lifecycle.h"
-#include "../new/multiplayer/zt_mp_gameplay.h"
+#include "../src/multiplayer/zt_mp_lifecycle.h"
+#include "../src/multiplayer/zt_mp_gameplay.h"
 #include "../src/native_m68k_rt_r158.h"
 #include <assert.h>
 #include <stdio.h>

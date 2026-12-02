@@ -9,7 +9,7 @@ def compile(f):
 with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool: objs=list(pool.map(compile,[x for x in src if x not in ('src/main.c','src/gui_x11.c')]))
 for t in ('parallel_overlay','wall_perf','scene_replay'):
  test='tests/test_r472_scene_replay.c' if t=='scene_replay' else f'tests/test_r481_{t}.c'
- exclude=() if t=='parallel_overlay' else ('new_multiplayer_zt_mp_mode.c.o',)
+ exclude=() if t=='parallel_overlay' else ('src_multiplayer_zt_mp_mode.c.o',)
  extra=[]
  if t=='wall_perf':
   exclude+=('src_native_window3d_r176.c.o',)

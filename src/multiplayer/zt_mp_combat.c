@@ -1,6 +1,6 @@
 #include "zt_mp_weapon.h"
 #include "zt_mp_gameplay.h"
-#include "../../src/native_game_r158.h"
+#include "../native_game_r158.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>

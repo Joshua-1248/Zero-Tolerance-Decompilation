@@ -4,7 +4,7 @@ The active cartridge-specific source is now `../src/bzt/`. This directory is res
 
 # Beyond Zero Tolerance — native port foundation (R505)
 
-The original Zero Tolerance decompilation remains the reference for reuse, not an interchangeable executable layout. This directory contains separately named native Beyond code and ROM relocation research. The original code in `original_c/`, `src/native_game_r158_gen.*`, `src/native_view_r158_gen.*`, `src/native_z80_r164_gen.c`, `src/native_z80_r164.h`, the host adapters and the complete R504 source are retained in the parent tree. The identical Z80 programs are deliberately shared rather than duplicated; the BZT-specific loading and fingerprint logic is here.
+The original Zero Tolerance decompilation remains the reference for reuse, not an interchangeable executable layout. This directory contains separately named native Beyond code and ROM relocation research. The original code in `src/original_c/`, `src/native_game_r158_gen.*`, `src/native_view_r158_gen.*`, `src/native_z80_r164_gen.c`, `src/native_z80_r164.h`, the host adapters and the complete R504 source are retained in the parent tree. The identical Z80 programs are deliberately shared rather than duplicated; the BZT-specific loading and fingerprint logic is here.
 
 ## ROM profiles
 
@@ -26,9 +26,9 @@ From project root, with three user-supplied ROMs:
 ```
 python3 beyond_zero_tolerance/research/compare_roms.py "$ZT_ROM" "$BZT_3M" "$BZT_JUNE"
 for CC in gcc clang; do
-  $CC -O2 -std=c11 -Wall -Wextra -Werror -pedantic -Ioriginal_c -Isrc tests/test_r505_beyond.c tests/r505_retail_leaf_reference.c src/bzt/bzt_native.c src/bzt/bzt_map.c src/bzt/bzt_backported.c src/rom_discovery.c original_c/controller_r3.c original_c/boot_stage2.c -lcrypto -o build/test_r505_beyond_$CC
+  $CC -O2 -std=c11 -Wall -Wextra -Werror -pedantic -Isrc/original_c -Isrc tests/test_r505_beyond.c tests/r505_retail_leaf_reference.c src/bzt/bzt_native.c src/bzt/bzt_map.c src/bzt/bzt_backported.c src/rom_discovery.c src/original_c/controller_r3.c src/original_c/boot_stage2.c -lcrypto -o build/test_r505_beyond_$CC
   build/test_r505_beyond_$CC "$ZT_ROM" "$BZT_3M" "$BZT_JUNE"
-  $CC -O2 -std=c11 -Wall -Wextra -Werror -pedantic -Ioriginal_c -Isrc tests/test_r505_beyond_audio.c src/bzt/bzt_native.c src/bzt/bzt_map.c src/bzt/bzt_audio.c src/rom_discovery.c build/${CC}_native_z80_r164_gen.o -lcrypto -o build/test_r505_beyond_audio_$CC
+  $CC -O2 -std=c11 -Wall -Wextra -Werror -pedantic -Isrc/original_c -Isrc tests/test_r505_beyond_audio.c src/bzt/bzt_native.c src/bzt/bzt_map.c src/bzt/bzt_audio.c src/rom_discovery.c build/${CC}_native_z80_r164_gen.o -lcrypto -o build/test_r505_beyond_audio_$CC
   build/test_r505_beyond_audio_$CC "$ZT_ROM" "$BZT_3M" "$BZT_JUNE"
 done
 xvfb-run -a python3 tests/test_r505_campaign_x11.py build/zt_pc "$ZT_ROM" "$BZT_3M"
@@ -45,7 +45,7 @@ Recover the changed reset continuation and BZT VDP initialization, enumerate BZT
 ```
 mkdir -p build
 for CC in gcc clang; do
-  $CC -O2 -std=c11 -Wall -Wextra -Werror -pedantic -Ioriginal_c -Isrc tests/test_r506_beyond.c src/bzt/bzt_native.c src/bzt/bzt_map.c src/bzt/bzt_startup.c src/bzt/bzt_sound_init.c src/rom_discovery.c original_c/controller_r3.c original_c/boot_stage2.c src/native_menu_vdp.c -lcrypto -o build/test_r506_beyond_$CC
+  $CC -O2 -std=c11 -Wall -Wextra -Werror -pedantic -Isrc/original_c -Isrc tests/test_r506_beyond.c src/bzt/bzt_native.c src/bzt/bzt_map.c src/bzt/bzt_startup.c src/bzt/bzt_sound_init.c src/rom_discovery.c src/original_c/controller_r3.c src/original_c/boot_stage2.c src/native_menu_vdp.c -lcrypto -o build/test_r506_beyond_$CC
   build/test_r506_beyond_$CC "$BZT_3M" "$BZT_JUNE"
 done
 ```
@@ -58,7 +58,7 @@ The next original boot call is the 68000 sound initializer, not the Z80 program 
 
 ```sh
 for CC in gcc clang; do
-  $CC -O2 -std=c11 -Wall -Wextra -Werror -pedantic -Ioriginal_c -Isrc tests/test_r507_beyond_sound.c src/bzt/bzt_{native,map,startup,sound_init,audio}.c src/{native_menu_vdp,rom_discovery}.c original_c/boot_stage2.c original_c/controller_r3.c build/${CC}_native_z80_r164_gen.o -lcrypto -o build/test_r507_sound_$CC
+  $CC -O2 -std=c11 -Wall -Wextra -Werror -pedantic -Isrc/original_c -Isrc tests/test_r507_beyond_sound.c src/bzt/bzt_{native,map,startup,sound_init,audio}.c src/{native_menu_vdp,rom_discovery}.c src/original_c/boot_stage2.c src/original_c/controller_r3.c build/${CC}_native_z80_r164_gen.o -lcrypto -o build/test_r507_sound_$CC
   build/test_r507_sound_$CC "$BZT_3M" "$BZT_JUNE"
 done
 ```

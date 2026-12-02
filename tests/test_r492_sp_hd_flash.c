@@ -1,6 +1,6 @@
 /* Direct production SP HUD blit on an in-memory XImage. */
 #include "../src/gui_x11.c"
-#include "../new/multiplayer/zt_mp_boot.h"
+#include "../src/multiplayer/zt_mp_boot.h"
 #include <assert.h>
 static ZTR158Game g;
 static ZTNativeMenuVDP displayed;

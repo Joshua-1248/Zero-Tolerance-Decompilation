@@ -1,4 +1,4 @@
-#include "../new/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_mode.c"
 #include <assert.h>
 static uint8_t before[65536],player_before[2][65536],scratch[65536];
 static uint32_t expected_map[256*256],saved_frame[2][320*224];

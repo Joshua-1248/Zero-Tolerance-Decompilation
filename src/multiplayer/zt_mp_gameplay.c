@@ -1,7 +1,7 @@
 #include "zt_mp_gameplay.h"
 #include <string.h>
 #include <stdlib.h>
-#include "../../src/native_game_r158.h"
+#include "../native_game_r158.h"
 extern void module_dispatch(ZTCpu *,uint32_t,uint32_t) __attribute__((weak));
 static void word(uint8_t *r,unsigned a,unsigned v){r[a]=(uint8_t)(v>>8);r[a+1]=(uint8_t)v;}
 static void lng(uint8_t *r,unsigned a,uint32_t v){word(r,a,v>>16);word(r,a+2,v);}

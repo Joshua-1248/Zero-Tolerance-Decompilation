@@ -1,4 +1,4 @@
-#include "../new/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_mode.c"
 #include "native_window3d_r176.h"
 #include <assert.h>
 static ZTR274Hud legacy;

@@ -1,5 +1,5 @@
 /* Native $1A92A lethal reaction, prior to corpse conversion. */
-#include "../new/multiplayer/zt_mp_actor_pool.h"
+#include "../src/multiplayer/zt_mp_actor_pool.h"
 #include "../src/native_m68k_rt_r158.h"
 #include "retail_rom_check.h"
 #include <assert.h>

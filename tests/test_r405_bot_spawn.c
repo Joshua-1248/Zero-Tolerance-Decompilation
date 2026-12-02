@@ -1,5 +1,5 @@
 #define _POSIX_C_SOURCE 200809L
-#include "../new/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_mode.c"
 #include <assert.h>
 static void spawn_policy(void){
  uint8_t pass[1024]={0},used[1024]={0};unsigned seed=330,best=0;

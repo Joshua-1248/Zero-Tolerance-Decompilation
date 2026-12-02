@@ -1,5 +1,5 @@
-#include "../new/multiplayer/zt_mp_boot.h"
-#include "../new/multiplayer/zt_mp_actor_pool.h"
+#include "../src/multiplayer/zt_mp_boot.h"
+#include "../src/multiplayer/zt_mp_actor_pool.h"
 #include <assert.h>
 #include <stdlib.h>
 #include <stdio.h>

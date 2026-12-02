@@ -1,7 +1,7 @@
 #include "zt_mp_actor_pool.h"
 #include "zt_mp_transition.h"
-#include "../../src/native_m68k_rt_r158.h"
-#include "../../src/native_preferences_r319.h"
+#include "../native_m68k_rt_r158.h"
+#include "../native_preferences_r319.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>

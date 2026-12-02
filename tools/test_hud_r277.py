@@ -13,6 +13,6 @@ with tempfile.TemporaryDirectory() as tmp:
     for cc in ('gcc','clang'):
         exe=root/f'build/test_r277_{cc}'
         if a.sanitize:
-            exe=pack/f'san_{cc}';subprocess.run([cc,'-O1','-g','-fsanitize=address,undefined','-fno-omit-frame-pointer','-Isrc','-Ioriginal_c','tests/test_r277_status.c','src/native_hud_assets_r275.c','-lpng','-o',str(exe)],cwd=root,check=True)
+            exe=pack/f'san_{cc}';subprocess.run([cc,'-O1','-g','-fsanitize=address,undefined','-fno-omit-frame-pointer','-Isrc','-Isrc/original_c','tests/test_r277_status.c','src/native_hud_assets_r275.c','-lpng','-o',str(exe)],cwd=root,check=True)
         else:subprocess.run(['make',f'build/test_r277_{cc}'],cwd=root,check=True)
         subprocess.run([str(exe),str(a.rom.resolve()),str(a.cram.resolve()),str(pack)],check=True)

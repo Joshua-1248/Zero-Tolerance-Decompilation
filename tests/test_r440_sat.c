@@ -1,5 +1,5 @@
 /* Compare original frame tail, excluding mode transition at $1728. */
-#include "../new/multiplayer/zt_mp_hud.h"
+#include "../src/multiplayer/zt_mp_hud.h"
 #include "../src/native_m68k_rt_r158.h"
 #include <assert.h>
 #include <stdio.h>

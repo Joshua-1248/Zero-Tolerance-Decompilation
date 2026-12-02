@@ -1,5 +1,5 @@
 /* Synthetic cartridge text and voiced record; actual recovered radio code. */
-#include "../new/multiplayer/zt_mp_gameplay.h"
+#include "../src/multiplayer/zt_mp_gameplay.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>

@@ -1,7 +1,7 @@
 #ifdef R485_REFERENCE
 #include "../verification/r486/zt_mp_mode_r485_reference.h"
 #else
-#include "../new/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_mode.c"
 #endif
 #include <assert.h>
 static ZtMpCommand sample(unsigned k){return (ZtMpCommand){.pad=0x80u|(k==1?0x20u:0),.flags=k==2?ZT_MP_CMD_PREVIOUS:0};}

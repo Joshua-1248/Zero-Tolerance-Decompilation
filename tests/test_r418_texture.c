@@ -1,4 +1,4 @@
-#include "../new/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_mode.c"
 #include "../src/native_texture_clock_r209.h"
 #include <assert.h>
 extern void module_dispatch(ZTCpu *,uint32_t);

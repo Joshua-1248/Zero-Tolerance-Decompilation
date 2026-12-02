@@ -5,8 +5,8 @@
 #undef main
 extern void module_dispatch(ZTCpu *,uint32_t);
 static unsigned prefix_end,weapon_end,inventory_end;
-#include "../new/multiplayer/zt_mp_hud.h"
-#include "../new/multiplayer/zt_mp_weapon.h"
+#include "../src/multiplayer/zt_mp_hud.h"
+#include "../src/multiplayer/zt_mp_weapon.h"
 static void tail_reference(ZTCpu*c){
     if(c->last_pc==0xecea)inventory_end=c->a[2];
     if(c->last_pc==0xed36)prefix_end=RD32(c,0xff003e);

@@ -1,5 +1,5 @@
 #define _POSIX_C_SOURCE 200809L
-#include "../new/multiplayer/zt_mp_spy_x11.h"
+#include "../src/multiplayer/zt_mp_spy_x11.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>

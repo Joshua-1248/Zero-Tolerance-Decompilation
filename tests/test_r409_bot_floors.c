@@ -1,7 +1,7 @@
 /* Synthetic 16-floor maps with native movement, tile event and floor step.
  * Only the direction table and layout are fabricated; no forced movement. */
-#include "../new/multiplayer/zt_mp_weapon.h"
-#include "../new/multiplayer/zt_mp_gameplay.h"
+#include "../src/multiplayer/zt_mp_weapon.h"
+#include "../src/multiplayer/zt_mp_gameplay.h"
 #include <assert.h>
 #include <math.h>
 #include <stdlib.h>

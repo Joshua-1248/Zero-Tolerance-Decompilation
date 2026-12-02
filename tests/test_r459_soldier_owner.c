@@ -1,6 +1,6 @@
 /* R459: live standard soldier ownership. Native callback is the gate oracle;
  * the System Link selector is supplied with two host participants. */
-#include "../new/multiplayer/zt_mp_actor_pool.h"
+#include "../src/multiplayer/zt_mp_actor_pool.h"
 #include "../src/native_m68k_rt_r158.h"
 #include <assert.h>
 #include <stdio.h>

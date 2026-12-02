@@ -1,5 +1,5 @@
-#include "../new/multiplayer/zt_mp_transition.h"
-#include "../original_c/level_loader_r4.h"
+#include "../src/multiplayer/zt_mp_transition.h"
+#include "../src/original_c/level_loader_r4.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>

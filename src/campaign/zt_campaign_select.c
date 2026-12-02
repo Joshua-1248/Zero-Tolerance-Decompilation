@@ -1,6 +1,6 @@
 #define _POSIX_C_SOURCE 200809L
 #include "zt_campaign_select.h"
-#include "../../src/bzt/bzt_native.h"
+#include "../bzt/bzt_native.h"
 #include "native_host_gamepad_r151.h"
 #include <stdio.h>
 #include <string.h>

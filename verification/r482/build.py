@@ -18,7 +18,7 @@ if not baseline:
 ref='tests/r481_wall_reference.c'
 if baseline:
  p=out/'baseline_reference.c';p.write_text(pathlib.Path(ref).read_text().replace('../src/native_window3d_r176.c','../../verification/r482/r481_window.c'));ref=str(p)
-exclude=('src_main.c.o','src_gui_x11.c.o','new_multiplayer_zt_mp_mode.c.o','src_native_window3d_r176.c.o')
+exclude=('src_main.c.o','src_gui_x11.c.o','src_multiplayer_zt_mp_mode.c.o','src_native_window3d_r176.c.o')
 subprocess.run([cc,*flags,'tests/test_r482_wall_perf.c',ref,*[o for o in objs if not o.endswith(exclude)],*rest,'-o',f'build/r482_wall_{"baseline_" if baseline else ""}{cc}'],check=True)
 if not baseline:
  subprocess.run([cc,*flags,'tests/test_r481_parallel_overlay.c',*[o for o in objs if not o.endswith(('src_main.c.o','src_gui_x11.c.o'))],*rest,'-o',f'build/r482_parallel_{cc}'],check=True)

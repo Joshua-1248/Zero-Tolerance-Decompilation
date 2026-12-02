@@ -1,5 +1,5 @@
-#include "../new/multiplayer/zt_mp_mode.c"
-#include "../new/multiplayer/zt_mp_turn_input.h"
+#include "../src/multiplayer/zt_mp_mode.c"
+#include "../src/multiplayer/zt_mp_turn_input.h"
 #include "native_controls_r159.h"
 #include <assert.h>
 static unsigned own[4];
