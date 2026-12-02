@@ -1,0 +1,15 @@
+/* Independent native context prerequisite, not a shared multiplayer backend. */
+#include "native_game_r158.h"
+#include "retail_rom_check.h"
+#include "../new/multiplayer/zt_multiplayer.h"
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static uint8_t rom[2097152];
+static void step(ZTR158Game*g,unsigned pad){assert(zt_r158_game_vblank(g,(uint8_t)pad,0)==ZT_R158_AT_VBLANK&&!g->cpu.fault);}
+static ZTR158Game*boot(unsigned slot){ZTR158Game*g=calloc(1,sizeof *g);assert(g);assert(!zt_r164_game_init_boot(g,rom,sizeof rom));g->skip_intro_parts=1;assert(zt_r158_game_start(g)==ZT_R158_AT_VBLANK);for(unsigned i=0;i<1800&&zt_r165_game_intro_stage(g)!=5;i++)step(g,0);assert(zt_r165_game_intro_stage(g)==5);unsigned selected=0;for(unsigned i=0;i<2600&&!zt_r164_in_gameplay(g);i++){unsigned sp=g->cpu.a[7]&65535u;for(unsigned j=sp;j<65532u&&j<sp+160u;j+=2)if(RD32(&g->cpu,0xff0000u+j)==0xe10){g->ram[0x28fc]=(uint8_t)slot;selected=1;break;}step(g,i%68<8?128:0);}assert(selected&&zt_r164_in_gameplay(g)&&g->ram[0x28fc]==slot&&!g->cheats.no_clip);return g;}
+static uint64_t digest(ZTR158Game*g){uint64_t h=UINT64_C(14695981039346656037);const void*p[]={g->ram,g->vdp.vram,g->vdp.cram,g->cpu.d,g->cpu.a,&g->cpu.cycles,&g->cpu.steps,&g->irq_pc,&g->vblanks};size_t n[]={sizeof g->ram,sizeof g->vdp.vram,sizeof g->vdp.cram,sizeof g->cpu.d,sizeof g->cpu.a,sizeof g->cpu.cycles,sizeof g->cpu.steps,sizeof g->irq_pc,sizeof g->vblanks};for(unsigned i=0;i<9;i++)for(size_t j=0;j<n[i];j++){h^=((const uint8_t*)p[i])[j];h*=UINT64_C(1099511628211);}return h;}
+static unsigned input(unsigned i,unsigned t){static const unsigned pad[]={0,1,4,17,8,16,2,32,0};return pad[(i+t/15)%9];}
+static void stop(ZTR158Game*g){zt_r158_game_stop(g);free(g);}
+int main(int argc,char**argv){assert(argc==2);FILE*f=fopen(argv[1],"rb");assert(f&&fread(rom,1,sizeof rom,f)==sizeof rom&&fgetc(f)==EOF);fclose(f);assert(zt_test_is_exact_retail_rom(rom,sizeof rom));unsigned slots[]={0,0x15,0x20,0x22};uint64_t expected[4];ZTR158Game*g[4];for(unsigned i=0;i<4;i++){ZTR158Game*r=boot(slots[i]);for(unsigned t=0;t<120;t++)step(r,input(i,t));expected[i]=digest(r);stop(r);}for(unsigned i=0;i<4;i++)g[i]=boot(slots[i]);for(unsigned t=0;t<120;t++)for(unsigned i=0;i<4;i++)step(g[i],input(i,t));uint32_t*pixels[4],*out=calloc(640u*448u,sizeof *out);ZtMpFrame frames[4];assert(out);for(unsigned i=0;i<4;i++){assert(g[i]->ram[0x28fc]==slots[i]&&digest(g[i])==expected[i]);pixels[i]=calloc(320u*224u,sizeof *pixels[i]);assert(pixels[i]);assert(!zt_native_menu_vdp_frame(&g[i]->vdp,pixels[i],320,320,224));frames[i]=(ZtMpFrame){pixels[i],320,224,320};printf("PASS native slot %02x isolated digest %016llx\n",slots[i],(unsigned long long)expected[i]);}assert(zt_mp_compose(4,frames,out,640,448,640));for(unsigned i=0;i<4;i++)for(unsigned y=0;y<224;y++)assert(!memcmp(out+(size_t)(y+(i/2)*224)*640+(i%2)*320,pixels[i]+y*320,320*sizeof(uint32_t)));for(unsigned i=0;i<4;i++){free(pixels[i]);stop(g[i]);}free(out);puts("PASS four independent native worlds interleaved vs serial, complete native frame compositor; not shared-world multiplayer");return 0;}

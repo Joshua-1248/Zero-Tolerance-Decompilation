@@ -1,0 +1,2 @@
+# Zero Tolerance PC — R473
+Fresh GCC `zt_pc` and Clang `zt_pc_clang` executables; original retail ROM required separately. See R473_STATUS.md for changes and evidence. Test with Remove Vertical Striping enabled and disabled, with and without Window Resolution 3D. If the original graphical corruption persists, run `ZT_MP_RENDER_CAPTURE=1 ./zt_pc --rom '/path/to/Zero Tolerance.bin'`, press F10 on a corrupted frame and share the resulting capture directory. See START_HERE_R472.md for capture details. Do not share the ROM.

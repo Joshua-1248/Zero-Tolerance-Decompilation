@@ -1,0 +1,26 @@
+# R284 — Full high-resolution art sweep
+
+## Wall faces
+Recovered 178 complete original 128x64 metatexture layouts (4x2 cells), of which 82 were observed in renderer traces and 96 were additionally identified in original map data. These layouts reference 206 distinct original texture cells. The complete original wall bank contains 255 cells. Each face is assembled automatically into one reference PNG and one editable 4x PNG. Runtime keys are the eight original texture IDs. The original renderer still determines geometry, depth and ownership. Arbitrary-sized replacement PNGs are sampled across the entire face. Palette delta approximates original shading. No claim that all 255 cells occur in reachable maps or that every wall layout has been exercised onscreen. One all-transparent reference does not admit a synthetic opaque replacement under the conservative renderer; 177 of 178 faces were loaded by the edited-pack tests.
+
+## World art
+Extended 90-scene-per-map gameplay sweep recovered 39 additional individual world sprite addresses, bringing the pack to 82 records. Existing PNGs and names are unchanged. The original 38-byte frame descriptors were then captured at original routines $1BD1E and $1BDEE; 163 complete sprite descriptor/bank pairs were recovered, including their complete tile layout and flip flags, using 124 distinct source cells. Original descriptor bytes and each cell's SHA-256 are recorded. Of the reference palettes, 131 use an observed source cell in the same map slot, and 32 use a captured fallback palette; these colors are not yet independently confirmed for each frame. Reference images are original native canvases with transparent source index zero. 4x copies are editing templates, not enhanced art.
+
+The runtime now verifies the original cell scaler's return address, source pointer, position and mirror flag against the actual descriptor/bank pair. A whole composite texture can be edited without manually assembling cells. It takes priority over a single-cell replacement where the edited composite samples can be verified. Missing/unchanged art preserves the original rendering; transparency cannot enlarge the original silhouette. The source-aware renderer is still approximate between original verified samples. Vertical striping is not claimed fully eliminated. Existing HUD and weapon replacement behavior is unchanged by design; a comprehensive HUD/weapon re-run was not performed on the final build. The ten previously unassigned held-weapon tiles remain unassigned.
+
+## Reproduction and checks
+- `make -j2 all test-r217` passed GCC and Clang after composite integration, including existing asynchronous renderer/worker, stale cache, and world sprite tests. Final `zt_pc` and `zt_pc_clang` are freshly linked and report R284.
+- Retail ROM SHA-256: 02e98d4dbf68c2279bf1471bfc7df4d6b8dc864435582beea92d2915febd0eeb. ROM is external to the release.
+- Original native raster replays and VDP audits exact for 48 map slots x 90 scenes (4,320 per compiler) for each extended wall, individual sprite and composite test. Wall: 528,920,014 edited writes, 3,913 changed scenes; individual sprites: 621,090 writes, 589 changed scenes; complete sprite composites: 457,731 writes, 326 changed scenes. GCC and Clang totals match. The same scenes were reused across categories; counts are not unique combined scenes or proof of every frame being used.
+- The earlier 30-scene-per-slot wall and sprite sweeps also passed: 1,440 exact scenes each, 191,773,270 wall writes and 150,174 individual sprite writes per compiler. All tested replacement writes are checked against native raster/ownership guards, using synthetic color changes, not artistic quality assessments. Unedited packs produced no replacements in the test paths.
+- Xvfb live wall-only tests passed at 1280x896 on GCC and Clang before the final composite integration. Final worker regression tests passed; final complete composite testing is retail trace-based, not an independent live GUI pixel comparison. The earlier GCC wall sampler ASan/UBSan test for slot 00 passed; no full final composite sanitizer sweep was performed.
+- All 62 protected original files byte-identical to R283; every previously released PNG preserved byte-for-byte. Prior R283 archive entries retained. The ROM is not included.
+- Asset names remain source-address IDs. Human-readable semantic labels, full animation coverage, remaining wall-cell attribution, remaining first-person weapon tiles, world effect attribution, background and floor/ceiling replacement are still open.
+
+## Texture locations
+- `hi_res_textures/world/walls/` — whole wall faces.
+- `hi_res_textures/world/composites/` — whole world sprite frames (preferred for multi-cell actors).
+- `hi_res_textures/world/sprites/` — individual original sprite records, legacy-compatible.
+- `hi_res_textures/hud/whole/weapons_full/` — full held weapon artwork, unchanged.
+
+Enable Window-Resolution 3D and High-Resolution HUD (PNG). Keep reference PNGs intact and edit the top-level PNGs, using any dimensions within the per-loader decoded-memory budget. Toggle the replacement enhancement off/on or restart to reload. Existing edits should be retained when merging files. Do not blindly overwrite your artwork with editing templates.

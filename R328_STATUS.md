@@ -1,0 +1,11 @@
+# R328 status — Return to Main Menu
+
+Parent: R327. Both standard Linux x86-64 executables compiled with the production warning/error flags, using the unchanged existing original CPU objects. No original C or generated CPU sources changed. The original external 2 MiB ROM was verified at SHA-256 `02e98d4dbf68c2279bf1471bfc7df4d6b8dc864435582beea92d2915febd0eeb`.
+
+## Implementation
+
+F12 root has 21 rows (reduced vertical spacing); row 19 is Return to Main Menu, row 20 closes settings. Confirmation defaults to Cancel. The host prepares a fresh original runtime and uses the existing startup-intro skip path for this return only. It advances until the original title wait with START selected, releases synthetic input, and confirms that the menu remains interactive. It retains the parked current game until preparation succeeds, then tears down old renderer workers, invalidates cached presentation and HUD state, stops the old native thread, attaches audio and reapplies current settings. Host clock is reset; ordinary gamepad buttons are suppressed until released. The existing global Quickload replacement uses the same renderer cleanup helper. No save file is written or removed by return. The new campaign uses the current configured inventory mode.
+
+## Verification
+
+Both GCC and Clang live Xvfb/X11 tests passed: original campaign start, F5 save, Cancel without HUD change, confirmed return to the original menu with save and enhancement config bytes unchanged, F9 restoring the saved HUD from that menu, a second return followed by a fresh campaign. Separate live tests confirmed return from the opening sequence and the main menu with normal intro skip disabled, without creating a save or changing the intro preference. See `verification/r328/` logs and `tests/test_r328_return_menu_x11.py` / `tests/test_r328_return_startup_x11.py`. The regular `--version` reports R328. No complete clean CPU-object rebuild was performed. Original sources are retained byte-for-byte from R327. No full campaign, physical gamepad or separate Options/character-select return test performed; the same host path is independent of the current normal screen. Debug WAV/Z80 trace sessions reject runtime replacement to avoid truncating recordings. Return is not a crash recovery feature for an already unresponsive or faulted process. Existing save format is unchanged.

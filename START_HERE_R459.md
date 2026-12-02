@@ -1,0 +1,4 @@
+# R459
+Launch `zt_pc` (GCC) or `zt_pc_clang` (Clang) with your retail ROM. See R459_STATUS.md and verification/r459. Both executables freshly compiled from R459 source. Check enemy activation, pursuit and attacks in co-op, especially when two players change distance ordering; also verify the prior pickup fix and teammate automap. No ROM included.
+
+Build: run verification/r458/preparation.commands to regenerate unchanged native objects, then the two commands in verification/r459/build.commands. Focused tests: verification/r459/test.commands and spawn.commands; historical regressions: regression.commands. Baseline reproduction: extract R458's new/multiplayer/zt_mp_actor_pool.c to /tmp/r459-base/zt_mp_actor_pool.c (or change the path in baseline.commands), then execute that command and build/r459_baseline_gcc; the intentional assertion failure demonstrates the original discrepancy.

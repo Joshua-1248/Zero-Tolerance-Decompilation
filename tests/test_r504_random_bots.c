@@ -1,0 +1,15 @@
+#include "../new/multiplayer/zt_mp_mode.c"
+#include "retail_rom_check.h"
+#include <assert.h>
+static void dead(ZtMpCombatMember*a){a->alive=0;put(a->ram,0xde4,0);put(a->ram,0xde6,0);put(a->ram,0xde2,1);}
+int main(int argc,char**argv){assert(argc==3);uint8_t*rom=malloc(2097152);FILE*f=fopen(argv[1],"rb");assert(f&&rom&&fread(rom,1,2097152,f)==2097152);fclose(f);assert(zt_test_is_exact_retail_rom(rom,2097152));
+ ZtMpSetup cfg,t;zt_mp_defaults(&cfg);cfg.deathmatch=1;cfg.bots=2;cfg.character[4]=4;zt_mp_adjust(&cfg,12,1,1);assert(cfg.character[4]==ZT_MP_RANDOM_CHARACTER);char label[128];zt_mp_label(&cfg,12,1,label,sizeof label);assert(!strcmp(label,"Bot 1: Random"));zt_mp_adjust(&cfg,12,1,1);assert(cfg.character[4]==0);zt_mp_adjust(&cfg,12,1,-1);assert(cfg.character[4]==ZT_MP_RANDOM_CHARACTER);zt_mp_adjust(&cfg,11,9,1);assert(cfg.deathmatch_bot_random_respawn);zt_mp_label(&cfg,11,9,label,sizeof label);assert(strstr(label,"On"));assert(zt_mp_save(&cfg,argv[2]));assert(zt_mp_load(&t,argv[2])&&t.deathmatch_bot_random_respawn&&t.character[4]==ZT_MP_RANDOM_CHARACTER);remove(argv[2]);
+ uint32_t rng=0xace135u;for(unsigned ex=0;ex<6;ex++){unsigned mask=0;for(unsigned i=0;i<1000;i++){unsigned c=zt_mp_random_character(&rng,ex);assert(c<5&&c!=ex);mask|=1u<<c;}assert(mask==(31u&~(1u<<ex)));}puts("PASS CFG and six-option bot selector; 6000 bounded random draws cover all eligible choices");
+ for(unsigned expanded=0;expanded<2;expanded++)for(unsigned reroll=0;reroll<2;reroll++){
+  ZtMpSetup s;zt_mp_defaults(&s);s.enabled=1;s.humans=1;s.bots=2;s.deathmatch=1;s.deathmatch_character_select=1;s.deathmatch_bot_random_respawn=reroll;s.level=0;s.character[0]=0;s.character[4]=ZT_MP_RANDOM_CHARACTER;s.character[5]=3;s.score_limit=0;s.time_limit=0;
+  ZtMpMode*m=zt_mp_mode_start(rom,2097152,&s,expanded,0,100,1);assert(m);ZtMpCombatMember *human=m->session.actors[0],*random=m->session.actors[1],*fixed=m->session.actors[2];assert(word(random->ram,0x1030)<5&&word(fixed->ram,0x1030)==3&&m->session.setup.character[4]==ZT_MP_RANDOM_CHARACTER);assert(zt_mp_mode_cheat_toggle(m,0,ZT_MP_CHEAT_INVINCIBLE));assert(zt_mp_mode_cheat_toggle(m,1,ZT_MP_CHEAT_INVINCIBLE));assert(zt_mp_mode_cheat_toggle(m,2,ZT_MP_CHEAT_INVINCIBLE));ZtMpCommand cmd[36]={0};
+  unsigned first=word(random->ram,0x1030);
+  for(unsigned cycle=0;cycle<3;cycle++){unsigned prev=word(random->ram,0x1030);dead(random);dead(fixed);assert(zt_mp_mode_tick(m,cmd)==1);for(unsigned j=0;j<60&&(!random->alive||!fixed->alive);j++)assert(zt_mp_mode_tick(m,cmd)==1);assert(random->alive&&fixed->alive&&human->alive&&!m->ending&&!m->dm_choice[0].ready);unsigned now=word(random->ram,0x1030);assert(now<5&&(reroll?now!=prev:now==first)&&word(fixed->ram,0x1030)==3);for(unsigned j=0;j<5;j++)assert(random->ram[0x28ec+j]==1&&fixed->ram[0x28ec+j]==1);assert(m->session.setup.character[4]==ZT_MP_RANDOM_CHARACTER);const uint32_t*p;unsigned w,h;assert(zt_mp_mode_frame(m,&p,&w,&h));}
+  printf("PASS expanded=%u reroll=%u: random start %u, three automatic respawns, fixed bot unchanged, all characters available\n",expanded,reroll,first);zt_mp_mode_stop(m);
+ }
+ free(rom);return 0;}

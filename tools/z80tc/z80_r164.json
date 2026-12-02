@@ -1,0 +1,8 @@
+{"programs": [
+ {"name": "driver", "rom": "58F78", "size": "188C", "roots": ["0000", "0038"],
+  "extra_roots_file": "tools/z80tc/driver_executed.txt",
+  "smc": {"02B7": ["18","C9","D9","00"], "02B8": ["26","08","00"], "02C4": ["18","00"], "02C5": ["26","00"],
+          "02CF": ["C9","00"], "0302": ["C9","00"]},
+  "dyn_disp": ["15FB", "1618"]},
+ {"name": "stub", "rom": "2C4", "size": "26", "roots": ["0000"]}
+]}

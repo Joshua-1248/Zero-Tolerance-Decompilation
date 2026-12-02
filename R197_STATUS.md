@@ -1,0 +1,20 @@
+# Zero Tolerance — RE #9 R197: multi-frame 68000 DMA stalls
+
+Parent: R196 `0a59452`. The 59 original C files and all three generated original game/view/Z80 translation modules are byte-identical to the parent. Changes are confined to the host hardware and presentation adapters, tests, CLI revision and documentation.
+
+## Implementation
+- A timed 68000-source DMA holds the CPU while the existing VDP slot scheduler advances through successive raster and frame deadlines, rather than skipping straight to its final slot. Sprite and H-INT evaluation use the existing scanline model; no new level-4 handler is invented.
+- Each crossed VBlank advances VDP field/interrupt state, Z80/audio time, host frame count and frame-budget origin. The next eligible original instruction boundary may acknowledge the single latched VINT; the original handler is not re-entered during the stall. Repeated VBlanks do not create a queue of historical level-6 interrupts. A still-masked DMA-latched VINT continues to clock hardware at subsequent raster deadlines.
+- The host receives a handoff for each crossed frame. If a normal ISR starts a long transfer before presenting its own frame, that outstanding handoff is accounted for before the next frame is counted. The existing normal ISR handoff remains after the handler when it does not cross another frame. Normal frame counting now occurs at the start of the handler instead of its return.
+- Smooth Presentation and the experimental Window-Resolution 3D overlay temporarily use the original VDP image when an external DMA remains active at a host handoff. The settings and algorithms are otherwise unchanged. CPU frame-budget changes are applied at frame boundaries without using an obsolete conversion factor for the remainder of a DMA stall.
+
+## Verification
+- The R197 test compiled with the R196 host adapter aborts at the assertion checking elapsed hardware frames and deferred IRQ (exit 134). R197 passes with GCC and Clang. The tests use a synthetic ROM-free fixture: short and 65,536-word transfers, odd-field parity, exact modeled audio frame clocks, masked IRQ, one deferred acknowledge, original handler entry with deliberately forced step-limit fault, frame-budget change, and real threaded host handoffs including a simulated in-progress ISR.
+- Fifteen selected ROM-free make targets, 30 PASS runs with GCC/Clang, covering R166, R175–R178, R189–R197. See `R197_TEST_LOG.txt`.
+- R197 integration tests pass AddressSanitizer and UndefinedBehaviorSanitizer with each compiler for the instrumented host code; generated objects are not instrumented.
+- Both freshly linked Linux x86-64 executables report `Zero Tolerance RE #9 R197`. Host code compiled at normal -O2 -g; unchanged generated game/view and Z80 objects reused from the R196 build. See R196_STATUS.md for the inherited reduced-optimization settings (-O0 for game/view, GCC Z80 -O1 and Clang Z80 -O0). No old executable is shipped. Build uses X11 and dynamically linked libcrypto.so.3, libX11.so.6, etc. Default Makefile optimization remains -O1 for generated modules.
+
+## Limitations
+No retail ROM or hardware traces were available for this revision. No gameplay/visual parity or FPS result is claimed. Raster/blanking access-slot placements and original CPU timing remain approximations. Ordinary masked VBlank outside the DMA-deferred path retains the legacy scheduling behavior; late pre-existing masked frames are accounted for at the current clock rather than rewound. Exact IRQ enable/disable edge behavior, level-4 dispatch, mid-scanline rendering and true hardware sprite fetch timing are not fully verified. A host frame handed off mid-transfer is a snapshot of the current VDP memory, not a cycle-exact raster reconstruction. The synthetic ISR handoff test does not execute a complete retail ISR. Source archive contains tracked source and freshly linked executables, not the retail ROM or full Git history.
+
+Next targets: exact refresh slot placement, ordinary masked VBlank/IRQ enable behavior, and ROM-backed differential checks for timing and enhancement parity.

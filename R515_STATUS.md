@@ -1,0 +1,11 @@
+# RE #18 R515 — smooth quick turn, live Options, and bot navigation/combat
+
+- Host presentation interpolates original +256 yaw steps (including +/-16 regular yaw), clockwise over one existing native interpolation interval. No changes to original input timing, RAM, or renderer logic. Existing Smooth Presentation option must be enabled (default); exact rendering retains the original snap. Large displacement and vertical-jump guards remain.
+- F12 > Options > Music / Voice / Back. Uses the original option bits and native music stop/start dispatch, rather than global volume or mute. Voice uses original voice-request gating; speech already playing may finish. In multiplayer, settings are global to the local match and copied to participant and world RAM. Session settings are not a new persistent config. Options changes require the parked native runtime and initialized sound driver.
+- Existing triangle-aware navigation graph now uses route length in choosing same-floor hostiles rather than only geometric distance. Stair/elevator graph, native collision, rerouting and waypoint recovery remain. Fists (including passive inventory slots) approach to a conservative host-only distance of 192 fixed-point units, or 0.75 tile; never fire beyond that or without sight. Grenades remain a separate ranged/special case. Aim uses proportional direct yaw, fires within four angular units, and honors native fire edge and cooldown. Does not predict target movement or claim perfect combat AI.
+- R514 BZT remains unchanged (campaign entry boundary $1362), and the new F12/gameplay features are in the playable retail path. ZTU not integrated.
+
+## Validation
+Both GCC and Clang: 84,480 quick-turn samples, wraparound and discontinuity guards; new synthetic bot combat/route suite; existing R406/R408/R411/R166 tests; actual retail-ROM live multiplayer sound-driver test (seven option combinations and 28 audio ticks). Retail and supplied July BZT menu dump hashes identical to R514. Both production binaries rebuilt with unchanged original generated CPU build objects after source identity checks. See `verification/r515/`. No interactive X11 or audible listening test, and no full campaign or long live bot match was performed. No ROM included.
+
+Run `make test-r515-host` and `make test-r515-audio ROM='/path/to/Zero Tolerance.bin'`.

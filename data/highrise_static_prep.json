@@ -1,0 +1,268 @@
+{
+  "status": "STATIC PREPARATION ONLY; sniper behavior not yet traced",
+  "retail_rom_sha256": "02e98d4dbf68c2279bf1471bfc7df4d6b8dc864435582beea92d2915febd0eeb",
+  "rom_unchanged": true,
+  "world": "High Rise",
+  "first_floor_description": "Rooftop",
+  "original_zmap_header": "0x160420",
+  "original_floor_map_offset": "0x161D24",
+  "first_map_dimensions": [
+    32,
+    32
+  ],
+  "starting_cell_xy": [
+    8,
+    21
+  ],
+  "nonbasic_cell_inventory": {
+    "11": {
+      "property": "0F",
+      "count": 3
+    },
+    "12": {
+      "property": "10",
+      "count": 1
+    },
+    "13": {
+      "property": "11",
+      "count": 1
+    },
+    "14": {
+      "property": "14",
+      "count": 1
+    },
+    "15": {
+      "property": "0E",
+      "count": 1
+    },
+    "16": {
+      "property": "0D",
+      "count": 3
+    },
+    "17": {
+      "property": "0C",
+      "count": 1
+    },
+    "18": {
+      "property": "12",
+      "count": 1
+    },
+    "19": {
+      "property": "13",
+      "count": 1
+    },
+    "1A": {
+      "property": "15",
+      "count": 1
+    },
+    "1C": {
+      "property": "16",
+      "count": 1
+    },
+    "1D": {
+      "property": "17",
+      "count": 1
+    },
+    "33": {
+      "property": "1A",
+      "count": 3
+    },
+    "34": {
+      "property": "1B",
+      "count": 2
+    },
+    "37": {
+      "property": "1E",
+      "count": 1
+    },
+    "3C": {
+      "property": "23",
+      "count": 1
+    },
+    "3D": {
+      "property": "24",
+      "count": 24
+    },
+    "3E": {
+      "property": "25",
+      "count": 6
+    },
+    "4C": {
+      "property": "66",
+      "count": 48
+    },
+    "4D": {
+      "property": "27",
+      "count": 5
+    },
+    "4E": {
+      "property": "28",
+      "count": 14
+    },
+    "51": {
+      "property": "2F",
+      "count": 2
+    },
+    "A2": {
+      "property": "7B",
+      "count": 72
+    }
+  },
+  "remaining_indirect_sites": 22,
+  "site_categories": {
+    "raster/renderer": 2,
+    "world/actor events": 5,
+    "HUD": 1,
+    "actor AI/navigation": 9,
+    "weapons": 1,
+    "link/messages": 4
+  },
+  "breakpoints": [
+    {
+      "pc": "0x009C50",
+      "family": "world/actor events",
+      "priority": "high",
+      "original_assembly": "jsr %a1@"
+    },
+    {
+      "pc": "0x00A1C8",
+      "family": "world/actor events",
+      "priority": "high",
+      "original_assembly": "jsr %a1@"
+    },
+    {
+      "pc": "0x0125C4",
+      "family": "HUD",
+      "priority": "high",
+      "original_assembly": "jsr %a1@"
+    },
+    {
+      "pc": "0x012D6E",
+      "family": "world/actor events",
+      "priority": "high",
+      "original_assembly": "jsr (a1)"
+    },
+    {
+      "pc": "0x012FDC",
+      "family": "world/actor events",
+      "priority": "high",
+      "original_assembly": "jsr (a1)"
+    },
+    {
+      "pc": "0x01316A",
+      "family": "world/actor events",
+      "priority": "high",
+      "original_assembly": "jsr %a1@"
+    },
+    {
+      "pc": "0x0135EE",
+      "family": "actor AI/navigation",
+      "priority": "high",
+      "original_assembly": "jsr %a1@"
+    },
+    {
+      "pc": "0x014380",
+      "family": "actor AI/navigation",
+      "priority": "high",
+      "original_assembly": "jsr %a1@"
+    },
+    {
+      "pc": "0x01601C",
+      "family": "actor AI/navigation",
+      "priority": "high",
+      "original_assembly": "jsr %a1@"
+    },
+    {
+      "pc": "0x0160E6",
+      "family": "actor AI/navigation",
+      "priority": "high",
+      "original_assembly": "jmp %a1@"
+    },
+    {
+      "pc": "0x016288",
+      "family": "actor AI/navigation",
+      "priority": "high",
+      "original_assembly": "jmp %a1@"
+    },
+    {
+      "pc": "0x016B84",
+      "family": "actor AI/navigation",
+      "priority": "high",
+      "original_assembly": "jmp %a1@"
+    },
+    {
+      "pc": "0x0189D6",
+      "family": "actor AI/navigation",
+      "priority": "high",
+      "original_assembly": "jsr %a1@"
+    },
+    {
+      "pc": "0x018E4C",
+      "family": "actor AI/navigation",
+      "priority": "high",
+      "original_assembly": "jsr %a1@"
+    },
+    {
+      "pc": "0x0196A0",
+      "family": "actor AI/navigation",
+      "priority": "high",
+      "original_assembly": "jsr %a1@"
+    },
+    {
+      "pc": "0x01A686",
+      "family": "weapons",
+      "priority": "high",
+      "original_assembly": "jsr %a1@"
+    },
+    {
+      "pc": "0x00717E",
+      "family": "raster/renderer",
+      "priority": "medium",
+      "original_assembly": "jsr %a3@"
+    },
+    {
+      "pc": "0x007194",
+      "family": "raster/renderer",
+      "priority": "medium",
+      "original_assembly": "jmp %a3@"
+    },
+    {
+      "pc": "0x01C430",
+      "family": "link/messages",
+      "priority": "separate two-console test",
+      "original_assembly": "jsr %a1@"
+    },
+    {
+      "pc": "0x01C548",
+      "family": "link/messages",
+      "priority": "separate two-console test",
+      "original_assembly": "jsr %a1@"
+    },
+    {
+      "pc": "0x01C8DE",
+      "family": "link/messages",
+      "priority": "separate two-console test",
+      "original_assembly": "jsr %a1@"
+    },
+    {
+      "pc": "0x01C938",
+      "family": "link/messages",
+      "priority": "separate two-console test",
+      "original_assembly": "jmp %a1@"
+    }
+  ],
+  "execution_plan": [
+    "Use original unmodified retail ROM; access High Rise rooftop via normal game/password entry.",
+    "Record at least one control interval before entering long corridor.",
+    "Walk into long corridor. Observe enemy at city building to right, timing of distant shots, sound and player health changes.",
+    "Repeat with bulletproof vest; separately aim and fire rocket launcher at distant sniper.",
+    "Log breakpoint PC, live register values, indirect destinations, player position/orientation, actor/world state, and frame number.",
+    "Compare with control at same scene before corridor; log tracing-on/off audio/video parity.",
+    "Do not credit a new site unless original 68000 bytes and executed instruction/destination are verified. Keep two-console link sites separate."
+  ],
+  "unproven": [
+    "Rooftop sniper exact position and actor type ID",
+    "Which indirect site(s) the sniper uses",
+    "Whether sniper requires special backdrop/raster callback rather than normal actor AI"
+  ]
+}

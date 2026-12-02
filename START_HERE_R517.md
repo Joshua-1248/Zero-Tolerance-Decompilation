@@ -1,0 +1,3 @@
+# Zero Tolerance RE #18 R517
+
+BZT July prototype cold start now reaches `$CAE4` inside its first ray's original grid traversal setup, after mode rebuild, graphics initializer return, camera/scratch initialization and initial grid candidate calculation. BZT is **not playable** yet. R515 retail enhancements (smooth quick turn, F12 Music/Voice, bot navigation and combat) are retained. The original ROM is required at runtime; no ROM is included. Fresh Linux GCC and Clang executables are at the archive root (`zt_pc`, `zt_pc_clang`); `make` rebuilds them under `build/`. See `R517_STATUS.md` for exact scope, limitations and tests.

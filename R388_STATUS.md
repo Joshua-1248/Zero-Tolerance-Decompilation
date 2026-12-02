@@ -1,0 +1,16 @@
+# R388 — whole-floor automap and input-driven shared combat
+
+## Production automap
+Six zoom positions (10, 15, 20, 25, 30, 32 cells). At 32 the entire current floor is visible and the origin is fixed at zero, in both blocky and smooth renderers. Player/actor glyphs continue to update. Existing zoom bindings, original geometry/artwork, and other enhancements remain intact. This is not a simultaneous display of all floors. Both GCC and Clang production binaries rebuilt. X11 actual game tests with the exact private retail ROM and user quicksave passed: GCC blocky, Clang smooth, six zooms, both limits, rebinding, save unchanged. Clang additionally verified movement at maximum zoom and config persistence. No physical GPU or controller test.
+
+## Experimental gameplay
+The actual multiplayer coordinator can now call `zt_mp_gameplay_coordinator_tick` instead of the combat-only callback. It processes native directional/modifier pad commands, native movement/collision and supported tile effects on authoritative per-level floor grids, followed by the R387 combat transaction. Private RAM, shared tile updates, injury, actor lifecycle, audio event journals and clock commit together per level. The legacy combat-only callback retains its original input guard. Tile sounds route to same-floor listeners. The tests exercise 4 humans and 32 externally commanded bot slots, Co-op/DM setup, separate floors, cross-level coordinator transitions, and rollback. A same-tick test demonstrates a moving player receiving native injury while another floor's player remains unharmed. The new adapter is not connected to the GUI launcher or full native first-person presentation; this is still a detached shared simulation, not a playable multiplayer match. The production binaries implement the automap change only. Weapon input, PvP, autonomous bots, complete native callbacks and level transitions, full first-person rendering and device audio remain unfinished. Unsupported input/operations fail closed. No claim of full retail gameplay parity for multiplayer.
+
+## Verification
+Both fully GCC and fully Clang configurations: 2,304 original DAB8 movement/tile differential cases each (1,506 changed poses each; controlled geometry, 48 map identities, 16 floors, 36 slot IDs). Coordinator input fixtures and same-tick injury passed. R387 complete 8,320 differential cases and rollback suite passed again on each compiler. R370/R371 coordinator and Spycam passed. Automap each compiler: 528 full-floor crop comparisons, 16,384 origin checks, eight scales, 1,210 native-composite/source-texel map fixtures, 1,584 blip crossing renders, earlier marker and cadence checks. Initial test errors are preserved in verification/r388 (fixture copy length, fixture integer literal, missing link dependency, X11 load and missing screenshot environment); corrected final relevant runs passed. No original C/ASM/generated CPU source modifications. Private retail ROM and quicksave excluded.
+
+## Reproduce
+`make test-r388-automap`
+`make test-r388-gameplay ROM='/path/to/Zero Tolerance.bin'`
+`make build/test_r387_combat_gcc build/test_r387_combat_clang` then `ZT_AUDIO_DEVICE=null ./build/test_r387_combat_gcc '/path/to/Zero Tolerance.bin'` (and clang variant).
+`make -j3 build/zt_pc build/zt_pc_clang`

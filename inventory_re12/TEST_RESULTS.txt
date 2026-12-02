@@ -1,0 +1,8 @@
+gcc -O2
+PASS: 5 initial selections, 300 scrolling/projection/reconcile cycles, full 14-item banks, RAM write boundaries, stale and invalid rollback, repeat pickups, passive suppression and depletion.
+gcc -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie
+PASS: 5 initial selections, 300 scrolling/projection/reconcile cycles, full 14-item banks, RAM write boundaries, stale and invalid rollback, repeat pickups, passive suppression and depletion.
+clang -O2
+PASS: 5 initial selections, 300 scrolling/projection/reconcile cycles, full 14-item banks, RAM write boundaries, stale and invalid rollback, repeat pickups, passive suppression and depletion.
+clang -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -no-pie
+PASS: 5 initial selections, 300 scrolling/projection/reconcile cycles, full 14-item banks, RAM write boundaries, stale and invalid rollback, repeat pickups, passive suppression and depletion.

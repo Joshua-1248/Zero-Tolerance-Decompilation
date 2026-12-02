@@ -1,0 +1,3 @@
+# Zero Tolerance RE #17 R496
+
+Read R496_STATUS.md for the original multiplayer completion implementation and verified scope. Extract the complete package, provide your own supported retail ROM as documented in the README, and run zt_pc (GCC) or zt_pc_clang (Clang). Existing build instructions remain valid. The final campaign ending is shared in co-op, with original native graphics and audio; release fire and then press fire, controller Start or Enter to acknowledge. This revision does not claim uninterrupted campaign parity. See verification/r496 for regression logs and tests/test_r496_*.c for new harnesses.

@@ -1,0 +1,2 @@
+# Zero Tolerance RE #16 R476
+Run ./zt_pc (GCC) or ./zt_pc_clang (Clang) with your original ROM. R476 preserves exact stripe-filter output while reusing identical scaled-row neighborhoods and restores the full R474 ID badge text guard in multiplayer. See R476_STATUS.md and verification/r476/ for measured results and limitations. Set ZT_MP_PROFILE=1 for CPU frame timings; ZT_MP_RENDER_CAPTURE=1 and F10 for rendering capture. Fullscreen slowdown is not conclusively resolved.

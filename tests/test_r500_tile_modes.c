@@ -1,0 +1,5 @@
+#define main old_shared
+#include "test_r420_shared_tick.c"
+#undef main
+#include "retail_rom_check.h"
+int main(int argc,char **argv){assert(argc==2);uint8_t *rom=malloc(2097152);FILE*f=fopen(argv[1],"rb");assert(f&&rom&&fread(rom,1,2097152,f)==2097152);fclose(f);assert(zt_test_is_exact_retail_rom(rom,2097152));for(unsigned env=0;env<3;env++){ZtMpSetup s;zt_mp_defaults(&s);s.enabled=1;s.humans=2;s.bots=0;s.level=16*env;ZtMpMode*m=zt_mp_mode_start(rom,2097152,&s,0,0,100,1);assert(m);ZtMpCombatWorld*w=m->session.worlds[s.level].context;ZtMpCombatMember*a=m->session.actors[0];unsigned counts[256]={0};printf("region %u initial mode %u gates %x %x\n",env,word(a->ram,0xeb2),word(a->ram,0x105e),word(a->ram,0x1060));for(unsigned fl=0;fl<16;fl++){unsigned c[256]={0};for(unsigned i=0;i<1024;i++){unsigned p=w->ram[0x7bc6+w->ram[GRID+1024*fl+i]];counts[p]++;c[p]++;}printf("floor %u mode %u: %u %u %u %u\n",fl,w->ram[0x7cc6+fl],c[8],c[9],c[10],c[11]);}for(unsigned p=0;p<256;p++)if(counts[p])printf("%u:%u ",p,counts[p]);puts("");zt_mp_mode_stop(m);}free(rom);return 0;}

@@ -1,0 +1,4 @@
+# R460
+Launch zt_pc (GCC) or zt_pc_clang (Clang) with your externally supplied retail ROM. See R460_STATUS.md and verification/r460. Both binaries freshly linked from R460 host source with unchanged cached native objects. No ROM included.
+
+Build: use verification/r458/preparation.commands to regenerate native objects, then verification/r460/build.commands. Run verification/r460/test.commands and build/r460_alert_owner_gcc or build/r460_alert_owner_clang. Baseline reproduction: extract the R459 actor pool source into new/multiplayer/.r459_baseline_actor_pool.c, run verification/r460/baseline.commands, then build/r460_baseline_gcc (expected assertion failure); remove the temporary file afterwards. Previous pursuit regression: use verification/r459/test.commands and run the resulting test binaries.

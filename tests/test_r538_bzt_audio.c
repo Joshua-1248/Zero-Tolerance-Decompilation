@@ -1,0 +1,20 @@
+#include "../src/bzt/bzt_frontend_runtime.h"
+#include "../src/bzt/bzt_audio.h"
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static unsigned w(const uint8_t*p){return p[0]*256u+p[1];}
+static void tick(BZTFrontend*f,unsigned b){int rc=bzt_frontend_step(f,(uint8_t)b);assert(rc>=0&&!f->z80.fault&&!f->unknown_io);}
+static void tap(BZTFrontend*f,unsigned b){tick(f,b);tick(f,0);}
+static void run(BZTFrontend*f,unsigned n){while(n--)tick(f,0);}
+static void phase(BZTFrontend*f,BZTMenuPhase p){for(unsigned n=0;f->phase!=p&&n<256;n++)tick(f,0);assert(f->phase==p);}
+static BZTFrontend*open_game(const char *rom){BZTFrontend*f=calloc(1,sizeof*f);assert(f&&!bzt_frontend_open(f,rom,0));assert(f->zram[0x36]==37&&f->zram[0x37]==0);assert(f->zram[0x1b40]==255&&f->zram[0x1b41]==11);uint8_t copy[8192];memcpy(copy,f->zram,sizeof copy);assert(!bzt_z80_attach_driver(f->profile,f->rom,f->size,&f->z80));assert(!memcmp(copy,f->zram,sizeof copy));f->zram[0x100]^=1;assert(bzt_z80_attach_driver(f->profile,f->rom,f->size,&f->z80));f->zram[0x100]^=1;f->zram[0x36]=64;assert(bzt_z80_attach_driver(f->profile,f->rom,f->size,&f->z80));f->zram[0x36]=37;return f;}
+static void end_game(BZTFrontend*f){bzt_frontend_close(f);free(f);}
+static void stats(BZTFrontend*f,const char *label){printf("%s: frames=%llu nonzero=%llu YM=%llu PSG=%llu queue=%u/%u faults=%d\n",label,(unsigned long long)f->audio.frames_out,(unsigned long long)f->audio.nonzero_frames,(unsigned long long)f->audio.ym_writes,(unsigned long long)f->audio.psg_writes,f->zram[0x37],f->zram[0x36],f->z80.fault);assert(f->zram[0x37]==f->zram[0x36]);}
+int main(int argc,char**argv){assert(argc==2);BZTFrontend*f=open_game(argv[1]);phase(f,BZT_MENU_READY);run(f,180);stats(f,"Original menu music");assert(f->audio.nonzero_frames>100000&&f->audio.ym_writes>1000);tap(f,2);tap(f,128);assert(f->phase==BZT_MENU_CONFIG);tap(f,2);tap(f,2);tap(f,2);assert(f->selection==2);tap(f,64);assert(!(w(f->ram+0x14)&1));run(f,120);uint64_t nz=f->audio.nonzero_frames;run(f,60);stats(f,"Music disabled");printf("Settled disabled interval nonzero=%llu\n",(unsigned long long)(f->audio.nonzero_frames-nz));assert(f->audio.nonzero_frames-nz<100);tap(f,64);assert(w(f->ram+0x14)&1);nz=f->audio.nonzero_frames;run(f,120);stats(f,"Music reenabled");assert(f->audio.nonzero_frames-nz>40000);
+ tap(f,64);run(f,120);tap(f,2);tap(f,2);assert(f->selection==4); /* actual sound-test UI, class 2 descriptor 0 */
+ nz=f->audio.nonzero_frames;uint64_t ym=f->audio.ym_writes;tap(f,64);run(f,120);stats(f,"Sound test 00 (class 2)");printf("Sound test 00 delta nz=%llu ym=%llu\n",(unsigned long long)(f->audio.nonzero_frames-nz),(unsigned long long)(f->audio.ym_writes-ym));assert(f->audio.nonzero_frames>nz&&f->audio.ym_writes>ym);
+ /* Select an actual class 1 sound through the original sound-test controls. */
+ for(unsigned i=0;i<0x49;i++){tap(f,8);}assert(w(f->ram+0x2a4e)==0x49);run(f,120);nz=f->audio.nonzero_frames;ym=f->audio.ym_writes;tap(f,64);run(f,120);stats(f,"Sound test 49 (class 1)");printf("Sound test 49 delta nz=%llu ym=%llu\n",(unsigned long long)(f->audio.nonzero_frames-nz),(unsigned long long)(f->audio.ym_writes-ym));assert(f->audio.nonzero_frames>nz&&f->audio.ym_writes>ym);end_game(f);
+ f=open_game(argv[1]);phase(f,BZT_MENU_READY);tick(f,0);tap(f,128);phase(f,BZT_CHARACTER_READY);tick(f,0);tap(f,128);phase(f,BZT_GAME_BOUNDARY);assert(f->next_pc==0x15002);stats(f,"Initial campaign");assert(f->audio.nonzero_frames>10000);unsigned frames=f->frames;uint16_t count=(uint16_t)w(f->ram);uint32_t pc=f->next_pc;uint8_t raster[10240];memcpy(raster,f->ram+0x624a,sizeof raster);nz=f->audio.nonzero_frames;for(unsigned i=0;i<180;i++)assert(!bzt_frontend_audio_idle(f));stats(f,"Frozen viewport audio");assert(f->frames==frames&&w(f->ram)==count&&f->next_pc==pc&&!memcmp(raster,f->ram+0x624a,sizeof raster));assert(f->audio.nonzero_frames-nz>40000);end_game(f);puts("PASS BZT startup queue, native audio, options, sound test and frozen viewport audio");}

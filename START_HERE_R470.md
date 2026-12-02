@@ -1,0 +1,2 @@
+# Start here — R470
+Use zt_pc (GCC) or zt_pc_clang (Clang) with your matching retail ROM on Linux. See R470_STATUS.md for the native rendering correction and actual matched-scene verification. The ROM is excluded. R469 is the rollback baseline. See tests/test_r470_matched_scene.c, tests/extract_r470_compositor.py and verification/r470/final-*.commands (run the extraction script first with build/ available). Prior status documents are historical.

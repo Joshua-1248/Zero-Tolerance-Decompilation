@@ -1,0 +1,20 @@
+# Zero Tolerance (Sega Genesis) — RE #9 R199 full sweep
+
+Parent: R198 `fc731c9`. Native host timing correction, regression tests and version documentation only. All 59 `original_c/` files and three generated original-game/view/Z80 translation modules are unchanged.
+
+## Corrections
+- R198 set the next frame origin to the CPU cycle at which the interrupt/raster event was observed, so ordinary instruction overshoot accumulated as added frame time. R199 advances the origin by the previously scheduled frame budget, retains the residual CPU cycles in the next period, and applies any new frame-stability budget only at that boundary.
+- VDP FIFO and DMA completion at the modeled frame boundary use its scheduled master-clock timestamp. Audio renders to that same modeled deadline and Z80 interrupt timing is based on the fixed master-clock interval, rather than the late CPU poll. The normal IRQ path no longer evaluates the subsequent frame's beam before completing the previous one. CPU exception entry still occurs at an eligible instruction boundary, not at a fabricated sub-instruction time.
+- A large overdue CPU step clocks each elapsed frame via the existing deferred path, and pending level 6 is coalesced rather than queued as historical exceptions. The normal one-frame handoff remains unchanged. Audio-disabled fixtures retain their existing elapsed-frame clock base without losing post-boundary residual time.
+
+## Verification
+- The new R199 test, compiled against the untouched R198 host, aborts at the frame-phase assertion (see R199_BASELINE_REPRO.txt). R199 passes the expanded tests under both GCC and Clang: 12 deliberately overshot boundaries each for masked/unmasked and audio-on/off, multi-frame synthetic jumps, a frame stability budget change, and a post-boundary VRAM FIFO transaction without audio. This tests the modeled schedule, not actual hardware bus timing.
+- `make -j5 -k all` plus 68 named regression targets (R199_REGRESSION_TARGETS.txt) completed with exit 0. The full log contains 175 lines beginning PASS; the count includes overlap/multiple cases, not unique tests. Included prior DMA/FIFO/HINT/sprite/raster/audio/control/presentation/enhancement/CLI tests. ROM-dependent R157 indexed comparison and other cartridge-dependent tests were not requested because the private ROM is unavailable.
+- New integration test passed ASan and UBSan under GCC and Clang; host code was instrumented, unchanged large generated objects were reused. R199_SANITIZER_LOG.txt contains both passes.
+- Both Linux executables freshly linked with R199 host code at the normal -O2 settings; `--version` reports R199. As in R196–R198, unchanged generated game/view modules use -O0, Z80 GCC -O1 and Clang -O0. Full optimized generated-module rebuild and live FPS benchmarking remain outstanding. The original source tree was compared against R198 and is unchanged.
+
+## Remaining fidelity gaps
+No retail ROM, original captures, or hardware timing trace was used. Original gameplay, rendering, audio and performance parity remain unverified for this revision. The frame schedule still uses the estimated native 68000 cycle model, not exact bus waveforms. The FIFO access-slot schedule is still approximate, and the inspection identified a further phase mismatch to investigate: the standalone FIFO slot scheduler treats its clock origin as raster line 0, while the playable synthetic beam begins near line 224/H00. Aligning these phases requires integration timing tests and must preserve standalone VDP fixtures. Precise memory-refresh positions, dynamic DMA arbitration, and level-4 H-INT delivery remain incomplete. The Window-Resolution 3D overlay is still experimental. Frame-budget changes can affect time conversion inside the boundary-crossing instruction; exact sub-instruction ordering is not claimed.
+
+## Build and release
+`make all test-r199-game test-r198-game test-r197-game` (Linux GCC/Clang, X11 and OpenSSL development libraries). Both executables and tracked source are in the archive, without the retail ROM or full Git history. Supply your own original cartridge dump for gameplay.

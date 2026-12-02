@@ -1,0 +1,19 @@
+# Zero Tolerance RE #10 — R237: observed direct-scaler vertical texture anchors
+Parent: R236. Exact supplied retail ROM SHA256 `02e98d4dbf68c2279bf1471bfc7df4d6b8dc864435582beea92d2915febd0eeb`, privately verified; no ROM included.
+
+## Implementation
+- Original near-wall stores $CE94/$CE96 and $CFD2/$CFD4 use predecrement A4 and postincrement A5; original pitched direct stores $D2FC/$D328/$D3A0/$D3E2 use postincrement A1 or A2. Capture the actual texture source row at the original store hook, check its ROM byte and address against the observed metatexture and packed horizontal pair, and record the row plus one (zero is unknown). Reset row observations when a column is replaced. No original instruction changes.
+- Map the host sample's continuous projection to the reference column and interpolate between observed row centers. Repeated rows remain repeated; isolated observations are conservatively limited to their source texel. Unknown rows and verified centered table scalers use the prior projection. All three wall sampling paths share the refinement: wall interiors, edge expansion and restoration behind actors. Existing palette, ownership, occlusion and shade checks are unchanged.
+- This is sampled, anchored projection, not full world-space perspective correction. No changes to gameplay or enhancement-off VDP rendering. No claim of arbitrary subpixel or complete lighting/fog parity.
+
+## Verified results per compiler
+- 60 original live snapshots and 120 private scratch-only vertical-pose variants (+16/-16). All 60 actual original 10,240-byte rasters replay byte-exactly; live game RAM unchanged by all scratch replays.
+- 246,160 near/centered direct and 869,674 pitched/offset direct packed row observations, 1,115,834 total, excluding protected actor writes. Every observed row matches the original packed texture value. R236 formula selects 1,016,836 of these source rows; R237 1,115,834 (98,998 additional correct source selections). This is an isolated native packed-column center audit, not a whole-frame or host-resolution color metric. 160,182 other packed wall samples outside the verified centered table path had no direct-row observation; they keep the old sampling and are not counted as matched. Pitched table-scaler sampling remains outstanding.
+- GCC and Clang: `test-r237`, `test-r236`, `test-r234`, `test-r233`, `test-r223`, `test-r224`, `test-r212`, `test-r206-original` passed. New projection fixture tested contiguous, repeated, clipped, isolated, unknown and table-path samples; ASan/UBSan passed with both compilers. This sanitizer scope is the projection fixture, not the entire game.
+- Inherited retail horizontal audit: 238,944/238,944 lane coordinates and palette samples per compiler; 40/40 raster replays. Original title and New Game reached with and without Intro Skip (39 vs 1172 VBlanks to title) per compiler.
+- Source provenance: all 62 original source files byte-identical to both R236 and user's R230. All 2,528 distinct original-address function names retained. R235 original O0 reference matches 479/479 R230 view symbol sizes per compiler. Production O1 original objects reused unchanged; freshly compiled host source and freshly linked executable files. GCC 17,420,760 bytes (+6,856 vs R236); Clang 12,796,360 (+6,080). No stripped symbols or removed source files.
+- Live X11 retail gameplay, both compilers, at 2560x1440 and 240 Hz requested: 12/12 high-resolution and 12/12 active smooth-replay samples each, zero scratch failures/timeouts. Some samples use bounded delayed frames. Not a sustained 240 FPS benchmark.
+- All 801 prior R236 archive files retained. Only host observer/compositor, GUI/version, Makefile and documentation changed among existing sources.
+
+## Remaining
+Pitched table scalers, whole-scene subpixel perspective, full campaign coverage, lighting/fog and sustained performance remain outstanding. No full hardware regression sweep was performed.

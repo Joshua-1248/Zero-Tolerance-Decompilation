@@ -1,0 +1,2 @@
+# R521
+Read `R521_SHARED_ENGINE_STATUS.md`. This revision removes the separate active BZT wall-column sampling implementation and routes BZT through the retail native renderer callbacks. It also consolidates 170 identical retail game/presentation function bodies. Both fresh Linux builds supplied. BZT remains at `$D756` and is not playable. Shared implementation remains the highest priority; no new separate engine path.

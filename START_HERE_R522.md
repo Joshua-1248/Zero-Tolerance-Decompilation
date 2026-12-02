@@ -1,0 +1,2 @@
+# R522
+Read `R522_SHARED_ENGINE_STATUS.md`. The retail gameplay/presentation and BZT wall-span tail now share one native implementation, including texture record carries, variable atlas selection, depth and raster advancement. Shared implementation stays the highest priority. The remaining separate frontend and span orchestration still need consolidation; BZT stops at `$D756` and is not playable. Both Linux compiler builds supplied. No ROM bundled.

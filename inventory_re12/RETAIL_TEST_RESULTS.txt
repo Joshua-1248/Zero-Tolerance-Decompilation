@@ -1,0 +1,12 @@
+./build/test_r303_inventory_retail_gcc "/mnt/data/recovery/rom/Zero Tolerance.bin"
+PASS character 0: 2 original starting items, 15 original attribute refreshes, 42 retail pickup comparisons, 10 original off-screen passive debits
+PASS character 1: 2 original starting items, 15 original attribute refreshes, 42 retail pickup comparisons, 10 original off-screen passive debits
+PASS character 2: 2 original starting items, 15 original attribute refreshes, 42 retail pickup comparisons, 10 original off-screen passive debits
+PASS character 3: 0 original starting items, 15 original attribute refreshes, 42 retail pickup comparisons, 10 original off-screen passive debits
+PASS character 4: 2 original starting items, 15 original attribute refreshes, 42 retail pickup comparisons, 10 original off-screen passive debits
+./build/test_r303_inventory_retail_clang "/mnt/data/recovery/rom/Zero Tolerance.bin"
+PASS character 0: 2 original starting items, 15 original attribute refreshes, 42 retail pickup comparisons, 10 original off-screen passive debits
+PASS character 1: 2 original starting items, 15 original attribute refreshes, 42 retail pickup comparisons, 10 original off-screen passive debits
+PASS character 2: 2 original starting items, 15 original attribute refreshes, 42 retail pickup comparisons, 10 original off-screen passive debits
+PASS character 3: 0 original starting items, 15 original attribute refreshes, 42 retail pickup comparisons, 10 original off-screen passive debits
+PASS character 4: 2 original starting items, 15 original attribute refreshes, 42 retail pickup comparisons, 10 original off-screen passive debits

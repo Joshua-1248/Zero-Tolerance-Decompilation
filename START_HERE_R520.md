@@ -1,0 +1,2 @@
+# R520
+Read `R520_SHARED_ENGINE_STATUS.md` first. R520 removes duplicate active routine bodies and shares original wall projection code between the retail and July BZT paths. Both fresh root-level Linux executables are supplied. Use your own ROM. See the status report for reproduction and current limitations. The highest priority is consolidation into the existing engine, not further separate BZT execution paths.

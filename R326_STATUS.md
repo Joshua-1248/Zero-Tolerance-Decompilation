@@ -1,0 +1,9 @@
+# R326 — Quickload across the shipped GCC and Clang builds
+
+Parent R325. Retail ROM external, SHA-256 `02e98d4dbf68c2279bf1471bfc7df4d6b8dc864435582beea92d2915febd0eeb`.
+
+The R324-v1 writer and payload remain unchanged. Reader now accepts the exact peer compiler tag only when the local compiler tag is one of the two shipped Linux x86-64 little-endian builds. It reads the bounded NUL-terminated tag independently of its length. Unknown tags still fail; ROM identity, SHA-256 integrity, size, state and settings checks remain. No original CPU translation change. This is a tested native ABI pair, not an arbitrary portable save format.
+
+Verification: `make test-r326-cross ROM=...` exchanges actual disk files between independent GCC and Clang processes in four modes (original and populated extended inventory, with presentation/stability off or on). Eight exact replay heads per mode per direction (64 total). Eight unknown-tag rejection tests with recomputed checksum; old runtime unchanged. Both directions also passed `tests/test_r325_global_quickload_x11.py` using actual R325 binaries as save producers and opposite R326 release binaries as consumers. That test exercises F5/F9, corrupted-save rejection, restart with no campaign input and F12 Quickload; inventory HUD matches. `make test-r324-off` matched R323 across 1,500 VBlanks per compiler. Production binaries built with existing verified byte-identical original/generated objects; not a fresh clean build of those objects. Both report R326. See verification/r326 logs.
+
+Remaining: incompatible gameplay settings still reject; no arbitrary compiler/architecture or future-revision compatibility promised. Physical gamepad, natural post-load game-over, full campaign coverage, and original spontaneous inventory crash reproduction remain outstanding.

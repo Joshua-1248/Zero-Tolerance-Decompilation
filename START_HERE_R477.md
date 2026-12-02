@@ -1,0 +1,2 @@
+# Zero Tolerance RE #16 R477
+Run ./zt_pc (GCC) or ./zt_pc_clang (Clang) with your original ROM. Smooth Gradients now reuses native-row eligibility and exact scaled spans with identical rendered output in differential tests. See R477_STATUS.md and verification/r477/. ZT_MP_PROFILE=1 enables CPU frame profiling; ZT_MP_RENDER_CAPTURE=1 and F10 captures the current frame. Fullscreen slowdown remains under investigation.

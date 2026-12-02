@@ -1,0 +1,2 @@
+# R515
+Run `./zt_pc` (GCC) or `./zt_pc_clang` (Clang) beside your own ROM, or pass `--rom`. In the playable retail campaign, press F12 and choose Options to change Music or Voice without leaving the game. Smooth Presentation (enabled by default) now interpolates quick turns. The existing local multiplayer bots have improved graph route selection, fist approach and aiming. BZT remains at the R514 reconstruction boundary. See R515_STATUS.md.

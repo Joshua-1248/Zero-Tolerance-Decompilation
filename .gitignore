@@ -1,0 +1,33 @@
+/build/
+/zt_pc
+/zt_pc_clang
+*.o
+*.a
+*.so
+*.dll
+*.exe
+*.rom
+*.bin
+*.jag
+*.gen
+*.smd
+*.32x
+*.z64
+*.n64
+*.v64
+*.zip
+*.7z
+*.sav
+*.state
+*.dat
+*.cfg
+*.log
+*.exit
+__pycache__/
+*.pyc
+/roms/
+/private_zt_roms/
+/hi_res_textures/
+/asset_archive/
+/Zero Tolerance*.md
+/Beyond Zero Tolerance*.md

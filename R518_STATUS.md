@@ -1,0 +1,12 @@
+# RE #18 R518 — BZT ray traversal and retail multiplayer corrections
+
+## July BZT prototype
+The native cold path advances from $CAE4 through the ordinary first wall hit and four wall-face endpoint paths to $D276. Eight retail grid-step leaf instruction spans are byte-identical and reused; BZT-specific RAM offsets, hit record, texture lookup, persistent map metadata, face endpoint and cache handling are separate. All five starting characters reach $D276, with two grid steps, hit $FFA713, texture pointer $FF8E6A, metadata $3E57, endpoint (1A00,0900). Unsupported branches remain guarded. No playable viewport or gameplay loop yet; audio remains silent. Not cycle-exact.
+
+## Retail multiplayer
+- Fist range/facing derived from $12088–$120EA: signed fixed-point forward projection, depth >=2, reciprocal 65536/depth, strict threshold >160 or >100 for Tony Ramos, plus lateral aperture. Cardinal frontal range 101 or 162 units respectively (tile=256). Sight, attack edge/cooldown and actual facing required. Bot approaches using best heading; moving targets may still escape before attack impact.
+- Non-Tony bots prioritize reachable same-floor native ground firearm/ammo pickups when no ordinary firearm is at least half its original capacity. Original item attributes and capacity tables at $11C1C and $11240, native slot/expanded-bank availability, shortest graph route and existing weapon preference. Native weapon-cycle input selects stocked firearm when appropriate. Tony bypasses both stockpile detours and automatic firearm selection. No cross-floor ammo search or corpse/drop pursuit in this revision.
+- Death pose follows $173A–$177E and motion targets $DAB8/$DBE2 via recovered player controls: target height -28, four-unit steps, airborne gravity before grounding, seven grounded lowering ticks. MP retains corpse location and its own lifecycle/45-tick DM respawn rather than replaying entire SP death script. Same-floor dead subjects participate in render interpolation. No stale walking bob.
+
+## Verification
+See verification/r518/ for compiler-specific logs and run_tests.sh. BZT: 130048 ray fixtures and 16384 wall-face RAM comparisons per compiler, 4096 cached endpoints, 33 floor regressions and five cold starts; sanitizer tests. Retail: 1280 cardinal fist-range cases per compiler, synthetic map/sight ammo tests using genuine ROM attributes, native two-player lethal-kick deathmatch with ground-level raster and 45-tick respawn. Co-op death and extended autonomous matches not independently exercised. ROMs excluded; ZTU untouched.

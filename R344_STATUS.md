@@ -1,0 +1,9 @@
+# R344 — expanded automap render micro-optimization
+
+R343 baseline. The host-only 20x20 automap now resolves each of its 400 cell tile words once and lazily reduces each distinct tile into a 4x4 pixel block once per call. The 256-entry frame-local cache uses 16 KiB of pixel storage plus 256 validity bytes, and cannot retain stale CRAM/VRAM from a previous call. Strict greater-than brightness comparisons preserve tie ordering. All map words are bounded to E347..E446 by the original byte lookup or layout validation. Marker compositing and all other logic are unchanged. Makefile now explicitly tracks the automap header for both executable targets.
+
+GCC and Clang production builds passed; both identify as R344. 2,000 full-buffer differential checks per compiler against a preserved R343 reference header: 400 deterministic synthetic scenes spanning edges, tile diversity, random graphics, marker pixels, palette and tile changes, both zoom levels and rejected DMA/native cases. AddressSanitizer and UndefinedBehaviorSanitizer passed for both. R342 binding/map and R343 marker unit suites passed. Isolated 16-tile-diversity benchmark, 1,500 expanded render calls: GCC 0.400 -> 0.085 s (4.69x), Clang 0.292 -> 0.064 s (4.56x), not whole-game FPS. See verification/r344 for outputs.
+
+Actual retail ROM and recovered quicksave Xvfb regression passed both builds, including F12 rebinding, all three zoom images, zoom limits, clean shutdown, saved bindings and unchanged quicksave. Physical gamepad/GPU and expanded marker appearance across all levels remain untested. Earlier spontaneous crash is still not reproduced. Original source and inventory unchanged; retail ROM and user quicksave excluded.
+
+Reproduce: `gcc -O2 -std=c11 -Wall -Wextra -Werror -pedantic -Isrc -Ioriginal_c tests/test_r344_map.c tests/test_r344_reference.c -o /tmp/test_r344 && /tmp/test_r344` (or clang). Live: existing tests/test_r342_map_x11.py.
