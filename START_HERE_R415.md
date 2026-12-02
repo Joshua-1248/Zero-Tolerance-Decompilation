@@ -1,2 +1,0 @@
-# R415 — experimental multiplayer parity checkpoint
-See R415_STATUS.md for exact scope and outstanding work. Includes newly built Linux x86-64 GCC and Clang executables at archive root; private retail ROM excluded. Both executables identify as R415. Use F12 -> Cheats during a multiplayer match and PgUp/PgDn to select a participant. The F2 multiplayer setup overlay is accessible from original Options when enabled; native menu-row integration is not yet complete.

@@ -1,2 +1,0 @@
-# R463
-Use `zt_pc` (GCC) or `zt_pc_clang` (Clang) with your original game ROM as before. See `R463_STATUS.md` and `verification/r463/` for changes, limitations, build commands and results. R462 remains rollback baseline. The only gameplay changes restore inclusive original patrol detection thresholds. No changes to co-op map markers or the pickup fix. Live rendering and enemy behavior still need validation.

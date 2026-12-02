@@ -1,3 +1,0 @@
-# Zero Tolerance RE #12 R315
-
-Run `zt_pc` (GCC) or `zt_pc_clang` (Clang); use the exact external retail ROM beside either executable. `--version` reports R315 experimental. F12 > Enhancements > Responsive Movement speeds up standing movement acceleration and braking without changing the top speed. Default Off; applies immediately. Extended Inventory remains optional and next-launch latched, with a continuous centered carousel through all 15 slots. Original passwords cannot preserve the expanded bank; live companion-record workflow is unfinished. See R315_STATUS.md. Build `make -j2 all` (standard names in build/). ROM not included.

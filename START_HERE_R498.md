@@ -1,3 +1,0 @@
-# Zero Tolerance RE #17 R498
-
-Read R498_STATUS.md and verification/r498/ for native co-op succession and tests. Extract the complete archive, provide your own supported retail ROM as documented in README, and run zt_pc (GCC) or zt_pc_clang (Clang). Existing Makefile instructions remain valid. During co-op death, the shared simulation pauses for the original character selection if a reserve remains. The deceased human uses their own Forward/Backward and Fire bindings (Enter also acknowledges); bots select automatically. Inventory is inherited, native health/equipment grants applied, and the shared map preserved. Team defeat occurs when no eligible successor and no living teammate remain. Deathmatch is unchanged. ROM excluded.

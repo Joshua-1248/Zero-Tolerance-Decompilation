@@ -1,2 +1,0 @@
-# Zero Tolerance RE #15 R412
-Read R412_FLOOR_REGION_ROUTING.md for implementation, reproduction and limits. R411's blocked 0↔7 routes now pass; bots can detour through other floors even when the target is on the same floor. Native movement remains authoritative. Source-only checkpoint. Next: live door mutation, exploration and full-game multiplayer verification, plus route-planning performance with many bots.

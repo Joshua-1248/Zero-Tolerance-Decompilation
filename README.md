@@ -2,7 +2,7 @@
 
 Native C reconstruction of the Sega Genesis / Mega Drive game Zero Tolerance (1994), with experimental support for Beyond Zero Tolerance prototypes and a Linux PC runtime.
 
-**Current development checkpoint: RE #19, R568.** This is a work in progress, not a byte-matching reconstruction of the original cartridge build. The retail campaign and host enhancements are substantially implemented; Beyond Zero Tolerance campaign support, enemy spawning and combat, and prototype multiplayer remain incomplete. See [R568 status](R568_BZT_PLAYER_DAMAGE_STATUS.md) for the exact verification scope and limitations.
+**Current development checkpoint: RE #19, R568.** This is a work in progress, not a byte-matching reconstruction of the original cartridge build. The retail campaign and host enhancements are substantially implemented; Beyond Zero Tolerance campaign support, enemy spawning and combat, and prototype multiplayer remain incomplete.
 
 ## Source layout
 
@@ -17,7 +17,7 @@ Native C reconstruction of the Sega Genesis / Mega Drive game Zero Tolerance (19
 | `beyond_zero_tolerance/` | Prototype research and documentation |
 | `tests/`, `tools/`, `scripts/` | Verification and development tools |
 
-The goal is a unified engine with shared controls, presentation, cheats, preferences and multiplayer wherever behavior permits, with original ROM behavior as the reference. Historical revision notes are retained in [README_HISTORY.md](README_HISTORY.md) and the status files; historical build artifacts and captured test outputs are not included in this source-only import.
+The goal is a unified engine with shared controls, presentation, cheats, preferences and multiplayer wherever behavior permits, with original ROM behavior as the reference. Historical revision reports are available in Git history; the current tree retains source, build instructions, reference material and regression tests.
 
 ## Build on Linux
 

@@ -1,5 +1,0 @@
-# Start here — R312 experimental carousel correction
-
-Extract the ZIP, place your original verified Zero Tolerance ROM beside the executables, and run `zt_pc_r312_gcc` or `zt_pc_r312_clang`. Enable Extended Inventory under F12 > Enhancements and restart if necessary. Start a new game. Every Next/Previous press shifts the five visible cells by one, with the selected item in the middle, including empty cells and wraparound. There are no pages. Previous requires Modern Controls. No additional starting items are granted.
-
-For original inventory behavior, turn the setting Off and restart. `zt_pc` and `zt_pc_clang` are R301 fallback executables. R311 binaries are retained in the archive only as historical builds; do not use them to test the fix. Do not rely on Genesis passwords to retain the expanded bank. See R312_STATUS.md for scope and limitations. `make r312-candidate` builds the corrected candidates; `make test-r312-carousel ROM=/path/to/retail.bin` and `make test-r312-combat ROM=/path/to/retail.bin` run the new tests.

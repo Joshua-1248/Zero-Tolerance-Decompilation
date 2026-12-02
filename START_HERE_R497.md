@@ -1,3 +1,0 @@
-# Zero Tolerance RE #17 R497
-
-Read R497_STATUS.md for the native co-op defeat implementation, verification and remaining succession work. Extract the complete package, provide your own supported retail ROM as documented in the README, and run zt_pc (GCC) or zt_pc_clang (Clang). Existing Makefile build instructions remain valid. When the entire active co-op team dies, the original game-over sequence runs in a shared viewport. Deathmatch respawns as before. This is an interim team-defeat rule pending original character succession and is not a claim of complete campaign parity. Tests and logs are under tests/test_r497_*.c and verification/r497/.

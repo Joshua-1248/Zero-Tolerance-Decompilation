@@ -1,2 +1,0 @@
-# R474
-Use ./zt_pc (GCC) or ./zt_pc_clang (Clang) with your own ROM. See R474_STATUS.md and verification/r474 for results. Badge lettering protection and exact-output compositor optimizations included. Fullscreen slowdown not claimed fixed. For isolation, compare Smooth Presentation on with Window Resolution 3D, Smooth Gradients, Remove Vertical Striping and HD world textures disabled, then re-enable individually. No ROM included.

@@ -1,8 +1,0 @@
-# R453 — original reverse tile metadata initialization
-Baseline R452. Share the existing region loader validation and dispatch; the new zt_mp_campaign_region_load_metadata API extends the same native execution from $102C through $1150, stopping at $1154. The native loop scans the 256 bytes at $FF7BC6 for each ID and writes the first matching index to $FF62C6; if absent, the byte counter wraps to zero. No new lookup algorithm in production. Retain the prior prefix-only API and its exact stopping boundary. The extended stage is private, validates stack/register boundary, preserves input RAM and rejects overlapping output or invalid plans/lists. Not wired into live transitions.
-
-## Verification
-Fresh GCC and Clang host builds link cached unchanged native CPU/video/Z80 objects and recovered libraries; both report R453. Both focused tests passed 128 whole-RAM comparisons, 32,768 reverse indices (11,160 absent and 2,181 duplicate ID cases), 974 animated records and 90,144 list bytes per compiler. Test uses independent recovered original_c/level_loader_r4.c for the prefix plus a forward first-match reference for the reverse table. Identity, reversed, all-equal and random tables tested across both destination regions. R452 regression rebuilt and passed 128 whole-RAM cases per compiler. Synthetic ROM fixtures only; no retail-ROM/hardware or live region tests. 62 protected files byte-identical. Commands and logs in verification/r453.
-
-## Remaining
-$1154 preliminary level processing, $116A CRAM clear, $1184 health and following inventory/VDP/audio/roster operations, $976 final completion, live transition playback and shared session commit. Full single-player/multiplayer engine unification remains unfinished.

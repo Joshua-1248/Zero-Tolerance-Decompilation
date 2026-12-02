@@ -31,3 +31,14 @@ __pycache__/
 /asset_archive/
 /Zero Tolerance*.md
 /Beyond Zero Tolerance*.md
+
+# Keep historical development reports and local packaging scripts out of the source tree
+/R[0-9]*_*.md
+/START_HERE_*.md
+/STATUS_R*.md
+/README_HISTORY.md
+/reports/
+/beyond_zero_tolerance/research/R[0-9]*_*.md
+/inventory_re12/R305_LIFECYCLE_NOTES.md
+/inventory_re12/ZeroTolerance_RE12_Inventory_Hook_Audit.md
+/verification/r*/package.py

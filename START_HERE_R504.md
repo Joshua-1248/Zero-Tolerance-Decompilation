@@ -1,3 +1,0 @@
-# Zero Tolerance — RE #17 R504
-
-Use `zt_pc` (GCC) or `zt_pc_clang` (Clang) with the supported retail ROM. The window size is saved in `zt_video.cfg`. Co-op character pools and native death/selection screens are now per participant. In Multiplayer Options → Bots, cycle each bot's character through the five originals and Random. In Deathmatch, Select Character on Death enables the private human respawn prompt; Random Bots Change on Death controls whether Random bots retain their initial draw or choose a different character on each respawn. Both options default off. See `R504_STATUS.md`, `tests/test_r504_*.c`, `tests/test_r504_window_cfg_x11.py` and `verification/r504/` for details and verification limitations. ROM excluded.

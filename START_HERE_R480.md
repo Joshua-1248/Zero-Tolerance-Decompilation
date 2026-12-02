@@ -1,2 +1,0 @@
-# Zero Tolerance RE #16 R480
-Run ./zt_pc (GCC) or ./zt_pc_clang (Clang) with your own retail ROM. R480 improves the single-viewport wall palette checks and sparse compositor merge without changing camera interpolation or resolution. ZT_MP_SERIAL=1 retains the serial multi-view A/B option. ZT_MP_PROFILE=1 enables frame profiling. ZT_MP_RENDER_CAPTURE=1 and F10 capture exact submitted frame and native scene. See R480_STATUS.md and verification/r480 for benchmarks and limitations. Original graphical corruption and physical fullscreen slowdown remain open.

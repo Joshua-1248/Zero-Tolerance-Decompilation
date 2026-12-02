@@ -1,9 +1,0 @@
-# R351 — perfect-centered automap origin fast path
-
-R350 baseline. The predecoded candidate region and original matching scores and tie-breaks are preserved. A 100/100 centered match has maximum score and distance zero, so no other candidate can win. Return it immediately; otherwise run the unchanged full search. The correction is host-only. No changes to original gameplay, save format, 30 Hz cadence, zoom range, marker rendering, or palette.
-
-GCC and Clang production builds passed; both passed 266,616 differential origin comparisons against the exact R350 routine, 66,125 historical origin comparisons, 968 full-resolution map comparisons, native and expanded cadence checks, and ASan+UBSan with fatal-on-error enabled. Initial cadence test invocation omitted linked host implementations; corrected. Initial Clang UBSan found an intermediate pointer outside the decoded row from unparenthesized addition/subtraction; fixed to add the relative column offset. All final tests rerun. Unit log was normalized to remove NUL padding and a stale tail from an overlapping pre-fix test writer; pre-fix log retained. Live final GCC/Clang tests at 1003x701 Xvfb, 240 Hz presentation configuration, original retail ROM and recovered quicksave: five zoom levels, both zoom limits, F12 rebinding, config persistence, clean shutdown and unchanged quicksave. Physical hardware and original spontaneous crash remain unverified.
-
-Final optimized benchmark (200,000 searches per scenario): perfect center GCC 14.66x, Clang 11.01x; final mismatch GCC 1.23x, Clang 1.16x; displaced match GCC 0.98x, Clang 1.02x. Synthetic concurrent timings are noisy; not overall FPS and real gameplay hit frequency not measured.
-
-Reproduce: `gcc -O2 -std=c11 -Wall -Wextra -Werror -pedantic -Isrc -Ioriginal_c tests/test_r351_origin.c -o /tmp/zt351 && /tmp/zt351` (or clang). Add `-fsanitize=address,undefined -fno-sanitize-recover=all` for sanitizer verification. Logs: verification/r351/.

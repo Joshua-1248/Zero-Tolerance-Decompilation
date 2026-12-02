@@ -1,2 +1,0 @@
-# Start here — R468
-Use zt_pc (GCC) or zt_pc_clang (Clang) on Linux with your own matching retail ROM. See the existing README and R468_STATUS.md for setup, verification and outstanding limitations. The ROM is excluded. Previous status documents are historical. Tests and commands are in tests/ and verification/r468/. The R467 archive is the rollback baseline. Do not interpret virtual-display smoke tests as hardware pixel parity.
