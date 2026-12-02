@@ -1,10 +1,9 @@
 # Zero Tolerance native PC build (GCC and Clang).
-# Original C translations are retained unchanged; host adaptations are generated in build/.
+# Original C translations are retained unchanged; the integrated PC adaptation is maintained in src/native_game_pc.c.
 .DEFAULT_GOAL := all
 CFLAGS = -O2 -g -std=c11 -Wall -Wextra -Werror -pedantic -Isrc/original_c -Isrc
 CFLAGS += -DZT_HAVE_X11 $(shell pkg-config --cflags x11)
 LDFLAGS = -lcrypto -pthread -ldl -lm -lpng $(shell pkg-config --libs x11) -lX11
-PYTHON ?= python3
 OBJCOPY ?= objcopy
 AR ?= ar
 
@@ -86,36 +85,9 @@ build/libzt_recovered_gcc.a: $(GCC_ORIG_OBJS)
 build/libzt_recovered_clang.a: $(CLANG_ORIG_OBJS)
 	$(AR) rcs $@ $^
 
-# Generate the adapted game translation from the original C and the build-time hooks.
-build/native_game_r208_adapted.c: src/native_game_r158_gen.c tools/r208_adapt_game.py Makefile src/native_shared_wall_callbacks_r521.inc | build
-	$(PYTHON) tools/r208_adapt_game.py $< $@
-build/native_game_r308_hooks.c: build/native_game_r208_adapted.c tools/r308_inventory_hooks.py Makefile | build
-	$(PYTHON) tools/r308_inventory_hooks.py $< $@
-build/native_game_r312_hooks.c: build/native_game_r308_hooks.c tools/r312_inventory_hooks.py Makefile | build
-	$(PYTHON) tools/r312_inventory_hooks.py $< $@
-build/native_game_r316_hooks.c: build/native_game_r312_hooks.c tools/r316_password_capture.py Makefile | build
-	$(PYTHON) tools/r316_password_capture.py $< $@
-build/native_game_r317_hooks.c: build/native_game_r316_hooks.c tools/r317_password_restore.py Makefile | build
-	$(PYTHON) tools/r317_password_restore.py $< $@
-build/native_game_r319_hooks.c: build/native_game_r317_hooks.c tools/r319_pain_preferences.py Makefile | build
-	$(PYTHON) tools/r319_pain_preferences.py $< $@
-build/native_game_r354_hooks.c: build/native_game_r319_hooks.c tools/r354_bounded_loop.py Makefile | build
-	$(PYTHON) tools/r354_bounded_loop.py $< $@
-build/native_game_r356_hooks.c: build/native_game_r354_hooks.c tools/r356_frontend_tail.py Makefile | build
-	$(PYTHON) tools/r356_frontend_tail.py $< $@
-build/native_game_r357_hooks.c: build/native_game_r356_hooks.c tools/r357_tail_groups.py Makefile | build
-	$(PYTHON) tools/r357_tail_groups.py $< $@
-build/native_game_r358_hooks.c: build/native_game_r357_hooks.c tools/r358_tail_groups.py Makefile | build
-	$(PYTHON) tools/r358_tail_groups.py $< $@
-build/native_game_r359_hooks.c: build/native_game_r358_hooks.c tools/r359_tail_groups.py Makefile | build
-	$(PYTHON) tools/r359_tail_groups.py $< $@
-build/native_game_r362_hooks.c: build/native_game_r359_hooks.c tools/r362_dispatch_guard.py Makefile | build
-	$(PYTHON) tools/r362_dispatch_guard.py $< $@
-build/native_game_r367_hooks.c: build/native_game_r362_hooks.c tools/r367_item_hooks.py Makefile | build
-	$(PYTHON) tools/r367_item_hooks.py $< $@
-
+# The complete adapted C translation is checked in; no build-time source rewriting.
 # Preserve the original compiler profile and symbol visibility adjustments.
-build/r367_cpu_%.o: build/native_game_r367_hooks.c $(HEADERS) Makefile | build
+build/r367_cpu_%.o: src/native_game_pc.c $(HEADERS) Makefile | build
 	$* -O0 -g0 -Isrc -fno-inline -ffunction-sections -fdata-sections -c $< -o $@
 	$(OBJCOPY) --globalize-symbol=f_000976 $@
 build/r375_distance_cpu_%.o: build/r367_cpu_%.o

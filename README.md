@@ -14,7 +14,8 @@ Native C reconstruction of the Sega Genesis / Mega Drive game Zero Tolerance (19
 | `src/campaign/` | Campaign selection |
 | `src/multiplayer/` | Multiplayer and bots |
 | `src/inventory/` | Extended inventory integration |
-| `tools/` | Required build-time C adaptation scripts |
+| `src/native_game_pc.c` | Canonical integrated game translation, including the former build-time C adaptations |
+| `src/native_game_r158_gen.c` | Preserved original register-level reconstruction (reference, not the compiled game translation) |
 
 The goal is a unified engine with shared controls, presentation, cheats, preferences and multiplayer wherever behavior permits, with original ROM behavior as the reference. Historical research, regression tests and verification scripts are retained in Git history, not in the current production source tree.
 
@@ -23,9 +24,11 @@ The goal is a unified engine with shared controls, presentation, cheats, prefere
 On Debian, Ubuntu or Linux Mint:
 
 ```sh
-sudo apt install build-essential clang binutils python3 pkg-config libssl-dev libx11-dev libpng-dev
+sudo apt install build-essential clang binutils pkg-config libssl-dev libx11-dev libpng-dev
 make -j2 all
 ```
+
+The complete game translation is maintained directly in C. The former 13 Python adaptation stages are preserved in Git history and are no longer required for compilation.
 
 The Makefile targets are `build/zt_pc` (GCC) and `build/zt_pc_clang` (Clang).
 
